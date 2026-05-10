@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  firstname: Amarachukwu
+  middlename: Amanda
+  lastname: Finbarrs-Ezema
+  date_of_birth: 1997-10-25
+  profile_photo_url: https://randomuser.me/api/portraits/thumb/women/65.jpg
+  mobile_number: 08033389756
+
+two:
+  firstname: Ofordile
+  middlename: Collins
+  lastname: Ogbonna
+  date_of_birth: 1987-02-25
+  profile_photo_url: https://randomuser.me/api/portraits/thumb/men/65.jpg
+  mobile_number: 08033389756
