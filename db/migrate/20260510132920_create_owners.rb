@@ -1,6 +1,6 @@
-class CreateFarmers < ActiveRecord::Migration[8.1]
+class CreateOwners < ActiveRecord::Migration[8.1]
   def change
-    create_table :farmers do |t|
+    create_table :owners do |t|
       t.string :firstname
       t.string :middlename
       t.string :lastname

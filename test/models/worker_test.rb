@@ -1,6 +1,6 @@
 require "test_helper"
 
-class FarmerTest < ActiveSupport::TestCase
+class WorkerTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end
