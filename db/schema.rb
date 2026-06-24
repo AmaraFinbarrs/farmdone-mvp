@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_072336) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_074456) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -68,6 +68,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_072336) do
   create_table "owners", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "date_of_birth"
+    t.string "email"
     t.string "firstname"
     t.string "lastname"
     t.string "middlename"
@@ -109,6 +110,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_072336) do
 
   create_table "workers", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.string "email"
     t.string "firstname"
     t.string "lastname"
     t.string "middlename"
