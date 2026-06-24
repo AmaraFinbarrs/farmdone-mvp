@@ -4,7 +4,6 @@ class CreateWorkers < ActiveRecord::Migration[8.1]
       t.string :firstname
       t.string :lastname
       t.string :middlename
-      t.string :mobile_number
 
       t.timestamps
     end
