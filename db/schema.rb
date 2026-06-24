@@ -10,7 +10,33 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_29_051005) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_063838) do
+  create_table "addresses", force: :cascade do |t|
+    t.integer "addressable_id", null: false
+    t.string "addressable_type", null: false
+    t.string "city"
+    t.string "country"
+    t.datetime "created_at", null: false
+    t.decimal "latitude", precision: 10, scale: 6
+    t.decimal "longitude", precision: 10, scale: 6
+    t.string "postal_code"
+    t.string "state"
+    t.string "street_1"
+    t.string "street_2"
+    t.datetime "updated_at", null: false
+    t.index ["addressable_type", "addressable_id"], name: "index_addresses_on_addressable"
+  end
+
+  create_table "farms", force: :cascade do |t|
+    t.text "about"
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.integer "owner_id", null: false
+    t.string "profile_photo_url"
+    t.datetime "updated_at", null: false
+    t.index ["owner_id"], name: "index_farms_on_owner_id"
+  end
+
   create_table "owners", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "date_of_birth"
@@ -28,6 +54,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_29_051005) do
     t.string "lastname"
     t.string "middlename"
     t.string "mobile_number"
+    t.integer "owner_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["owner_id"], name: "index_workers_on_owner_id"
   end
+
+  add_foreign_key "farms", "owners"
+  add_foreign_key "workers", "owners"
 end
