@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_063838) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_065317) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -25,6 +25,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_063838) do
     t.string "street_2"
     t.datetime "updated_at", null: false
     t.index ["addressable_type", "addressable_id"], name: "index_addresses_on_addressable"
+  end
+
+  create_table "divisions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.boolean "default"
+    t.string "name"
+    t.datetime "updated_at", null: false
   end
 
   create_table "farms", force: :cascade do |t|
@@ -48,6 +55,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_063838) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "sub_divisions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.boolean "default"
+    t.integer "division_id", null: false
+    t.string "name"
+    t.integer "quantity"
+    t.datetime "updated_at", null: false
+    t.index ["division_id"], name: "index_sub_divisions_on_division_id"
+  end
+
   create_table "workers", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "firstname"
@@ -60,5 +77,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_063838) do
   end
 
   add_foreign_key "farms", "owners"
+  add_foreign_key "sub_divisions", "divisions"
   add_foreign_key "workers", "owners"
 end
