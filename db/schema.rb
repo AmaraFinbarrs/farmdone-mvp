@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_065317) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_070654) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -30,8 +30,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_065317) do
   create_table "divisions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.boolean "default"
+    t.integer "farm_id", null: false
     t.string "name"
     t.datetime "updated_at", null: false
+    t.index ["farm_id"], name: "index_divisions_on_farm_id"
   end
 
   create_table "farms", force: :cascade do |t|
@@ -65,6 +67,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_065317) do
     t.index ["division_id"], name: "index_sub_divisions_on_division_id"
   end
 
+  create_table "tasks", force: :cascade do |t|
+    t.boolean "completed"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.text "detail"
+    t.integer "sub_division_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "worker_id", null: false
+    t.index ["sub_division_id"], name: "index_tasks_on_sub_division_id"
+    t.index ["worker_id"], name: "index_tasks_on_worker_id"
+  end
+
   create_table "workers", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "firstname"
@@ -76,7 +90,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_065317) do
     t.index ["owner_id"], name: "index_workers_on_owner_id"
   end
 
+  add_foreign_key "divisions", "farms"
   add_foreign_key "farms", "owners"
   add_foreign_key "sub_divisions", "divisions"
+  add_foreign_key "tasks", "sub_divisions"
+  add_foreign_key "tasks", "workers"
   add_foreign_key "workers", "owners"
 end

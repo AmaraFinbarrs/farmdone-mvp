@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  detail: MyText
+  completed: false
+  completed_at: 2026-06-24 08:06:54
+  sub_division: one
+  worker: one
+
+two:
+  detail: MyText
+  completed: false
+  completed_at: 2026-06-24 08:06:54
+  sub_division: two
+  worker: two
