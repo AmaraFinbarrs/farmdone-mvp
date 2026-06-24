@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_070654) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_071007) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -67,6 +67,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_070654) do
     t.index ["division_id"], name: "index_sub_divisions_on_division_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.string "color"
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.integer "task_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["task_id"], name: "index_tags_on_task_id"
+  end
+
   create_table "tasks", force: :cascade do |t|
     t.boolean "completed"
     t.datetime "completed_at"
@@ -93,6 +102,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_070654) do
   add_foreign_key "divisions", "farms"
   add_foreign_key "farms", "owners"
   add_foreign_key "sub_divisions", "divisions"
+  add_foreign_key "tags", "tasks"
   add_foreign_key "tasks", "sub_divisions"
   add_foreign_key "tasks", "workers"
   add_foreign_key "workers", "owners"
