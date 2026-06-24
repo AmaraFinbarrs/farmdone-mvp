@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_071007) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_072336) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -25,6 +25,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_071007) do
     t.string "street_2"
     t.datetime "updated_at", null: false
     t.index ["addressable_type", "addressable_id"], name: "index_addresses_on_addressable"
+  end
+
+  create_table "chat_bubbles", force: :cascade do |t|
+    t.text "body"
+    t.text "caption"
+    t.integer "chat_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "duration"
+    t.string "file_url"
+    t.string "type", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_chat_bubbles_on_chat_id"
+  end
+
+  create_table "chats", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "task_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["task_id"], name: "index_chats_on_task_id"
   end
 
   create_table "divisions", force: :cascade do |t|
@@ -99,6 +118,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_071007) do
     t.index ["owner_id"], name: "index_workers_on_owner_id"
   end
 
+  add_foreign_key "chat_bubbles", "chats"
+  add_foreign_key "chats", "tasks"
   add_foreign_key "divisions", "farms"
   add_foreign_key "farms", "owners"
   add_foreign_key "sub_divisions", "divisions"
