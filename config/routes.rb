@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
-  devise_for :workers
+  get "pages/home"
+  get "pages/app"
+  get "pages/pre_book"
+  get "pages/terms"
+  get "pages/privacy"
   devise_for :owners
+  devise_for :workers
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
