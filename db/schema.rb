@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_080600) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -60,28 +60,41 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_080600) do
     t.datetime "created_at", null: false
     t.string "name"
     t.integer "owner_id", null: false
-    t.string "profile_photo_url"
     t.datetime "updated_at", null: false
     t.index ["owner_id"], name: "index_farms_on_owner_id"
   end
 
   create_table "owners", force: :cascade do |t|
+    t.datetime "confirmation_sent_at"
+    t.string "confirmation_token"
+    t.datetime "confirmed_at"
     t.datetime "created_at", null: false
+    t.datetime "current_sign_in_at"
+    t.string "current_sign_in_ip"
     t.date "date_of_birth"
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
+    t.integer "failed_attempts", default: 0, null: false
     t.string "firstname"
+    t.datetime "last_sign_in_at"
+    t.string "last_sign_in_ip"
     t.string "lastname"
+    t.datetime "locked_at"
     t.string "middlename"
     t.string "mobile_number", default: "", null: false
     t.string "profile_photo_url"
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
+    t.integer "sign_in_count", default: 0, null: false
+    t.string "unconfirmed_email"
+    t.string "unlock_token"
     t.datetime "updated_at", null: false
+    t.index ["confirmation_token"], name: "index_owners_on_confirmation_token", unique: true
     t.index ["email"], name: "index_owners_on_email", unique: true
     t.index ["mobile_number"], name: "index_owners_on_mobile_number", unique: true
     t.index ["reset_password_token"], name: "index_owners_on_reset_password_token", unique: true
+    t.index ["unlock_token"], name: "index_owners_on_unlock_token", unique: true
   end
 
   create_table "sub_divisions", force: :cascade do |t|
@@ -116,22 +129,38 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_080600) do
   end
 
   create_table "workers", force: :cascade do |t|
+    t.datetime "confirmation_sent_at"
+    t.string "confirmation_token"
+    t.datetime "confirmed_at"
     t.datetime "created_at", null: false
+    t.datetime "current_sign_in_at"
+    t.string "current_sign_in_ip"
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
+    t.integer "failed_attempts", default: 0, null: false
+    t.integer "farm_id", null: false
     t.string "firstname"
+    t.datetime "last_sign_in_at"
+    t.string "last_sign_in_ip"
     t.string "lastname"
+    t.datetime "locked_at"
     t.string "middlename"
     t.string "mobile_number", default: "", null: false
     t.integer "owner_id", null: false
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
+    t.integer "sign_in_count", default: 0, null: false
+    t.string "unconfirmed_email"
+    t.string "unlock_token"
     t.datetime "updated_at", null: false
+    t.index ["confirmation_token"], name: "index_workers_on_confirmation_token", unique: true
     t.index ["email"], name: "index_workers_on_email", unique: true
+    t.index ["farm_id"], name: "index_workers_on_farm_id"
     t.index ["mobile_number"], name: "index_workers_on_mobile_number", unique: true
     t.index ["owner_id"], name: "index_workers_on_owner_id"
     t.index ["reset_password_token"], name: "index_workers_on_reset_password_token", unique: true
+    t.index ["unlock_token"], name: "index_workers_on_unlock_token", unique: true
   end
 
   add_foreign_key "chat_bubbles", "chats"
@@ -142,5 +171,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_080600) do
   add_foreign_key "tags", "tasks"
   add_foreign_key "tasks", "sub_divisions"
   add_foreign_key "tasks", "workers"
+  add_foreign_key "workers", "farms"
   add_foreign_key "workers", "owners"
 end
