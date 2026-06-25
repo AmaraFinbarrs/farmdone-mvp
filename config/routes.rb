@@ -1,21 +1,28 @@
 Rails.application.routes.draw do
+  devise_for :owners
+  devise_for :workers
+
+  # For guests
+  unauthenticated do
+    root "pages#home"
+  end
+
+  # For authenticated owners
+  authenticated :owner do
+    root to: "owner_application#dashboard", as: :owner_root
+  end
+
+  # For authenticated workers
+  authenticated :worker do
+    root to: "worker_application#dashboard", as: :worker_root
+  end
+
   get "pages/home"
   get "pages/app"
   get "pages/pre_book"
   get "pages/terms"
   get "pages/privacy"
-  devise_for :owners
-  devise_for :workers
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  get "workers_application/dashboard"
+  get "owners_application/dashboard"
 end
