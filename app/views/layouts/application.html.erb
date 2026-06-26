@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Farmdone Mvp" %></title>
+    <title><%= content_for(:title) || "FarmDone" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Farmdone Mvp">
@@ -24,6 +24,10 @@
   </head>
 
   <body>
-    <%= yield %>
+    <main class="container mx-auto mt-28 px-5 flex">
+    <%= render "layouts/navbar" %>
+      <%= yield %>
+    <%= render "layouts/footer" %>
+    </main>
   </body>
 </html>

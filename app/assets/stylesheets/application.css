@@ -8,3 +8,82 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ /* import Blinker in from Google */
+ @import url('https://fonts.googleapis.com/css2?family=Blinker:wght@300;400;600;700&display=swap');
+
+/* ==========================================================================
+   DESIGN TOKENS (CSS VARIABLES)
+   ========================================================================== */
+:root {
+  /* Brand Colors */
+  --color-primary-100: rgb(69 122 0);       
+  --color-primary-60: rgb(143 175 102);
+  --color-primary-20: rgb(218 228 204);
+  --color-primary-10: rgb(236 242 230);
+  --color-primary-100-2: rgb(98 150 38);
+  --color-primary-100-3: rgb(127 179 67);
+  --color-primary-100-4: rgb(157 209 96);
+  --color-secondary: #410200;
+  --color-accent: #FFBDA7;
+  --color-danger: #D02C15;
+  --color-information: #007BF5;
+  --color-warning: #E79800;
+  --color-dark: #43493A;
+  --color-success: #BCF07C;
+
+  /* Typography Styles */
+  --font-family-sans: "Blinker", system-ui, -apple-system, sans-serif;
+  --font-size-base: 1rem;         /* 16px */
+  --font-size-lg: 1.125rem;       /* 18px */
+  --font-size-xl: 1.5rem;         /* 24px */
+  --font-size-hero: 3rem;         /* 48px */
+  
+  /* Global Layout Tokens */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --transition-fast: 0.2s ease-in-out;
+}
+
+/* ==========================================================================
+   GLOBAL BASE STYLES
+   ========================================================================== */
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  background-color:var(--color-primary-10);
+  color: var(--color-primary-100);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  color: var(--color-primary-100);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   EXAMPLE UTILITY CLASSES (To use in your ERB views)
+   ========================================================================== */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.farm-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
