@@ -17,11 +17,13 @@ Rails.application.routes.draw do
     root to: "worker_application#dashboard", as: :worker_root
   end
 
-  get "pages/home"
-  get "pages/app"
-  get "pages/pre_book"
-  get "pages/terms"
-  get "pages/privacy"
+  get "pages/home", as: :home
+  get "app", to: "pages#app", as: :app
+  get "pre-book", to: "pages#pre_book", as: :pre_book
+  get "terms-and-conditions", to: "pages#terms_and_conditions", as: :terms
+  get "privacy-policy", to: "pages#privacy_policy", as: :privacy
+  get "cookie-policy", to: "pages#cookie_policy", as: :cookie
+  get "data-protection", to: "pages#data_protection", as: :data_protection
 
   get "workers_application/dashboard"
   get "owners_application/dashboard"

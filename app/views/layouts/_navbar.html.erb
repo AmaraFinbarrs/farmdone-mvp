@@ -1,9 +1,14 @@
-<nav class="flex items-center justify-between p-4 bg-white border-b border-gray-200">
-    <div class="font-bold text-xl tracking-tight">FarmDone</div>
+<nav>
+    <div class="logo-container ">
+        <%= link_to root_path, class: "flex" do %>
+            <div class="logo-image-container"><%= image_tag "small-primary-logo.png", alt: "FarmDone Logo" %></div>
+            <div class="logo-text">FarmDone</div>
+        <% end %>
+    </div>
 
-    <div class="flex space-x-4">
-        <a href="#" class="text-gray-700 hover:text-green-600">Home</a>
-        <a href="#" class="text-gray-700 hover:text-green-600">App</a>
-        <a href="#" class="text-gray-700 hover:text-green-600">Pre-Book</a>
+    <div class="nav-links">
+        <%= link_to "Home", root_path, class: "nav-link" %>
+        <%= link_to "App", app_path, class: "nav-link" %>
+        <%= link_to "Pre-Book", pre_book_path, class: "nav-link" %>
     </div>
 </nav>

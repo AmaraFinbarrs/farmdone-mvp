@@ -16,13 +16,23 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should get terms" do
-    get pages_terms_url
+  test "should get terms_and_conditions" do
+    get pages_terms_and_conditions_url
     assert_response :success
   end
 
-  test "should get privacy" do
-    get pages_privacy_url
+  test "should get privacy_policy" do
+    get pages_privacy_policy_url
+    assert_response :success
+  end
+
+  test "should get cookie_policy" do
+    get pages_cookie_policy_url
+    assert_response :success
+  end
+
+  test "should get data_protection" do
+    get pages_data_protection_url
     assert_response :success
   end
 end
