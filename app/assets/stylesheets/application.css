@@ -10,15 +10,16 @@
  */
 
  /* import Blinker in from Google */
- @import url('https://fonts.googleapis.com/css2?family=Blinker:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Blinker:wght@100;200;300;400;600;700;800;900&display=swap');
 
 /* ==========================================================================
    DESIGN TOKENS (CSS VARIABLES)
    ========================================================================== */
 :root {
-  /* Brand Colors */
+  /* COLOR STYLES */
   --color-primary-100: rgb(69 122 0);       
   --color-primary-60: rgb(143 175 102);
+  --color-primary-15: rgb(227 235 217);
   --color-primary-20: rgb(218 228 204);
   --color-primary-10: rgb(236 242 230);
   --color-primary-100-2: rgb(98 150 38);
@@ -32,12 +33,47 @@
   --color-dark: #43493A;
   --color-success: #BCF07C;
 
-  /* Typography Styles */
+  /* TYPOGRAPHY STYLES */
   --font-family-sans: "Blinker", system-ui, -apple-system, sans-serif;
-  --font-size-base: 1rem;         /* 16px */
-  --font-size-lg: 1.125rem;       /* 18px */
-  --font-size-xl: 1.5rem;         /* 24px */
-  --font-size-hero: 3rem;         /* 48px */
+
+  /* Body Text */
+  --small-body-text-font-size: 0.75rem;
+  --small-body-text-line-height: 1rem;
+  --medium-body-text-font-size: 0.875rem;
+  --medium-body-text-line-height: 1.25rem;
+  --large-body-text-font-size: 1rem;
+  --large-body-text-line-height: 1.5rem;
+
+  /* Title Text */
+  --small-title-text-font-size: 0.75rem;
+  --small-title-text-line-height: 1rem;
+  --medium-title-text-font-size: 0.875rem;
+  --medium-title-text-line-height: 1.25rem;
+  --large-title-text-font-size: 1rem;
+  --large-title-text-line-height: 1.5rem;
+  
+  /* Headline Text */
+   --small-font-size: 0.75rem;
+  --small-line-height: 1rem;
+  --medium-font-size: 0.875rem;
+  --medium-line-height: 1.25rem;
+  --large-font-size: 1rem;
+  --large-line-height: 1.5rem;
+
+  /* Display Text */
+   --small-font-size: 0.75rem;
+  --small-line-height: 1rem;
+  --medium-font-size: 0.875rem;
+  --medium-line-height: 1.25rem;
+  --large-font-size: 1rem;
+  --large-line-height: 1.5rem;
+
+  /* ELEVATION STYLES */
+  --elevation-1: 0px 1px 1px 0px var(--color-primary-15);
+  --elevation-2: 0px 3px 3px 0px var(--color-primary-15);
+  --elevation-3: 0px 6px 6px 0px var(--color-primary-15);
+  --elevation-4: 0px 8px 8px 0px var(--color-primary-15);
+  --elevation-5: 0px 12px 12px 0px var(--color-primary-15);
   
   /* Global Layout Tokens */
   --radius-sm: 6px;
@@ -48,42 +84,165 @@
 /* ==========================================================================
    GLOBAL BASE STYLES
    ========================================================================== */
-body {
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-base);
-  background-color:var(--color-primary-10);
-  color: var(--color-primary-100);
+
+/* Body text */
+.small-body-text{
+  font-size: var( --small-body-text-font-size);
+  line-height: var( --small-body-text-font-size);
+  font-weight: 400;
+}
+.medium-body-text{
+  font-size: var(--medium-body-text-font-size);
+  line-height: var(--medium-body-text-line-height);
+  font-weight: 400;
+}
+.large-body-text{
+  font-size: var(--large-body-text-font-size);
+  line-height: var(--large-body-text-font-size);
+  font-weight: 400;
+}
+
+/* Title text */
+.small-title-text{
+  font-size: var( --small-title-text-font-size);
+  line-height: var( --small-title-text-font-size);
+  font-weight: 700;
+}
+.medium-title-text{
+  font-size: var(--medium-title-text-font-size);
+  line-height: var(--medium-title-text-line-height);
+  font-weight: 700;
+}
+.large-title-text{
+  font-size: var(--large-title-text-font-size);
+  line-height: var(--large-title-text-font-size);
+  font-weight: 700;
+}
+
+/* Headline text */
+.small-headline-text{
+  font-size: var( --small-headline-text-font-size);
+  line-height: var( --small-headline-text-font-size);
+  font-weight: 200;
+}
+.medium-headline-display-text{
+  font-size: var(--medium-headline-text-font-size);
+  line-height: var(--medium-headline-text-line-height);
+  font-weight: 200;
+}
+.large-headline-display-text{
+  font-size: var(--large-headline-text-font-size);
+  line-height: var(--large-headline-text-font-size);
+  font-weight: 200;
+}
+
+/* Display text */
+.small-display-text{
+  font-size: var( --small-display-text-font-size);
+  line-height: var( --small-display-text-font-size);
+}
+.medium-display-text{
+  font-size: var(--medium-display-text-font-size);
+  line-height: var(--medium-display-text-line-height);
+}
+.large-display-text{
+  font-size: var(--large-display-text-font-size);
+  line-height: var(--large-display-text-font-size);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-h1, h2, h3 {
-  color: var(--color-primary-100);
-  font-weight: 700;
+/* Elevation Styles */
+.el-1{
+ box-shadow: (--elevation-1);
+}
+.el-2{
+ box-shadow: (--elevation-2);
+}
+.el-3{
+ box-shadow: (--elevation-3);
+}
+.el-4{
+ box-shadow: (--elevation-4);
+}
+.el-5{
+ box-shadow: (--elevation-5);
 }
 
 /* ==========================================================================
-   EXAMPLE UTILITY CLASSES (To use in your ERB views)
+   COMPONENTS
    ========================================================================== */
+
+/* 1. Base / Normal State */
 .btn-primary {
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  background-color: var(--color-primary-10);
   padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  border: none;
-  font-weight: 600;
+  border-radius: 5px;
+  border: 1px solid #495a00;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* 2. Hover State */
 .btn-primary:hover {
-  background-color: var(--color-primary-hover);
+  box-shadow: var(--elevation-5);
 }
 
-.farm-card {
-  background-color: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
+/* 3. Pressed / Active State */
+.btn-primary:active {
+  box-shadow: var(--elevation-1);
+}
+
+/* 4. Focus State */
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-primary-100);
+  outline-offset: 2px;
+}
+
+/* 5. Disabled State */
+.btn-primary:disabled {
+  background-color: #e0e0e0;
+  color: #9e9e9e;
+  cursor: not-allowed;
+}
+
+footer, nav, header{
+  display: block;
+}
+
+
+/* ==========================================================================
+   HTML TAGS
+   ========================================================================== */
+body {
+  /* Styles */
+  font-family: var(--font-family-sans);
+  background-color:var(--color-primary-10);
+  color: var(--color-primary-100);
+
+  /* layout */
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+nav, footer{
+  flex: 0 0 auto;
+}
+main{
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+h1, h2, h3 {
+  font-weight: 700;
+}
+p{
+  font-weight:400;
+}
+a{
+  display: block;
 }
 
