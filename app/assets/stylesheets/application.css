@@ -154,6 +154,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  /* border: 1px solid red; */
 }
 
 /* Elevation Styles */
@@ -218,6 +219,10 @@ footer, nav, header{
 /* ==========================================================================
    HTML TAGS
    ========================================================================== */
+body, html {
+  max-width: 100%;
+  overflow-x: hidden; /* Safely kills accidental horizontal scrolling permanently */
+}
 body {
   /* Styles */
   font-family: var(--font-family-sans);
@@ -228,13 +233,19 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  width: w-full;
+
+  /* Use .small-body-text as the base text style */
+  font-size: var( --small-body-text-font-size);
+  line-height: var( --small-body-text-font-size);
+  font-weight: 400;
 }
 nav, footer{
   flex: 0 0 auto;
 }
 main{
   flex: 1 1 auto;
-  overflow-y: auto;
+  overflow-y: auto
 }
 h1, h2, h3 {
   font-weight: 700;
@@ -242,7 +253,7 @@ h1, h2, h3 {
 p{
   font-weight:400;
 }
-a{
-  display: block;
+a:not(.flex):not(.grid){
+  /* display: block; */
 }
 
