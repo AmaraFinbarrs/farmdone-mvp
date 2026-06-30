@@ -38,35 +38,23 @@
 
   /* Body Text */
   --small-body-text-font-size: 0.75rem;
-  --small-body-text-line-height: 1rem;
   --medium-body-text-font-size: 0.875rem;
-  --medium-body-text-line-height: 1.25rem;
   --large-body-text-font-size: 1rem;
-  --large-body-text-line-height: 1.5rem;
 
   /* Title Text */
   --small-title-text-font-size: 0.75rem;
-  --small-title-text-line-height: 1rem;
   --medium-title-text-font-size: 0.875rem;
-  --medium-title-text-line-height: 1.25rem;
   --large-title-text-font-size: 1rem;
-  --large-title-text-line-height: 1.5rem;
   
   /* Headline Text */
-   --small-font-size: 0.75rem;
-  --small-line-height: 1rem;
+  --small-font-size: 0.75rem;
   --medium-font-size: 0.875rem;
-  --medium-line-height: 1.25rem;
   --large-font-size: 1rem;
-  --large-line-height: 1.5rem;
 
   /* Display Text */
-   --small-font-size: 0.75rem;
-  --small-line-height: 1rem;
+  --small-font-size: 0.75rem;
   --medium-font-size: 0.875rem;
-  --medium-line-height: 1.25rem;
   --large-font-size: 1rem;
-  --large-line-height: 1.5rem;
 
   /* ELEVATION STYLES */
   --elevation-1: 0px 1px 1px 0px var(--color-primary-15);
@@ -88,66 +76,54 @@
 /* Body text */
 .small-body-text{
   font-size: var( --small-body-text-font-size);
-  line-height: var( --small-body-text-font-size);
   font-weight: 400;
 }
 .medium-body-text{
   font-size: var(--medium-body-text-font-size);
-  line-height: var(--medium-body-text-line-height);
   font-weight: 400;
 }
 .large-body-text{
   font-size: var(--large-body-text-font-size);
-  line-height: var(--large-body-text-font-size);
   font-weight: 400;
 }
 
 /* Title text */
 .small-title-text{
   font-size: var( --small-title-text-font-size);
-  line-height: var( --small-title-text-font-size);
   font-weight: 700;
 }
 .medium-title-text{
   font-size: var(--medium-title-text-font-size);
-  line-height: var(--medium-title-text-line-height);
   font-weight: 700;
 }
 .large-title-text{
   font-size: var(--large-title-text-font-size);
-  line-height: var(--large-title-text-font-size);
   font-weight: 700;
 }
 
 /* Headline text */
 .small-headline-text{
   font-size: var( --small-headline-text-font-size);
-  line-height: var( --small-headline-text-font-size);
   font-weight: 200;
 }
 .medium-headline-display-text{
   font-size: var(--medium-headline-text-font-size);
-  line-height: var(--medium-headline-text-line-height);
   font-weight: 200;
 }
 .large-headline-display-text{
   font-size: var(--large-headline-text-font-size);
-  line-height: var(--large-headline-text-font-size);
   font-weight: 200;
 }
 
 /* Display text */
 .small-display-text{
   font-size: var( --small-display-text-font-size);
-  line-height: var( --small-display-text-font-size);
 }
 .medium-display-text{
   font-size: var(--medium-display-text-font-size);
-  line-height: var(--medium-display-text-line-height);
 }
 .large-display-text{
   font-size: var(--large-display-text-font-size);
-  line-height: var(--large-display-text-font-size);
 }
 
 *, *::before, *::after {
@@ -211,17 +187,12 @@
   cursor: not-allowed;
 }
 
-footer, nav, header{
-  display: block;
-}
-
 
 /* ==========================================================================
    HTML TAGS
    ========================================================================== */
 body, html {
   max-width: 100%;
-  overflow-x: hidden; /* Safely kills accidental horizontal scrolling permanently */
   height: 100vh;
   overflow: hidden;
 }
@@ -237,7 +208,7 @@ body {
 
   /* Use .small-body-text as the base text style */
   font-size: var( --small-body-text-font-size);
-  line-height: var( --small-body-text-font-size);
+  line-height: 1.5;
   font-weight: 400;
 }
 nav, footer{
