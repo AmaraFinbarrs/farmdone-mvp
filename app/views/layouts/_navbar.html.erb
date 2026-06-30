@@ -1,14 +1,16 @@
 <nav>
     <div class="nav-outer-container">
         <div class="nav-inner-container">
+            <input type="checkbox" id="mobile-menu-toggle" class="menu-checkbox" />
             <div class="top">
                 <%= link_to root_path, class: "logo" do %>
                     <div class="logo-image"><%= image_tag "small-primary-logo.png", alt: "FarmDone Logo" %></div>
                     <div class="logo-text">FarmDone</div>
                 <% end %>
-                <div class="dropdown-menu">
-                    <i class="fa-solid fa-bars"></i>
-                </div>
+                <label for="mobile-menu-toggle" class="dropdown-menu">
+                    <i class="fa-solid fa-bars icon-bars"></i>
+                    <i class="fa-solid fa-xmark icon-close"></i>
+                </label>
             </div>
             <div class="bottom"> 
                 <div class="nav-links">

@@ -222,6 +222,8 @@ footer, nav, header{
 body, html {
   max-width: 100%;
   overflow-x: hidden; /* Safely kills accidental horizontal scrolling permanently */
+  height: 100vh;
+  overflow: hidden;
 }
 body {
   /* Styles */
@@ -232,8 +234,6 @@ body {
   /* layout */
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  width: w-full;
 
   /* Use .small-body-text as the base text style */
   font-size: var( --small-body-text-font-size);
@@ -253,7 +253,3 @@ h1, h2, h3 {
 p{
   font-weight:400;
 }
-a:not(.flex):not(.grid){
-  /* display: block; */
-}
-
