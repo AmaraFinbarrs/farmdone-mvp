@@ -12,7 +12,7 @@ footer{
   font-weight: 600;
 }
 
-.social-media-link{
+footer .social-media-link{
   border: 1px solid var(--color-primary-100);
   background: var(--color-primary-10);
   width: 2rem;
@@ -24,7 +24,7 @@ footer{
   align-items: center;
 }
 
-.social-media-text{
+footer .social-media-text{
   display: flex;
   align-items: center;
 }

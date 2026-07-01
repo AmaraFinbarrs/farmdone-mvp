@@ -21,12 +21,12 @@ nav{
     width: calc(100vw - 2rem);
     border: 1px solid var(--color-primary-60);
 }
-.top{
+nav .top{
     display: flex;
     padding: 1rem 1rem;
 }
 
-.logo{
+nav .logo{
     /* Ensure it only maintains the width of its content 
     in its parent container */
     flex: 0 0 auto;
@@ -37,11 +37,11 @@ nav{
     align-items: center;
 }
 
-.menu-checkbox{
+nav .menu-checkbox{
     display: none;
 }
 
-.dropdown-menu{
+nav .dropdown-menu{
     /* Ensure it occupies the rest of its parent container */
     flex: 1 1 auto;
 
@@ -53,7 +53,7 @@ nav{
     cursor: pointer;
 }
 
-.dropdown-menu .icon-close{
+nav .dropdown-menu .icon-close{
     display: none;
 }
 
@@ -65,14 +65,14 @@ nav{
     padding: 0.5rem 0rem;
 }
 
-.bottom{
+nav .bottom{
    padding-right: 1rem;
 }
 
 
 /* Interactive toggle state */
 /* 1. When checked, find the nav-links inside the bottom container and change display */
-.menu-checkbox:checked ~ .bottom .nav-links {
+nav .menu-checkbox:checked ~ .bottom .nav-links {
     /* Make a flex item with all its content pushed to the end when viewed*/
     display: flex;
     flex-direction: column;
@@ -80,11 +80,11 @@ nav{
 }
 
 /* 2. When checked, hide the hamburger bars icon */
-.menu-checkbox:checked ~ .top .dropdown-menu .icon-bars {
+nav .menu-checkbox:checked ~ .top .dropdown-menu .icon-bars {
     display: none;
 }
 
 /* 3. When checked, reveal the close X icon */
-.menu-checkbox:checked ~ .top .dropdown-menu .icon-close {
+nav .menu-checkbox:checked ~ .top .dropdown-menu .icon-close {
     display: inline-block;
 }
