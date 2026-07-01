@@ -1,6 +1,27 @@
-<main>
-  <div>
-    <h1 class="font-bold text-4xl">Pages#app</h1>
-    <p>Find me in app/views/pages/app.html.erb</p>
+<main class="pages-app">
+  <div class="top-container flex justify-center items-end">
+     <div class="illustration-container">
+        <%= image_tag "illustration-1.png" %>
+     </div>
   </div>
+  <div class="bottom-container flex flex-col items-center gap-3">
+    <%= link_to root_path, class: "logo flex" do %>
+      <div class="logo-image-container flex items-center"><%= image_tag "primary-logo.png", alt: "FarmDone Logo", class: "logo-img" %></div>
+      <div class="logo-text flex items-center">FarmDone</div>
+    <% end %>
+    <div class="intro-text flex flex-col gap-2">
+      <p class="primary-text">Hello</p>
+      <p class="primary-text">We are glad to be part of your farm!</p>
+      <p class="primary-text">Which option describes you best?</p>
+    </div>
+    <div class="btn-container flex justify-center">
+        <%= link_to  "#", class: "btn btn-primary flex items-center" do %>
+          <i class="fa-solid fa-user-tie btn-icon"></i>
+          <p class="btn-text"> Farm Owner</p>
+        <% end %>
+        <%= link_to "#", class: "btn btn-primary flex items-center" do %>
+          <i class="fa-solid fa-tractor btn-icon"></i>
+          <p class="btn-text"> Farm Owner</p>
+        <% end %>
+    </div>
 </main>

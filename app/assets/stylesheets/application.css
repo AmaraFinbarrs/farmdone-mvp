@@ -42,19 +42,24 @@
   --large-body-text-font-size: 1rem;
 
   /* Title Text */
-  --small-title-text-font-size: 0.75rem;
-  --medium-title-text-font-size: 0.875rem;
-  --large-title-text-font-size: 1rem;
+  --small-title-text-font-size: 0.875rem;
+  --medium-title-text-font-size: 1rem;
+  --large-title-text-font-size: 1.375rem;
+
+   /* Label Text */
+  --small-label-text-font-size: 0.6875rem;
+  --medium-label-text-font-size: 0.75rem;
+  --large-label-text-font-size: 0.875rem;
   
   /* Headline Text */
-  --small-font-size: 0.75rem;
-  --medium-font-size: 0.875rem;
-  --large-font-size: 1rem;
+  --small-headline-text-font-size: 1.5rem;
+  --medium-headline-text-font-size: 1.75rem;
+  --large-headline-text-font-size: 2rem;
 
   /* Display Text */
-  --small-font-size: 0.75rem;
-  --medium-font-size: 0.875rem;
-  --large-font-size: 1rem;
+  --small-display-text-font-size: 2.25rem;
+  --medium-display-text-font-size: 2.8125rem;
+  --large-display-text-font-size: 3.25rem;
 
   /* ELEVATION STYLES */
   --elevation-1: 0px 1px 1px 0px var(--color-primary-15);
@@ -70,96 +75,31 @@
 }
 
 /* ==========================================================================
-   GLOBAL BASE STYLES
-   ========================================================================== */
-
-/* Body text */
-.small-body-text{
-  font-size: var( --small-body-text-font-size);
-  font-weight: 400;
-}
-.medium-body-text{
-  font-size: var(--medium-body-text-font-size);
-  font-weight: 400;
-}
-.large-body-text{
-  font-size: var(--large-body-text-font-size);
-  font-weight: 400;
-}
-
-/* Title text */
-.small-title-text{
-  font-size: var( --small-title-text-font-size);
-  font-weight: 700;
-}
-.medium-title-text{
-  font-size: var(--medium-title-text-font-size);
-  font-weight: 700;
-}
-.large-title-text{
-  font-size: var(--large-title-text-font-size);
-  font-weight: 700;
-}
-
-/* Headline text */
-.small-headline-text{
-  font-size: var( --small-headline-text-font-size);
-  font-weight: 200;
-}
-.medium-headline-display-text{
-  font-size: var(--medium-headline-text-font-size);
-  font-weight: 200;
-}
-.large-headline-display-text{
-  font-size: var(--large-headline-text-font-size);
-  font-weight: 200;
-}
-
-/* Display text */
-.small-display-text{
-  font-size: var( --small-display-text-font-size);
-}
-.medium-display-text{
-  font-size: var(--medium-display-text-font-size);
-}
-.large-display-text{
-  font-size: var(--large-display-text-font-size);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  /* border: 1px solid red; */
-}
-
-/* Elevation Styles */
-.el-1{
- box-shadow: (--elevation-1);
-}
-.el-2{
- box-shadow: (--elevation-2);
-}
-.el-3{
- box-shadow: (--elevation-3);
-}
-.el-4{
- box-shadow: (--elevation-4);
-}
-.el-5{
- box-shadow: (--elevation-5);
-}
-
-/* ==========================================================================
    COMPONENTS
    ========================================================================== */
 
 /* 1. Base / Normal State */
+.btn-text {
+  font-size: var(--small-label-text-font-size);
+  font-weight: 600;
+}
+
+.btn-icon{
+  font-size: 24px;
+  padding: 8px 12px;
+}
+
+.btn-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
 .btn-primary {
   background-color: var(--color-primary-10);
-  padding: 0.75rem 1.5rem;
-  border-radius: 5px;
-  border: 1px solid #495a00;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-primary-100);
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -193,9 +133,18 @@
    ========================================================================== */
 body, html {
   max-width: 100%;
-  height: 100vh;
+  height: 100%;
+  box-sizing: border-box;
   overflow: hidden;
 }
+
+*, *::before, *::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+  /* outline: 1px solid red; */
+}
+
 body {
   /* Styles */
   font-family: var(--font-family-sans);
@@ -210,13 +159,17 @@ body {
   font-size: var( --small-body-text-font-size);
   line-height: 1.5;
   font-weight: 400;
+  text-align: center;
 }
 nav, footer{
   flex: 0 0 auto;
 }
 main{
   flex: 1 1 auto;
-  overflow-y: auto
+  overflow-y: auto;
+  padding-bottom: 1rem;
+  position: relative;
+  
 }
 h1, h2, h3 {
   font-weight: 700;

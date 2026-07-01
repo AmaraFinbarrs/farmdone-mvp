@@ -1,0 +1,44 @@
+pages-app *{
+    outline: 1px solid red;
+}
+
+.pages-app{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.pages-app .top-container, pages-app .bottom-container {
+    width: 100%;
+}
+
+.pages-app .top-container {
+    flex: 1 1 auto;
+}
+
+.pages-app .bottom-container {
+    flex: 0 0 auto;
+}
+
+.primary-text{
+    text-align: center;
+}
+
+.pages-app .logo-img{
+    width: 44px;
+    aspect-ratio: 1;
+}
+
+.pages-app .logo-text{
+    font-size: var(--small-display-text-font-size);
+}
+
+.pages-app .bottom-container{
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.pages-app .top-container{
+    background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+}
