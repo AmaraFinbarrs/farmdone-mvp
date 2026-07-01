@@ -79,40 +79,39 @@
    ========================================================================== */
 
 /* 1. Base / Normal State */
+.btn-primary {
+  padding: 1rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-primary-100);
+  cursor: pointer;
+  transition: background-color 0.2s ease
+}
+
 .btn-text {
   font-size: var(--small-label-text-font-size);
   font-weight: 600;
 }
 
 .btn-icon{
-  font-size: 24px;
-  padding: 8px 12px;
+  font-size: 1.5rem;
+  padding: 0.5rem 0.75rem;
 }
 
 .btn-container {
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
   width: 100%;
-}
-
-.btn-primary {
-  background-color: var(--color-primary-10);
-  padding: 1rem;
-  border-radius: 10px;
-  border: 1px solid var(--color-primary-100);
-  cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* 2. Hover State */
 .btn-primary:hover {
-  box-shadow: var(--elevation-5);
+  background-color: var(--color-primary-20);
 }
 
 /* 3. Pressed / Active State */
-.btn-primary:active {
+/* .btn-primary:active {
   box-shadow: var(--elevation-1);
-}
+} */
 
 /* 4. Focus State */
 .btn-primary:focus-visible {
@@ -142,7 +141,6 @@ body, html {
   box-sizing: inherit;
   margin: 0;
   padding: 0;
-  /* outline: 1px solid red; */
 }
 
 body {
