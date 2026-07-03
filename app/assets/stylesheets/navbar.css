@@ -59,7 +59,7 @@ nav{
                 gap: 0.25rem;
                 align-items: center;
 
-                .logo-image{
+                .logo-img{
                     width: 20px;
                     aspect-ratio: 1;
                 }
@@ -106,9 +106,6 @@ nav{
 
 @media (width >= 744px) {
 
-    nav *{
-        outline: 1px solid red;
-    }
     nav {
 
         font-size: var(--medium-title-text-font-size);
@@ -116,7 +113,7 @@ nav{
         .nav-inner-container{
             .top {
                 .logo {
-                    .logo-image{
+                    .logo-img{
                         width: 2rem;
                         aspect-ratio: 1;
                     }
