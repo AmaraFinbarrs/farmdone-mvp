@@ -141,3 +141,13 @@ nav{
         }
     }
 }
+
+@media (width >= 1280px) {
+
+    nav {
+
+        .nav-outer-container{
+            background: var(--color-primary-10);
+        }
+    }
+}
