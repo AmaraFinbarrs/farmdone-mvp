@@ -48,6 +48,7 @@ gem "tailwindcss-rails", "~> 4.6"
 
 # Use omniauthable with devise
 gem "omniauth"
+gem "omniauth-rails_csrf_protection"
 
 # Add the specific providers for devise omniauthable
 gem "omniauth-google-oauth2"
@@ -68,6 +69,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Read .env.development file
+  gem "dotenv-rails"
 end
 
 group :development do
