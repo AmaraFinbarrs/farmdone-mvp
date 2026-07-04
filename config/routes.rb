@@ -1,5 +1,12 @@
 Rails.application.routes.draw do
-  devise_for :owners
+  devise_for :owners, controllers: {
+    confirmations: "owners/confirmations",
+    omniauth_callbacks: "owners/omniauth_callbacks",
+    passwords: "owners/passwords",
+    registrations: "owners/registrations",
+    sessions: "owners/sessions",
+    unlocks: "owners/unlocks"
+  }
   devise_for :workers
 
   # For guests
