@@ -1,20 +1,29 @@
 /* 1. Base / Normal State */
 .btn-primary {
   padding: 1rem;
-  border-radius: 0.625rem;
+  border-radius: 5px;
   border: 1px solid var(--color-primary-100);
   cursor: pointer;
   transition: background-color 0.2s ease
 }
 
-.btn-text {
+.btn-primary-filled{
+  padding: 1rem;
+  border-radius: 5px;
+  background: var(--color-primary-100);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease
+}
+
+.btn-primary-text {
   font-size: var(--small-label-text-font-size);
   font-weight: 600;
 }
 
-.btn-icon{
+.btn-primary-icon{
   font-size: 1.5rem;
-  padding: 0.5rem 0.75rem;
+  padding-right: 0.5rem;
 }
 
 .btn-container {
@@ -44,4 +53,26 @@
   background-color: #e0e0e0;
   color: #9e9e9e;
   cursor: not-allowed;
+}
+
+/* Icon Only Button */
+.btn-icon{
+  border: 1px solid var(--color-primary-100);
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 0.3125rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: background-color 0.2s ease;
+
+  i{
+    font-size: 1rem;
+  }
+}
+
+.btn-icon:hover{
+  background: var(--color-primary-20);
 }
