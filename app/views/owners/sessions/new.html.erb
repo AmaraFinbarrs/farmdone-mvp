@@ -1,26 +1,52 @@
-<h2>Log in</h2>
-
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
+<main>
+  <%= render "owners/shared/welcome_message" %>
+  <h2>Log into your account</h2>
+  
+  <%= form_with(model: resource, as: :resource_name, url: owner_session_path) do |f| %>
+    <div data-controller="login-toggle">
+      <div class="field">
+        <%= f.radio_button :login_type, "email", data: { action: "change->login-toggle#toggle"} %>
+        <%= f.label :login_type, "Email" %>
+        <%= f.radio_button :login_type, "phone_number", data: { action: "change->login-toggle#toggle"}%>
+        <%= f.label :login_type, "Phone Number" %>
+      </div>
+      <div class="field" data-login-toggle-target="generalContainer">
+        <p><%= f.email_field :email,
+              placeholder: "Email/Phone Number",
+              disabled: true,
+              aria: { label: "Email" } %></p>
+      </div>
+      <div class="field hidden" data-login-toggle-target="emailContainer">
+        <p><%= f.email_field :email,
+              autocomplete: "email", placeholder: "Email",
+              aria: { label: "Email" } %></p>
+      </div>
+      <div class="field hidden" data-login-toggle-target="phoneContainer">
+        <p><%= f.telephone_field :mobile_number,
+              autocomplete: "tel", placeholder: "Phone Number",
+              aria: { label: "Phone Number" } %></p>
+      </div>
+    </div>
+  
     <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
+      <p><%= f.label :password, class: "sr-only"%></p>
+      <p><%= f.password_field :password, 
+            autocomplete: "current-password", 
+            placeholder: "Password", 
+            aria: { label: "Password" } %></p>
+    </div>
+  
+    <% if devise_mapping.rememberable? %>
+      <div class="field">
+        <%= f.check_box :remember_me %>
+        <%= f.label :remember_me %>
+      </div>
+    <% end %>
+  
+    <div class="actions">
+      <%= f.submit "Log in" %>
     </div>
   <% end %>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
-<% end %>
-
-<%= render "owners/shared/links" %>
+  
+  <%= render "owners/shared/links" %>
+</main>
