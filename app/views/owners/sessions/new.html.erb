@@ -1,9 +1,10 @@
-<main>
-  <%= render "owners/shared/welcome_message" %>
-  <h2>Log into your account</h2>
+<main class="owner-sessions-new">
+  <h1 class="text-title-md">Log Into Your Account</h2>
+  <%= render "owners/shared/access_buttons" %>
   
   <%= form_with(model: resource, as: :resource_name, url: owner_session_path) do |f| %>
-    <div data-controller="login-toggle">
+    <p>What will you use to sign in?</p>
+    <div data-controller="login-toggle" class="flex flex-col gap-4">
       <div class="field">
         <%= f.radio_button :login_type, "email", data: { action: "change->login-toggle#toggle"} %>
         <%= f.label :login_type, "Email" %>

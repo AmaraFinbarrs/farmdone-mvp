@@ -1,0 +1,21 @@
+.owner-sessions-new{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0px 24px;
+    gap: 16px;
+
+    form{
+        width: 100%;
+       display: flex;
+       flex-direction: column;
+       align-items: start;
+       gap: 16px;
+    }
+
+    *{
+        /* outline: 1px solid red; */
+    }
+}
