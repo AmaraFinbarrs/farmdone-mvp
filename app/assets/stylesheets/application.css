@@ -12,9 +12,9 @@
  /* import Blinker in from Google */
 @import url('https://fonts.googleapis.com/css2?family=Blinker:wght@100;200;300;400;600;700;800;900&display=swap');
 
-/* ==========================================================================
+/* ======================================
    DESIGN TOKENS (CSS VARIABLES)
-   ========================================================================== */
+   ====================================== */
 :root {
   /* COLOR STYLES */
   --color-primary-100: rgb(69 122 0);       
@@ -74,62 +74,9 @@
   --transition-fast: 0.2s ease-in-out;
 }
 
-/* ==========================================================================
-   COMPONENTS
-   ========================================================================== */
-
-/* 1. Base / Normal State */
-.btn-primary {
-  padding: 1rem;
-  border-radius: 0.625rem;
-  border: 1px solid var(--color-primary-100);
-  cursor: pointer;
-  transition: background-color 0.2s ease
-}
-
-.btn-text {
-  font-size: var(--small-label-text-font-size);
-  font-weight: 600;
-}
-
-.btn-icon{
-  font-size: 1.5rem;
-  padding: 0.5rem 0.75rem;
-}
-
-.btn-container {
-  display: flex;
-  gap: 0.625rem;
-  width: 100%;
-}
-
-/* 2. Hover State */
-.btn-primary:hover {
-  background-color: var(--color-primary-20);
-}
-
-/* 3. Pressed / Active State */
-/* .btn-primary:active {
-  box-shadow: var(--elevation-1);
-} */
-
-/* 4. Focus State */
-.btn-primary:focus-visible {
-  outline: 3px solid var(--color-primary-100);
-  outline-offset: 2px;
-}
-
-/* 5. Disabled State */
-.btn-primary:disabled {
-  background-color: #e0e0e0;
-  color: #9e9e9e;
-  cursor: not-allowed;
-}
-
-
-/* ==========================================================================
-   HTML TAGS
-   ========================================================================== */
+/* ============================
+             HTML TAGS
+   ============================ */
 body, html {
   max-width: 100%;
   height: 100%;
