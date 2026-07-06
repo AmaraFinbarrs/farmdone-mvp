@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="login-toggle"
 export default class extends Controller {
-  static targets = [ "emailContainer", "phoneContainer", "generalContainer" ]
+  static targets = [ "emailContainer", "phoneContainer"]
 
   connect() {
     console.log(" Hello! The login-toggle controller is successfully connected!");
@@ -15,7 +15,5 @@ export default class extends Controller {
     this.emailContainerTarget.classList.toggle("hidden", selectedType !== "email")
     this.phoneContainerTarget.classList.toggle("hidden", selectedType !== "phone_number")
     
-    // This will ALWAYS stay hidden in both scenarios based on your current logic
-    this.generalContainerTarget.classList.add("hidden")
   }
 }
