@@ -6,4 +6,6 @@ class Owner < ApplicationRecord
          :trackable, :timeoutable, :omniauthable
   has_many :workers, dependent: :destroy
   has_many :farms, dependent: :destroy
+
+  attr_accessor :login_type
 end

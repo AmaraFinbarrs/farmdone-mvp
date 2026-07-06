@@ -1,29 +1,50 @@
-<h2>Sign up</h2>
+<main class="owner-registrations-new">
+  <h2 class="text-headline-md">Register Your Account</h2>
+  
+  <%= form_for(resource, as: resource_name,  url: registration_path(resource_name)) do |f| %>
+    <%= render "owners/shared/error_messages", resource: resource %>
+    <%= field_set_tag "About You", class: "w-full" do %>
+      <div class="field">
+        <%= f.text_field :firstname, autocomplete: "firstname", 
+        aria: { label: "First Name" }, placeholder: "First Name" %>
 
-<%= form_for(@owner, as: :owner, url: registration_path(@owner)) do |f| %>
-  <%= render "owners/shared/error_messages", resource: resource %>
+        <%= f.text_field :middlename, autocomplete: "middlename", 
+        aria: { label: "Middle Name" }, placeholder: "Middle Name" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+      <div class="field">
+        <%= f.text_field :lastname, autocomplete: "lastname", 
+        aria: { label: "Last Name" }, placeholder: "Last Name" %>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+        <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", 
+        aria: { label: "Date of Birth" }, placeholder: "Date of Birth" %>
+      </div>
     <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "owners/shared/links" %>
+    <%= render "owners/shared/login_toggle", f:f %>
+  
+    <%= field_set_tag "Create a Secure Password", class: "w-full" do %>
+      <div class="field">
+        <!--<% if @minimum_password_length %>
+          <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+        <% end %>-->
+          <%= f.password_field :password, autocomplete: "new-password", 
+          aria: { label: "Password" }, placeholder: "Password" %>
+      </div>
+    
+      <div class="field">
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+          aria: { label: "Confirm Password" }, placeholder: "Confirm Password" %>
+      </div>
+    <% end %>
+  
+    <div class="actions">
+      <%= f.button type: :submit, class: "btn-primary flex items-center justify-center gap-2" do %>
+        <i class="fa-solid fa-user-plus btn-primary-icon"></i>
+        <span class="btn-primary-text">Register</span>
+      <% end %>
+    </div>
+  <% end %>
+  
+  <%= render "owners/shared/links" %>
+</main>
