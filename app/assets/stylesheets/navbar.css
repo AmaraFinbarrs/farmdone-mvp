@@ -115,16 +115,16 @@ nav{
 
     nav {
 
-        font-size: var(--medium-title-text-font-size);
+        /* font-size: var(--medium-title-text-font-size); */
 
         .nav-inner-container{
             .top {
-                .logo {
+                /* .logo {
                     .logo-img{
                         width: 2rem;
                         aspect-ratio: 1;
                     }
-                }
+                } */
                 .dropdown-menu{
                     display: none;
                 }
