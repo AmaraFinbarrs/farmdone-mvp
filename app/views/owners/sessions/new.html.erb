@@ -1,36 +1,39 @@
 <main class="owner-sessions-new">
-  <h1 class="text-title-md">Log Into Your Account</h2>
+  <h1 class="text-headline-md mt-6">Log Into Your Account</h2>
   <%= render "owners/shared/access_buttons" %>
   
   <%= form_with(model: resource, as: :resource_name, url: owner_session_path) do |f| %>
     <p>What will you use to sign in?</p>
-    <div data-controller="login-toggle" class="flex flex-col gap-4">
-      <div class="field">
-        <%= f.radio_button :login_type, "email", data: { action: "change->login-toggle#toggle"} %>
-        <%= f.label :login_type, "Email" %>
-        <%= f.radio_button :login_type, "phone_number", data: { action: "change->login-toggle#toggle"}%>
-        <%= f.label :login_type, "Phone Number" %>
+    <div data-controller="login-toggle" class="flex flex-col gap-6 w-full">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-2">
+          <%= f.radio_button :login_type, "email", data: { action: "change->login-toggle#toggle"} %>
+          <%= f.label :login_type, "Email" %>
+        </span>
+        <span class="flex items-center gap-2">
+          <%= f.radio_button :login_type, "phone_number", data: { action: "change->login-toggle#toggle"}%>
+          <%= f.label :login_type, "Phone Number" %>
+        </span>
       </div>
       <div class="field" data-login-toggle-target="generalContainer">
         <p><%= f.email_field :email,
               placeholder: "Email/Phone Number",
-              disabled: true,
+              disabled: true, class: "w-full",
               aria: { label: "Email" } %></p>
       </div>
       <div class="field hidden" data-login-toggle-target="emailContainer">
-        <p><%= f.email_field :email,
+        <p><%= f.email_field :email, class: "w-full",
               autocomplete: "email", placeholder: "Email",
               aria: { label: "Email" } %></p>
       </div>
       <div class="field hidden" data-login-toggle-target="phoneContainer">
-        <p><%= f.telephone_field :mobile_number,
+        <p><%= f.telephone_field :mobile_number, class: "w-full",
               autocomplete: "tel", placeholder: "Phone Number",
               aria: { label: "Phone Number" } %></p>
       </div>
     </div>
   
-    <div class="field">
-      <p><%= f.label :password, class: "sr-only"%></p>
+    <div class="field w-full">
       <p><%= f.password_field :password, 
             autocomplete: "current-password", 
             placeholder: "Password", 
@@ -38,16 +41,50 @@
     </div>
   
     <% if devise_mapping.rememberable? %>
-      <div class="field">
+      <div class="field flex items-center gap-2">
         <%= f.check_box :remember_me %>
         <%= f.label :remember_me %>
       </div>
     <% end %>
   
-    <div class="actions">
-      <%= f.submit "Log in" %>
+    <div class="actions w-full flex justify-center gap-2">
+      <%= f.button type: :submit, class: "btn-primary flex items-center justify-center gap-2" do %>
+        <i class="fa-solid fa-right-to-bracket btn-primary-icon"></i>
+        <span class="btn-primary-text">Log in</span>
+      <% end %>
+
+      <%= link_to new_password_path(resource_name), class: "btn-primary flex items-center" do %>
+        <i class="fa-solid fa-key btn-primary-icon"></i>
+        <p class="btn-primary-text">Forgot your password?</p>
+      <% end %>
     </div>
+
   <% end %>
+   <div class="w-full flex items-center justify-center gap-1">
+      <hr class="flex-grow">
+      <span class="px-3">
+        or sign in with
+      </span>
+      <hr class="flex-grow  ">
+    </div>
+
+    <div class="flex gap-2.5">
+      <%= link_to "#", class: "btn-icon", target: "_blank", rel: "noopener" do %>
+          <i class="fa-brands fa-facebook-f"></i>
+      <% end %>
+
+      <%= link_to "#", class: "btn-icon", target: "_blank", rel: "noopener" do %>
+          <i class="fa-brands fa-x-twitter"></i>
+      <% end %>
+
+      <%= link_to "#", class: "btn-icon", target: "_blank", rel: "noopener" do %>
+          <i class="fa-brands fa-reddit-alien"></i>
+      <% end %>
+    </div>
+
+    <p class="">Check out other useful options below!</p>
   
   <%= render "owners/shared/links" %>
+
+  <div class="bb mb-6"></div>
 </main>

@@ -1,5 +1,5 @@
 <nav>
-    <div class="nav-outer-container">
+    <div class="nav-outer-container <%= (action_name == "app") ? 'bg-dark' : 'bg-light'%>">
         <div class="nav-inner-container">
             <input type="checkbox" id="mobile-menu-toggle" class="menu-checkbox" />
             <div class="top">

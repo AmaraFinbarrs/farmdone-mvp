@@ -2,8 +2,15 @@ nav{
   font-size: var( --small-title-text-font-size);
   font-weight: 600;
 
-    .nav-outer-container{
+    .bg-dark{
         background: var(--color-primary-100);
+    }
+    .bg-light{
+        background: var(--color-primary-10);
+    }
+
+    .nav-outer-container{
+        /* background: var(--color-primary-100); */
         height: 7rem;
         padding: 2rem 1rem 1rem;
         position: relative;
