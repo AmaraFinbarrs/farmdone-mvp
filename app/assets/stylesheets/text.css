@@ -1,0 +1,67 @@
+
+/* ==========================================
+   BODY TEXT CLASSES
+   ========================================== */
+.text-body-sm {
+  font-size: var(--small-body-text-font-size);
+}
+.text-body-md {
+  font-size: var(--medium-body-text-font-size);
+}
+.text-body-lg {
+  font-size: var(--large-body-text-font-size);
+}
+
+/* ==========================================
+   TITLE TEXT CLASSES
+   ========================================== */
+.text-title-sm {
+  font-size: var(--small-title-text-font-size);
+}
+.text-title-md {
+  font-size: var(--medium-title-text-font-size);
+}
+.text-title-lg {
+  font-size: var(--large-title-text-font-size);
+}
+
+/* ==========================================
+   LABEL TEXT CLASSES
+   ========================================== */
+.text-label-sm {
+  font-size: var(--small-label-text-font-size);
+}
+.text-label-md {
+  font-size: var(--medium-label-text-font-size);
+}
+.text-label-lg {
+  font-size: var(--large-label-text-font-size);
+}
+
+/* ==========================================
+   HEADLINE TEXT CLASSES
+   ========================================== */
+.text-headline-sm {
+  font-size: var(--small-headline-text-font-size);
+}
+.text-headline-md {
+  font-size: var(--medium-headline-text-font-size);
+  font-weight: 300;
+}
+.text-headline-lg {
+  font-size: var(--large-headline-text-font-size);
+}
+
+/* ==========================================
+   DISPLAY TEXT CLASSES
+   ========================================== */
+.text-display-sm {
+  font-size: var(--small-display-text-font-size);
+}
+.text-display-md {
+  font-size: var(--medium-display-text-font-size);
+}
+.text-display-lg {
+  font-size: var(--large-display-text-font-size);
+}
+
