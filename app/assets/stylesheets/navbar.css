@@ -25,7 +25,7 @@ nav{
         border-radius: 0.625rem;
         position: absolute;
         width: calc(100vw - 2rem);
-        border: 1px solid var(--color-primary-60);
+        border: 1px solid var(--color-primary-100-3);
         z-index: 1000;
 
         /* Following the hierarchy of its element */
