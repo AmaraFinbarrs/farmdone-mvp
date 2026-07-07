@@ -22,10 +22,6 @@ form{
         gap: 8px;
     }
 
-    /* .field *{
-        outline: 1px solid red;
-    } */
-
     input[type=radio],
     input[type=checkbox]{
         width: 24px;
@@ -35,12 +31,11 @@ form{
         /* border-radius: 50%; */
         background: var(--color-primary-10);
         border: 2px solid var(--color-primary-100);
+        cursor: pointer;
     }
 
     input[type=radio]:checked,
     input[type=checkbox]:checked{
-       /* background: var(--color-primary-100); */
-
         border-color: var(--color-primary-100);
         background-image: url("primary-logo.png");
         background-size: 100%;
@@ -48,7 +43,8 @@ form{
         background-position: center;
     }
 
-    input[type="radio"]:hover {
+    input[type="radio"]:hover,
+    input[type=checkbox]:hover {
         background-color: var(--color-primary-20);
     }
 

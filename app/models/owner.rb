@@ -8,4 +8,10 @@ class Owner < ApplicationRecord
   has_many :farms, dependent: :destroy
 
   attr_accessor :login_type
+
+  validates :mobile_number, uniqueness: true, allow_blank: true
+  validates :email, uniqueness: true, format: { with: Devise.email_regexp, message: "is formatted incorrectly." }, allow_blank: true
+  validates :date_of_birth, presence: true
+  validates :firstname, :lastname, presence: true
+  #    format: { with: Devise.text_regexp, message: "can only contain letters, spaces, hyphens, or apostrophes" }
 end

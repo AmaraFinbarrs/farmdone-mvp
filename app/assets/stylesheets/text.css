@@ -17,12 +17,15 @@
    ========================================== */
 .text-title-sm {
   font-size: var(--small-title-text-font-size);
+  font-weight: 700;
 }
 .text-title-md {
   font-size: var(--medium-title-text-font-size);
+  font-weight: 700;
 }
 .text-title-lg {
   font-size: var(--large-title-text-font-size);
+  font-weight: 700;
 }
 
 /* ==========================================
@@ -43,13 +46,15 @@
    ========================================== */
 .text-headline-sm {
   font-size: var(--small-headline-text-font-size);
+  font-weight: 200;
 }
 .text-headline-md {
   font-size: var(--medium-headline-text-font-size);
-  font-weight: 300;
+  font-weight: 200;
 }
 .text-headline-lg {
   font-size: var(--large-headline-text-font-size);
+  font-weight: 200;
 }
 
 /* ==========================================
@@ -57,11 +62,14 @@
    ========================================== */
 .text-display-sm {
   font-size: var(--small-display-text-font-size);
+  font-weight: 200;
 }
 .text-display-md {
   font-size: var(--medium-display-text-font-size);
+  font-weight: 100;
 }
 .text-display-lg {
   font-size: var(--large-display-text-font-size);
+  font-weight: 100;
 }
 

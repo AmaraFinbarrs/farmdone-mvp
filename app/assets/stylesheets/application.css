@@ -162,13 +162,11 @@ nav, footer{
 main{
   flex: 1 1 auto;
   overflow-y: auto;
-  padding-bottom: 1rem;
+  padding: 1.5rem;
   position: relative;
   
 }
-h1, h2, h3 {
-  font-weight: 700;
-}
-p{
-  font-weight:400;
+
+p, li{
+  font-weight:500;
 }
