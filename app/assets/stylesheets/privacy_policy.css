@@ -1,8 +1,8 @@
 .privacy-policy-container {
   width: fit-content;
   height: fit-content;
-  margin: 16px;
-  background: var(--color-accent-15);
+  margin: 0.5rem 1rem;
+  background: var(--color-primary-20);
   border-radius: 10px;
   box-shadow: var(--elevation-5);
   padding: 1.5rem;
@@ -25,7 +25,7 @@ ul li {
 
     .privacy-policy-container {
         width: 80%;
-        margin: 16px auto;
+        margin: 0.5rem auto;
     }
 }
 
@@ -37,6 +37,6 @@ ul li {
 
     .privacy-policy-container {
         width: 50%;
-        margin: 16px auto;
+        margin: 0.5rem auto;
     }
 }

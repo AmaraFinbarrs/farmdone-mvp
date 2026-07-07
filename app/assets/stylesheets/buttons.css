@@ -4,7 +4,7 @@
 .btn-primary {
   padding: 1rem;
   border-radius: 5px;
-  border: 1px solid var(--color-primary-100);
+  border: 1px solid rgba(69, 122, 0, 0.5);
   cursor: pointer;
   transition: background-color 0.2s ease
 }
