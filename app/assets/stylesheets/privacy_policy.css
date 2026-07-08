@@ -1,12 +1,28 @@
 .privacy-policy-container {
-  width: fit-content;
+  width: 90%;
   height: fit-content;
-  margin: 0.5rem 1rem;
+  margin: 0.5rem auto;
   background: var(--color-primary-20);
   border-radius: 10px;
   box-shadow: var(--elevation-5);
   padding: 1.5rem;
 }
+
+.back-to-top{
+    width: 90%;
+    margin: 0.5rem auto;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+
+    a {
+        position: fixed;
+        z-index: 50;
+        bottom: 10rem;
+        right: 1.5rem; 
+    }
+}
+
 ul li {
   list-style-type: square;
   list-style-position: inside;
@@ -15,6 +31,10 @@ ul li {
 .required-asterisk {
   color: var(--color-danger-100);
   /* font-weight: bold; */
+}
+
+.nested-list {
+    margin-left: 1.5rem;
 }
 
 @media (width >= 744px) {

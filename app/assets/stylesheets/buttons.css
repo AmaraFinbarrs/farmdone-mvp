@@ -61,7 +61,7 @@
 ==================================*/
 .btn-icon{
   border: 1px solid var(--color-primary-100);
-  width: 2rem;
+  width: 3rem;
   aspect-ratio: 1;
   border-radius: 0.3125rem;
 
@@ -79,6 +79,30 @@
 .btn-icon:hover{
   background: var(--color-primary-20);
 }
+
+.btn-icon-accent{
+  border: 1px solid var(--color-secondary-100);
+  color: var(--color-secondary-100);
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 0.3125rem;
+  background-color: var(--color-secondary-20);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: background-color 0.2s ease;
+
+  i{
+    font-size: 1rem;
+  }
+}
+
+.btn-icon-accent:hover{
+  background: var(--color-secondary-60);
+}
+
 
 /* ==============================
 INFO BUTTON STYLES
