@@ -168,5 +168,21 @@ main{
 }
 
 p, li{
-  font-weight:500;
+  font-weight: 500;
+}
+
+
+@media (width >= 744px) {
+  p, li{
+    font-size: var( --medium-body-text-font-size);
+    font-weight: 400;
+  }
+}
+
+@media (width >= 1024px) {
+
+  p,li{
+    font-size: var( --large-body-text-font-size);
+    font-weight: 400;
+  }
 }
