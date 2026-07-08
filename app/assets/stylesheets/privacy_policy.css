@@ -39,6 +39,10 @@ ul li {
   a:active{
     color: var(--color-secondary-100);
   }
+
+   a:visited{
+    color: var(--color-secondary-60);
+  }
 }
 
 .required-asterisk {

@@ -36,3 +36,7 @@ footer i {
 .footer-link:active{
   color: var(--color-primary-100-4);
 }
+
+.footer-link:visited{
+  color: var(--color-secondary-60);
+}
