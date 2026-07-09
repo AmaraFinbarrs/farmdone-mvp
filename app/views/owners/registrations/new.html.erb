@@ -19,6 +19,14 @@
         <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", 
         aria: { label: "Date of Birth" }, placeholder: "Date of Birth" %>
       </div>
+
+      <div class="field">
+        <%= f.text_field :country, autocomplete: "Country", 
+        aria: { label: "Country" }, placeholder: "Country" %>
+
+        <%= f.text_field :state, 
+        aria: { label: "State" }, placeholder: "State" %>
+      </div>
     <% end %>
 
     <%= render "owners/shared/login_toggle", f:f %>
