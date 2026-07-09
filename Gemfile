@@ -84,3 +84,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+# Embed the entire ISO country database
+gem "countries", "~> 8.1"
