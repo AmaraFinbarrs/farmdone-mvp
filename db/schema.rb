@@ -68,6 +68,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
     t.datetime "confirmed_at"
+    t.string "country", default: "", null: false
+    t.string "country_code", default: "", null: false
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at"
     t.string "current_sign_in_ip"
@@ -75,23 +77,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
     t.integer "failed_attempts", default: 0, null: false
-    t.string "firstname"
+    t.string "firstname", default: "", null: false
     t.datetime "last_sign_in_at"
     t.string "last_sign_in_ip"
-    t.string "lastname"
+    t.string "lastname", default: "", null: false
     t.datetime "locked_at"
-    t.string "middlename"
+    t.string "login_type", default: "", null: false
+    t.string "middlename", default: "", null: false
     t.string "mobile_number", default: "", null: false
-    t.string "profile_photo_url"
+    t.string "profile_photo_url", default: "", null: false
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
     t.integer "sign_in_count", default: 0, null: false
+    t.string "state", default: "", null: false
     t.string "unconfirmed_email"
     t.string "unlock_token"
     t.datetime "updated_at", null: false
     t.index ["confirmation_token"], name: "index_owners_on_confirmation_token", unique: true
     t.index ["email"], name: "index_owners_on_email", unique: true
+    t.index ["login_type"], name: "index_owners_on_login_type", unique: true
     t.index ["mobile_number"], name: "index_owners_on_mobile_number", unique: true
     t.index ["reset_password_token"], name: "index_owners_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_owners_on_unlock_token", unique: true
