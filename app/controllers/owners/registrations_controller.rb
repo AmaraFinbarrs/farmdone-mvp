@@ -11,7 +11,6 @@ class Owners::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource
   def create
-    fail
     super
   end
 
