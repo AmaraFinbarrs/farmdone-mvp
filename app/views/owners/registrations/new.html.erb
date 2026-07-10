@@ -8,28 +8,38 @@
     <%= field_set_tag "About You", class: "w-full" do %>
       <div class="field">
         <%= f.text_field :firstname, autocomplete: "firstname", 
-        aria: { label: "First Name" }, placeholder: "First Name" %>
+        aria: { label: "First Name" }, placeholder: "First Name",
+        value: f.object.firstname.presence %>
 
         <%= f.text_field :middlename, autocomplete: "middlename", 
-        aria: { label: "Middle Name" }, placeholder: "Middle Name" %>
+        aria: { label: "Middle Name" }, placeholder: "Middle Name",
+        value: f.object.middlename.presence %>
       </div>
 
       <div class="field">
         <%= f.text_field :lastname, autocomplete: "lastname", 
-        aria: { label: "Last Name" }, placeholder: "Last Name" %>
+        aria: { label: "Last Name" }, placeholder: "Last Name",
+        value: f.object.lastname.presence %>
 
         <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", max: 16.years.ago.to_date,
-        aria: { label: "Date of Birth" }, placeholder: "Date of Birth" %>
+        aria: { label: "Date of Birth" }, placeholder: "Date of Birth",
+        value: f.object.date_of_birth.presence %>
       </div>
 
-      <div class="field">
-        <%= f.text_field :state, 
-        aria: { label: "State" }, placeholder: "State" %>
-      </div>
+      <div class="field" data-controller="country-states">
+      <%# 1. Country Dropdown %>
+        <%= f.select :country, 
+                     country_options_for_select,
+                     { prompt: "Select Country:", selected: f.object.country.presence},
+                     { aria: { label: "Resident Country" }, "data-action" => "change->country-states#updateStates" } 
+        %>
 
-      <div class="field">
-        <%= f.select :country, options_for_select(world_countries_pills), 
-        aria: { label: "Country" }, prompt: "Select your country:" %>
+        <%# 2. State Dropdown %>
+        <%= f.select :state, 
+                     state_options_for_select(f.object.country),
+                     { prompt: "Select State:", selected: f.object.state.presence}, 
+                     { aria: { label: "Resident State" }, "data-country-states-target" => "stateSelect" } 
+        %>
       </div>
     <% end %>
 
