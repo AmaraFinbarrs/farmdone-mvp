@@ -1,9 +1,25 @@
 module ApplicationHelper
-  def world_countries_pills
-    # Loads instantly from local machine memory
-    ISO3166::Country.all.map do |country|
-      # Generates: ["🇳🇬 Nigeria", "NG"]
-      [ "#{country.emoji_flag} #{country.common_name}", country.alpha2 ]
-    end.sort_by { |label, _code| label }
+  # 1. Dedicated Country Name Dropdown (e.g., "🇳🇬 Nigeria" -> "NG")
+  def country_options_for_select
+    WORLD_COUNTRIES_DICTIONARY.map do |key, data|
+      [ "#{data['flag']} #{data['name']}", data["initials"] ]
+    end.sort_by { |label, _value| label }
+  end
+
+  # 2. Dedicated Phone Prefix Dropdown (e.g., "+234 (Nigeria)" -> "234")
+  def country_code_options_for_select
+    WORLD_COUNTRIES_DICTIONARY.map do |key, data|
+      [ "+#{data['country_code']} (#{data['name']})", data["country_code"] ]
+    end.sort_by { |label, _value| label }
+  end
+
+  # 3. Dedicated State Dropdown based on a chosen country initials code
+  def state_options_for_select(country_initials)
+    country_data = WORLD_COUNTRIES_DICTIONARY[country_initials.to_s.upcase]
+    return [] unless country_data && country_data["states"]
+
+    country_data["states"].map do |key, state|
+      [ state["name"], state["initials"] ]
+    end.sort_by { |name, _value| name }
   end
 end
