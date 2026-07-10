@@ -87,3 +87,5 @@ end
 
 # Embed the entire ISO country database
 gem "countries", "~> 8.1"
+
+gem "benchmark", "~> 0.5.0"
