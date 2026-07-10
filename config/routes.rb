@@ -34,4 +34,6 @@ Rails.application.routes.draw do
 
   get "workers_application/dashboard"
   get "owners_application/dashboard"
+
+  get "/countries/:country_id/states", to: "application#states", as: :country_states, defaults: { format: "json" }
 end
