@@ -10,20 +10,20 @@ class Owner < ApplicationRecord
 
   # Name validations
   validates :firstname, :lastname, presence: true,
-    format: { with: AppConfig::TEXT_REGEXP, message: "can only contain letters, spaces, hyphens, or apostrophes" }
+    format: { with: AppConfig::TEXT_REGEXP, message: "isn't a valid name" }
 
   validates :middlename, allow_blank: true,
-    format: { with: AppConfig::TEXT_REGEXP, message: "can only contain letters, spaces, hyphens, or apostrophes" }
+    format: { with: AppConfig::TEXT_REGEXP, message: "isn't a valid name" }
 
   # Uniqueness validations (Crucial to allow blank here)
   validates :email, :mobile_number, uniqueness: true, allow_blank: true
 
   # Format validations
   validates :mobile_number, allow_blank: true,
-    format: { with: AppConfig::SAFE_PHONE_REGEX, message: "must be a valid phone number" }
+    format: { with: AppConfig::SAFE_PHONE_REGEX, message: "isn't valid" }
 
   validates :email, allow_blank: true,
-    format: { with: Devise.email_regexp, message: "must be a valid email address" }
+    format: { with: Devise.email_regexp, message: "isn't valid" }
 
   # Date of Birth validation
   validates :date_of_birth, presence: true,
@@ -33,7 +33,7 @@ class Owner < ApplicationRecord
   validates :login_type, presence: { message: "You need to select either Email or Phone Number as a way to sign in." }
   validates :login_type, inclusion: {
     in: %w[email phone_number],
-    message: "is invalid. Please choose a valid sign-in method."
+    message: "Please choose a valid sign-in method."
   }, allow_blank: true
 
   # Dependent Conditional Presence validations
