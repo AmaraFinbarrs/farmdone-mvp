@@ -8,29 +8,40 @@ class Owner < ApplicationRecord
 
   attr_accessor :login_type
 
+  # Name validations
   validates :firstname, :lastname, presence: true,
     format: { with: AppConfig::TEXT_REGEXP, message: "can only contain letters, spaces, hyphens, or apostrophes" }
-  validates :middlename, format: { with: AppConfig::TEXT_REGEXP, message: "can only contain letters, spaces, hyphens, or apostrophes" }, allow_blank: true
-  validates :mobile_number, uniqueness: true, allow_blank: true,
-    format: { with: AppConfig::SAFE_PHONE_REGEX, message: "is invalid" }
-  validates :email, uniqueness: true,
-    format: { with: Devise.email_regexp, message: "can only contain numbers and standard symbols (+ as the start, -, parenthesis)" }, allow_blank: true
+
+  validates :middlename, allow_blank: true,
+    format: { with: AppConfig::TEXT_REGEXP, message: "can only contain letters, spaces, hyphens, or apostrophes" }
+
+  # Uniqueness validations (Crucial to allow blank here)
+  validates :email, :mobile_number, uniqueness: true, allow_blank: true
+
+  # Format validations
+  validates :mobile_number, allow_blank: true,
+    format: { with: AppConfig::SAFE_PHONE_REGEX, message: "must be a valid phone number" }
+
+  validates :email, allow_blank: true,
+    format: { with: Devise.email_regexp, message: "must be a valid email address" }
+
+  # Date of Birth validation
   validates :date_of_birth, presence: true,
     comparison: { less_than_or_equal_to: 16.years.ago.to_date, message: "must be at least 16 years old" }
+
+  # Virtual Attribute (login_type) validations
   validates :login_type, presence: { message: "You need to select either Email or Phone Number as a way to sign in." }
   validates :login_type, inclusion: {
     in: %w[email phone_number],
     message: "is invalid. Please choose a valid sign-in method."
-  }
-  validate :at_least_one_identifier
+  }, allow_blank: true
+
+  # Dependent Conditional Presence validations
+  validates :email, presence: { message: "is required when Email is selected." }, if: -> { login_type == "email" }
+  validates :mobile_number, presence: { message: "is required when Phone Number is selected." }, if: -> { login_type == "phone_number" }
+
 
   private
-
-  def at_least_one_identifier
-    if email.blank? && mobile_number.blank?
-       errors.add(:base, "You must provide either a mobile number or an email address.")
-    end
-  end
 
   def email_required?
     false
