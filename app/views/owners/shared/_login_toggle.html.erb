@@ -6,7 +6,7 @@
         <div class="flex items-center gap-2">
             <%= f.radio_button :login_type, "email", 
                 data: { action: "change->login-toggle#toggle"},
-                checked: (f.object.login_type.present? && f.object.login_type == "email")%>
+                checked: (f.object.login_type == 'email')%>
             <%= f.label :login_type do %>
                 <span>Email</span>
             <% end %>
@@ -14,7 +14,7 @@
         <div class="flex items-center gap-2">
             <%= f.radio_button :login_type, "phone_number", 
                 data: { action: "change->login-toggle#toggle"},
-                checked: (f.object.login_type.present? && f.object.login_type == "phone_number")%>
+                checked: (f.object.login_type == 'mobile_number')%>
             <%= f.label :login_type do %>
                 <span>Phone Number</span>
             <% end %>
