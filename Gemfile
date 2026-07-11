@@ -72,6 +72,9 @@ group :development, :test do
 
   # Read .env.development file
   gem "dotenv-rails"
+
+  # Test Emails
+  gem "letter_opener"
 end
 
 group :development do
