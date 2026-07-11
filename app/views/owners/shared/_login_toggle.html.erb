@@ -1,23 +1,24 @@
 
 <%= field_set_tag("<span>What will you use to sign in?</span><span class='required-astericks'>*</span>".html_safe) do %>
+    <p><em> Please select one sign up method.</em></p>
     <div data-controller="login-toggle" class="flex flex-col gap-6 w-full">
         <div class="flex items-center gap-4">
-        <span class="flex items-center gap-2">
+        <div class="flex items-center gap-2">
             <%= f.radio_button :login_type, "email", 
                 data: { action: "change->login-toggle#toggle"},
                 checked: (f.object.login_type.present? && f.object.login_type == "email")%>
             <%= f.label :login_type do %>
                 <span>Email</span>
             <% end %>
-        </span>
-        <span class="flex items-center gap-2">
+        </div>
+        <div class="flex items-center gap-2">
             <%= f.radio_button :login_type, "phone_number", 
                 data: { action: "change->login-toggle#toggle"},
                 checked: (f.object.login_type.present? && f.object.login_type == "phone_number")%>
             <%= f.label :login_type do %>
                 <span>Phone Number</span>
             <% end %>
-        </span>
+        </div>
         </div>
 
         <div class="field <%="hidden" if f.object.login_type.nil? || f.object.mobile_number.present? %>" data-login-toggle-target="emailContainer">

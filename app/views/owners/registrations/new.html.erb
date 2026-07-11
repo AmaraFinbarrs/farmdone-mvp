@@ -70,6 +70,9 @@
     <%= render "owners/shared/login_toggle", f:f %>
   
     <%= field_set_tag("<span>Create a Secure Password</span><span class='required-astericks'>*</span>".html_safe) do %>
+      <% if @minimum_password_length %>
+        <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <% end %>
       <div class="field">
           <%= f.label :password, class: "label-absolute" do %>
             <span>Password</span>
