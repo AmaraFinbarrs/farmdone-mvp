@@ -9,26 +9,26 @@
       <div class="field">
         <%= f.text_field :firstname, autocomplete: "firstname", 
         aria: { label: "First Name" }, placeholder: "First Name",
-        value: f.object.firstname.presence %>
+        value: f.object.firstname.presence, class: "w-1/2" %>
 
         <%= f.text_field :middlename, autocomplete: "middlename", 
         aria: { label: "Middle Name" }, placeholder: "Middle Name",
-        value: f.object.middlename.presence %>
+        value: f.object.middlename.presence, class: "w-1/2" %>
       </div>
 
       <div class="field">
         <%= f.text_field :lastname, autocomplete: "lastname", 
         aria: { label: "Last Name" }, placeholder: "Last Name",
-        value: f.object.lastname.presence %>
+        value: f.object.lastname.presence, class: "w-1/2" %>
 
         <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", max: 16.years.ago.to_date,
         aria: { label: "Date of Birth" }, placeholder: "Date of Birth",
-        value: f.object.date_of_birth.presence %>
+        value: f.object.date_of_birth.presence, class: "w-1/2" %>
       </div>
 
       <div class="field" data-controller="country-states">
       <%# 1. Country Dropdown %>
-        <%= f.select :country, 
+        <%= f.select :country,
                      country_options_for_select,
                      { prompt: "Select Country:", selected: f.object.country.presence},
                      { aria: { label: "Resident Country" }, "data-action" => "change->country-states#updateStates" } 
@@ -38,7 +38,7 @@
         <%= f.select :state, 
                      state_options_for_select(f.object.country),
                      { prompt: "Select State:", selected: f.object.state.presence}, 
-                     { aria: { label: "Resident State" }, "data-country-states-target" => "stateSelect" } 
+                     { aria: { label: "Resident State" }, "data-country-states-target" => "stateSelect" }
         %>
       </div>
     <% end %>
@@ -51,12 +51,12 @@
           <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
         <% end %>-->
           <%= f.password_field :password, autocomplete: "new-password", 
-          aria: { label: "Password" }, placeholder: "Password" %>
+          aria: { label: "Password" }, placeholder: "Password", class: "w-full" %>
       </div>
     
       <div class="field">
           <%= f.password_field :password_confirmation, autocomplete: "new-password", 
-          aria: { label: "Confirm Password" }, placeholder: "Confirm Password" %>
+          aria: { label: "Confirm Password" }, placeholder: "Confirm Password", class: "w-full"%>
       </div>
     <% end %>
   
