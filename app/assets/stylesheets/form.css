@@ -17,10 +17,17 @@ form{
         padding: 1rem;
         border-radius: 5px;
     }
-    .field:not(.hidden), .field_with_errors{
+    .field:not(.hidden), .field_with_errors, .subfield{
         width: 100%;
         display: flex;
         gap: 8px;
+        position: relative;
+    }
+
+    .label-absolute{
+        position: absolute;
+        left: 0.53rem;
+        top: 1.10rem;
     }
 
     input[type=radio],
@@ -49,9 +56,6 @@ form{
         background-color: var(--color-primary-20);
     }
 
-    select{
-        width: 50%;
-    }
 
     input[type="email"], 
     input[type="tel"], 
@@ -64,6 +68,7 @@ form{
         border-radius: 5px;
         background: var(--color-primary-20);
         flex: 0 0 auto;
+        width: 100%;
     }
 
     .actions{

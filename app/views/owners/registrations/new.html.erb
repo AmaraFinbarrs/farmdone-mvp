@@ -7,39 +7,61 @@
 
     <%= field_set_tag "About You", class: "w-full" do %>
       <div class="field">
-        <%= f.text_field :firstname, autocomplete: "firstname", 
-        aria: { label: "First Name" }, placeholder: "First Name",
-        value: f.object.firstname.presence, class: "w-1/2" %>
 
-        <%= f.text_field :middlename, autocomplete: "middlename", 
-        aria: { label: "Middle Name" }, placeholder: "Middle Name",
-        value: f.object.middlename.presence, class: "w-1/2" %>
+        <div class="subfield">
+          <%= f.label :firstname, class: "label-absolute" do %>
+            First Name
+          <% end %>
+          <%= f.text_field :firstname, autocomplete: "firstname",
+          aria: { label: "First Name" },
+          value: f.object.firstname.presence %>
+        </div>
+
+        <div class="subfield">
+          <%= f.label :middlename, class: "label-absolute" do %>
+            Middle Name
+          <% end %>
+          <%= f.text_field :middlename, autocomplete: "middlename",
+          aria: { label: "Middle Name" },
+          value: f.object.middlename.presence %>
+        </div>
       </div>
 
       <div class="field">
-        <%= f.text_field :lastname, autocomplete: "lastname", 
-        aria: { label: "Last Name" }, placeholder: "Last Name",
-        value: f.object.lastname.presence, class: "w-1/2" %>
+        <div class="subfield">
+          <%= f.label :lastname, class: "label-absolute" do %>
+            Last Name
+          <% end %>
+          <%= f.text_field :lastname, autocomplete: "lastname",
+          aria: { label: "Last Name" },
+          value: f.object.lastname.presence %>
+        </div>
 
-        <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", max: 16.years.ago.to_date,
-        aria: { label: "Date of Birth" }, placeholder: "Date of Birth",
-        value: f.object.date_of_birth.presence, class: "w-1/2" %>
+        <div class="subfield">
+          <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", max: 16.years.ago.to_date,
+          aria: { label: "Date of Birth" },
+          value: f.object.date_of_birth.presence %>
+        </div>
       </div>
 
       <div class="field" data-controller="country-states">
       <%# 1. Country Dropdown %>
-        <%= f.select :country,
-                     country_options_for_select,
-                     { prompt: "Select Country:", selected: f.object.country.presence},
-                     { aria: { label: "Resident Country" }, "data-action" => "change->country-states#updateStates" } 
-        %>
+        <div class="subfield">
+          <%= f.select :country,
+                       country_options_for_select,
+                       { prompt: "Select Country:", selected: f.object.country.presence},
+                       { aria: { label: "Resident Country" }, "data-action" => "change->country-states#updateStates" }
+          %>
+        </div>
 
         <%# 2. State Dropdown %>
-        <%= f.select :state, 
-                     state_options_for_select(f.object.country),
-                     { prompt: "Select State:", selected: f.object.state.presence}, 
-                     { aria: { label: "Resident State" }, "data-country-states-target" => "stateSelect" }
-        %>
+        <div class="subfield">
+          <%= f.select :state,
+                       state_options_for_select(f.object.country),
+                       { prompt: "Select State:", selected: f.object.state.presence},
+                       { aria: { label: "Resident State" }, "data-country-states-target" => "stateSelect" }
+          %>
+        </div>
       </div>
     <% end %>
 
@@ -47,16 +69,22 @@
   
     <%= field_set_tag "Create a Secure Password", class: "w-full" do %>
       <div class="field">
-        <!--<% if @minimum_password_length %>
-          <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-        <% end %>-->
+          <%= f.label :password, class: "label-absolute" do %>
+            Password
+          <% end %>
+          <!--<% if @minimum_password_length %>
+            <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+          <% end %>-->
           <%= f.password_field :password, autocomplete: "new-password", 
-          aria: { label: "Password" }, placeholder: "Password", class: "w-full" %>
+          aria: { label: "Password" }, class: "w-full" %>
       </div>
     
       <div class="field">
-          <%= f.password_field :password_confirmation, autocomplete: "new-password", 
-          aria: { label: "Confirm Password" }, placeholder: "Confirm Password", class: "w-full"%>
+        <%= f.label :password, class: "label-absolute" do %>
+          Confirm Password
+        <% end %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+        aria: { label: "Confirm Password" }, class: "w-full"%>
       </div>
     <% end %>
   
