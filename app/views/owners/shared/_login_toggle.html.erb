@@ -3,23 +3,27 @@
     <div data-controller="login-toggle" class="flex flex-col gap-6 w-full">
         <div class="flex items-center gap-4">
         <span class="flex items-center gap-2">
-            <%= f.radio_button :login_type, "email", data: { action: "change->login-toggle#toggle"} %>
+            <%= f.radio_button :login_type, "email", 
+                data: { action: "change->login-toggle#toggle"},
+                checked: (f.object.login_type.present? && f.object.login_type == "email")%>
             <%= f.label :login_type, "Email" %>
         </span>
         <span class="flex items-center gap-2">
-            <%= f.radio_button :login_type, "phone_number", data: { action: "change->login-toggle#toggle"}%>
+            <%= f.radio_button :login_type, "phone_number", 
+                data: { action: "change->login-toggle#toggle"},
+                checked: (f.object.login_type.present? && f.object.login_type == "phone_number")%>
             <%= f.label :login_type, "Phone Number" %>
         </span>
         </div>
 
-        <div class="field hidden" data-login-toggle-target="emailContainer">
-        <%= f.email_field :email, class: "w-full", autocomplete: "email", placeholder: "Email",
-        aria: { label: "Email" } %>
+        <div class="field <%="hidden" if f.object.login_type.nil? || f.object.mobile_number.present? %>" data-login-toggle-target="emailContainer">
+            <%= f.email_field :email, class: "w-full", autocomplete: "email", placeholder: "Email",
+            aria: { label: "Email" }, value: f.object.email.presence %>
         </div>
         
-        <div class="field hidden" data-login-toggle-target="phoneContainer">
-        <%= f.telephone_field :mobile_number, class: "w-full",
-        autocomplete: "tel", placeholder: "Phone Number", aria: { label: "Phone Number" } %>
+        <div class="field <%="hidden" if f.object.login_type.nil? || f.object.email.present? %>" data-login-toggle-target="phoneContainer">
+            <%= f.telephone_field :mobile_number, class: "w-full", autocomplete: "tel", 
+            placeholder: "Phone Number", aria: { label: "Phone Number" }, value: f.object.mobile_number.presence %>
         </div>
     </div>
 <% end %>
