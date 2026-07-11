@@ -4,6 +4,7 @@ form{
     flex-direction: column;
     align-items: start;
     gap: 1rem;
+    font-weight: 500;
 
     fieldset{
         width: 100%;
@@ -48,8 +49,8 @@ form{
         background-color: var(--color-primary-20);
     }
 
-    select, input[type="date"] {
-        width: inherit;
+    select{
+        width: 50%;
     }
 
     input[type="email"], 
@@ -62,7 +63,7 @@ form{
         padding: 1rem 0.5rem 1rem 0.5rem;
         border-radius: 5px;
         background: var(--color-primary-20);
-        flex: 1 1 auto;
+        flex: 0 0 auto;
     }
 
     .actions{
