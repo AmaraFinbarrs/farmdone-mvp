@@ -6,6 +6,7 @@
     <%= render "owners/shared/error_messages", resource: resource %>
 
     <%= field_set_tag "About You" do %>
+      <p><em> <span class="required-astericks">*</span>Please answer all the fields with asterisk.</em></p>
       <div class="field">
 
         <div class="subfield">
@@ -33,7 +34,7 @@
 
         <div class="subfield">
           <%= f.label :date_of_birth, class: "label-absolute" do %>
-            <span class="invisible-text">DD/MM/YYYY</span><span class="required-astericks">*</span>
+            <span>Date of Birth</span><span class="required-astericks">*</span>
           <% end %>
           <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", 
           max: 16.years.ago.to_date, value: f.object.date_of_birth.presence %>

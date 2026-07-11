@@ -21,14 +21,14 @@
         </div>
         </div>
 
-        <div class="field <%="hidden" if f.object.login_type.nil? || f.object.mobile_number.present? %>" data-login-toggle-target="emailContainer">
+        <div class="field <%="hidden" unless f.object.login_type == 'email' %>" data-login-toggle-target="emailContainer">
             <%= f.label :email, class: "label-absolute" do %>
                 <span>Email</span><span class="required-astericks">*</span>
             <% end %>
             <%= f.email_field :email, class: "w-full", autocomplete: "email", value: f.object.email.presence %>
         </div>
         
-        <div class="field <%="hidden" if f.object.login_type.nil? || f.object.email.present? %>" data-login-toggle-target="phoneContainer">
+        <div class="field <%="hidden" unless f.object.login_type == 'mobile_number'%>" data-login-toggle-target="phoneContainer">
             <%= f.label :mobile_number, class: "label-absolute" do %>
                 <span>Phone Number</span><span class="required-astericks">*</span>
             <% end %>
