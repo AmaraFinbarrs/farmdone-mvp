@@ -73,3 +73,12 @@
   font-weight: 100;
 }
 
+
+.required-astericks{
+  font-weight: 700;
+  color: var(--color-warning-100);
+}
+
+.invisible-text{
+  visibility: hidden;
+}

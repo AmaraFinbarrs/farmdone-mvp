@@ -5,61 +5,63 @@
 
     <%= render "owners/shared/error_messages", resource: resource %>
 
-    <%= field_set_tag "About You", class: "w-full" do %>
+    <%= field_set_tag "About You" do %>
       <div class="field">
 
         <div class="subfield">
           <%= f.label :firstname, class: "label-absolute" do %>
-            First Name
+            <span>First Name</span><span class="required-astericks">*</span>
           <% end %>
-          <%= f.text_field :firstname, autocomplete: "firstname",
-          aria: { label: "First Name" },
-          value: f.object.firstname.presence %>
+          <%= f.text_field :firstname, autocomplete: "firstname", value: f.object.firstname.presence %>
         </div>
 
         <div class="subfield">
           <%= f.label :middlename, class: "label-absolute" do %>
             Middle Name
           <% end %>
-          <%= f.text_field :middlename, autocomplete: "middlename",
-          aria: { label: "Middle Name" },
-          value: f.object.middlename.presence %>
+          <%= f.text_field :middlename, autocomplete: "middlename", value: f.object.middlename.presence %>
         </div>
       </div>
 
       <div class="field">
         <div class="subfield">
           <%= f.label :lastname, class: "label-absolute" do %>
-            Last Name
+            <span>Last Name</span><span class="required-astericks">*</span>
           <% end %>
-          <%= f.text_field :lastname, autocomplete: "lastname",
-          aria: { label: "Last Name" },
-          value: f.object.lastname.presence %>
+          <%= f.text_field :lastname, autocomplete: "lastname", value: f.object.lastname.presence %>
         </div>
 
         <div class="subfield">
-          <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", max: 16.years.ago.to_date,
-          aria: { label: "Date of Birth" },
-          value: f.object.date_of_birth.presence %>
+          <%= f.label :date_of_birth, class: "label-absolute" do %>
+            <span class="invisible-text">DD/MM/YYYY</span><span class="required-astericks">*</span>
+          <% end %>
+          <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", 
+          max: 16.years.ago.to_date, value: f.object.date_of_birth.presence %>
         </div>
       </div>
 
       <div class="field" data-controller="country-states">
       <%# 1. Country Dropdown %>
         <div class="subfield">
+          <%= f.label :country, class: "label-absolute" do %>
+            <span>Select Country:</span><span class="required-astericks">*</span>
+          <% end %>
           <%= f.select :country,
                        country_options_for_select,
-                       { prompt: "Select Country:", selected: f.object.country.presence},
-                       { aria: { label: "Resident Country" }, "data-action" => "change->country-states#updateStates" }
+                       { include_blank: true, selected: f.object.country.presence},
+                       { "data-action" => "change->country-states#updateStates" }
           %>
         </div>
 
         <%# 2. State Dropdown %>
         <div class="subfield">
+          <%= f.label :state, class: "label-absolute" do %>
+            <span>Select State:</span><span class="required-astericks">*</span>
+          <% end %>
           <%= f.select :state,
                        state_options_for_select(f.object.country),
-                       { prompt: "Select State:", selected: f.object.state.presence},
-                       { aria: { label: "Resident State" }, "data-country-states-target" => "stateSelect" }
+                       { include_blank: true, selected: f.object.state.presence},
+                       { "data-country-states-target" => "stateSelect" }
           %>
         </div>
       </div>
@@ -67,24 +69,22 @@
 
     <%= render "owners/shared/login_toggle", f:f %>
   
-    <%= field_set_tag "Create a Secure Password", class: "w-full" do %>
+    <%= field_set_tag("<span>Create a Secure Password</span><span class='required-astericks'>*</span>".html_safe) do %>
       <div class="field">
           <%= f.label :password, class: "label-absolute" do %>
-            Password
+            <span>Password</span>
           <% end %>
           <!--<% if @minimum_password_length %>
             <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
           <% end %>-->
-          <%= f.password_field :password, autocomplete: "new-password", 
-          aria: { label: "Password" }, class: "w-full" %>
+          <%= f.password_field :password, autocomplete: "new-password" %>
       </div>
     
       <div class="field">
         <%= f.label :password, class: "label-absolute" do %>
-          Confirm Password
+          <span>Confirm Password</span>
         <% end %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", 
-        aria: { label: "Confirm Password" }, class: "w-full"%>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password"%>
       </div>
     <% end %>
   
