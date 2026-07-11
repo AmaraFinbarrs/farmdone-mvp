@@ -6,8 +6,6 @@ class Owner < ApplicationRecord
   has_many :workers, dependent: :destroy
   has_many :farms, dependent: :destroy
 
-  attr_accessor :login_type
-
   # Name validations
   validates :firstname, :lastname, presence: true,
     format: { with: AppConfig::TEXT_REGEXP, message: "isn't a valid name" }
