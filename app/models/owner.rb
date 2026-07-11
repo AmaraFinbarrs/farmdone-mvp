@@ -17,6 +17,11 @@ class Owner < ApplicationRecord
     format: { with: Devise.email_regexp, message: "can only contain numbers and standard symbols (+ as the start, -, parenthesis)" }, allow_blank: true
   validates :date_of_birth, presence: true,
     comparison: { less_than_or_equal_to: 16.years.ago.to_date, message: "must be at least 16 years old" }
+  validates :login_type, presence: { message: "You need to select either Email or Phone Number as a way to sign in." }
+  validates :login_type, inclusion: {
+    in: %w[email phone_number],
+    message: "is invalid. Please choose a valid sign-in method."
+  }
   validate :at_least_one_identifier
 
   private
