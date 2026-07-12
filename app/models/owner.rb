@@ -28,7 +28,7 @@ class Owner < ApplicationRecord
     comparison: { less_than_or_equal_to: 16.years.ago.to_date, message: "must be at least 16 years old" }
 
   # Virtual Attribute (login_type) validations
-  validates :login_type, presence: { message: "You need to select either Email or Phone Number as a way to sign in." }
+  validates :login_type, presence: { message: "You must select one login method." }
   validates :login_type, inclusion: {
     in: %w[email phone_number],
     message: "Please choose a valid sign-in method."
@@ -37,6 +37,14 @@ class Owner < ApplicationRecord
   # Dependent Conditional Presence validations
   validates :email, presence: { message: "is required when Email is selected." }, if: -> { login_type == "email" }
   validates :mobile_number, presence: { message: "is required when Phone Number is selected." }, if: -> { login_type == "phone_number" }
+
+  # Enforce validation only when a password is being set or changed
+  validates :password,
+            format: {
+              with: AppConfig::PASSWORD_FORMAT,
+              message: "must include at least one uppercase letter, one lowercase letter, one number, and one special character"
+            },
+            if: :password_required?
 
 
   private
@@ -62,5 +70,10 @@ class Owner < ApplicationRecord
       # Default: Look up the user by their email (case-insensitive)
       where(conditions).where("lower(email) = ?", email&.strip&.downcase).first
     end
+  end
+
+  # Don't break Devise's internal password checks on standard logins
+  def password_required?
+    new_record? || password.present? || password_confirmation.present?
   end
 end
