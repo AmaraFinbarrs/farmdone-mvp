@@ -40,6 +40,9 @@ Rails.application.configure do
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
+  # Set assethost for adding images in action mailer views
+  config.action_mailer.asset_host = { host: "localhost", port: 3000 }
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 
@@ -79,4 +82,8 @@ Rails.application.configure do
   # Configure letter opener gem
   config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
+
+  # # Use shovel operator to append to the existing preview paths array
+  # config.action_mailer.preview_paths << "#{Rails.root}/test/preview"
+  config.action_mailer.show_previews = true
 end
