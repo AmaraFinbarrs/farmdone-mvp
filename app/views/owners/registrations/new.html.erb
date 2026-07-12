@@ -5,8 +5,8 @@
 
     <%= render "owners/shared/error_messages", resource: resource %>
 
-    <%= field_set_tag "About You" do %>
-      <p><em> <span class="required-astericks">*</span>Please answer all the fields with asterisk.</em></p>
+    <%= field_set_tag "" do %>
+      <p><em> <span class="required-astericks">*</span>Fields with asterisk are required.</em></p>
       <div class="field">
 
         <div class="subfield">
@@ -70,7 +70,8 @@
 
     <%= render "owners/shared/login_toggle", f:f %>
   
-    <%= field_set_tag("<span>Create a Secure Password</span><span class='required-astericks'>*</span>".html_safe) do %>
+    <%= field_set_tag "" do %>
+        <p><em>Create a secure password</em><span class="required-astericks">*</span></p>
       <% if @minimum_password_length %>
         <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
       <% end %>
