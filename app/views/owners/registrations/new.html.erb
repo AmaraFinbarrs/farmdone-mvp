@@ -6,7 +6,7 @@
     <%= render "owners/shared/error_messages", resource: resource %>
 
     <%= field_set_tag "" do %>
-      <p><em> <span class="required-astericks">*</span>Fields with asterisk are required.</em></p>
+      <p><em>Fields with asterisk are required</em><span class="required-astericks">*</span></p>
       <div class="field">
 
         <div class="subfield">
@@ -77,7 +77,7 @@
       <% end %>
       <div class="field">
           <%= f.label :password, class: "label-absolute" do %>
-            <span>Password</span>
+            <span>Password</span><span class="required-astericks">*</span>
           <% end %>
           <!--<% if @minimum_password_length %>
             <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
@@ -87,7 +87,7 @@
     
       <div class="field">
         <%= f.label :password, class: "label-absolute" do %>
-          <span>Confirm Password</span>
+          <span>Confirm Password</span><span class="required-astericks">*</span>
         <% end %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password"%>
       </div>
