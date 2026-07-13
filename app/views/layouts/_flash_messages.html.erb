@@ -1,0 +1,13 @@
+<!-- app/views/layouts/_flash_messages.html.erb -->
+<% flash.each do |type, message| %>
+  <% if type == 'notice' %>
+    <div class="">
+      <%= message %>
+    </div>
+  <% elsif type == 'alert' %>
+    <div class="">
+      <%= message %>
+    </div>
+  <% end %>
+<% end %>
+hhhhhhh
