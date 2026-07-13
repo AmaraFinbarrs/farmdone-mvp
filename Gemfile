@@ -47,14 +47,13 @@ gem "devise", "~> 5.0"
 gem "tailwindcss-rails", "~> 4.6"
 
 # Use omniauthable with devise
-gem "omniauth"
+gem "omniauth", ">= 2.0.0"
 gem "omniauth-rails_csrf_protection"
 
 # Add the specific providers for devise omniauthable
 gem "omniauth-google-oauth2"
 gem "omniauth-twitter2"
 gem "omniauth-facebook"
-gem "omniauth-tiktok"
 gem "omniauth-apple"
 
 group :development, :test do
