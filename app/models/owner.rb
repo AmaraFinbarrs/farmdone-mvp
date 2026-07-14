@@ -30,13 +30,13 @@ class Owner < ApplicationRecord
   # Virtual Attribute (login_type) validations
   validates :login_type, presence: { message: "You must select one login method." }
   validates :login_type, inclusion: {
-    in: %w[email phone_number],
+    in: %w[email mobile_number],
     message: "Please choose a valid sign-in method."
   }, allow_blank: true
 
   # Dependent Conditional Presence validations
   validates :email, presence: { message: "is required when Email is selected." }, if: -> { login_type == "email" }
-  validates :mobile_number, presence: { message: "is required when Phone Number is selected." }, if: -> { login_type == "phone_number" }
+  validates :mobile_number, presence: { message: "is required when Phone Number is selected." }, if: -> { login_type == "mobile_number" }
 
   # Enforce validation only when a password is being set or changed
   validates :password,
@@ -63,7 +63,7 @@ class Owner < ApplicationRecord
     email         = conditions.delete(:email)
 
     # 3. Authenticate based on what the toggle/checkbox says
-    if login_type == "phone" || login_type == "mobile_number"
+    if login_type == "mobile_number"
       # If the toggle is set to phone, look up the user ONLY by their mobile number
       where(conditions).find_by(mobile_number: mobile_number&.strip)
     else
