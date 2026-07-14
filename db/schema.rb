@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_14_130407) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -69,12 +69,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.string "confirmation_token"
     t.datetime "confirmed_at"
     t.string "country", default: "", null: false
-    t.string "country_code", default: "", null: false
+    t.string "country_code"
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at"
     t.string "current_sign_in_ip"
     t.date "date_of_birth"
-    t.string "email", default: "", null: false
+    t.string "email"
     t.string "encrypted_password", default: "", null: false
     t.integer "failed_attempts", default: 0, null: false
     t.string "firstname", default: "", null: false
@@ -84,7 +84,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.datetime "locked_at"
     t.string "login_type", default: "", null: false
     t.string "middlename", default: "", null: false
-    t.string "mobile_number", default: "", null: false
+    t.string "mobile_number"
     t.string "profile_photo_url", default: "", null: false
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
@@ -96,7 +96,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.datetime "updated_at", null: false
     t.index ["confirmation_token"], name: "index_owners_on_confirmation_token", unique: true
     t.index ["email"], name: "index_owners_on_email", unique: true
-    t.index ["login_type"], name: "index_owners_on_login_type", unique: true
+    t.index ["login_type"], name: "index_owners_on_login_type"
     t.index ["mobile_number"], name: "index_owners_on_mobile_number", unique: true
     t.index ["reset_password_token"], name: "index_owners_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_owners_on_unlock_token", unique: true

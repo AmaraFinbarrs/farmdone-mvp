@@ -4,9 +4,9 @@ class AddDeviseToOwners < ActiveRecord::Migration[8.1]
   def self.up
     change_table :owners do |t|
       ## Database authenticatable
-      t.string :email,              null: false, default: ""
-      t.string :mobile_number,              null: false, default: ""
-      t.string :country_code, null: false, default: ""
+      t.string :email
+      t.string :mobile_number
+      t.string :country_code
       t.string :login_type,              null: false, default: ""
       t.string :encrypted_password, null: false, default: ""
 
@@ -42,7 +42,7 @@ class AddDeviseToOwners < ActiveRecord::Migration[8.1]
 
     add_index :owners, :email,                unique: true
     add_index :owners, :mobile_number,                unique: true
-    add_index :owners, :login_type,                unique: true
+    add_index :owners, :login_type
     add_index :owners, :reset_password_token, unique: true
     add_index :owners, :confirmation_token,   unique: true
     add_index :owners, :unlock_token,         unique: true
