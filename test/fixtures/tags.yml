@@ -3,7 +3,9 @@
 one:
   name: MyString
   color: MyString
+  task: one
 
 two:
   name: MyString
   color: MyString
+  task: one

@@ -7,6 +7,9 @@ one:
   date_of_birth: 1997-10-25
   profile_photo_url: https://randomuser.me/api/portraits/thumb/women/65.jpg
   mobile_number: 08033389756
+  login_type: mobile_number
+  email: <%= "" %>
+  country_code: <%= "+234" %>
 
 two:
   firstname: Ofordile
@@ -14,4 +17,7 @@ two:
   lastname: Ogbonna
   date_of_birth: 1987-02-25
   profile_photo_url: https://randomuser.me/api/portraits/thumb/men/65.jpg
-  mobile_number: 08033389756
+  mobile_number: 08033389757
+  login_type: mobile_number
+  email: <%= "" %>
+  country_code: <%= "+234" %>

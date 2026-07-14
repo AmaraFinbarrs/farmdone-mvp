@@ -3,7 +3,9 @@
 one:
   name: MyString
   default: false
+  farm: one
 
 two:
   name: MyString
   default: false
+  farm: one
