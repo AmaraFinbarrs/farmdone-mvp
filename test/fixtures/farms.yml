@@ -3,9 +3,7 @@
 one:
   name: MyString
   about: MyText
-  profile_photo_url: MyString
 
 two:
   name: MyString
   about: MyText
-  profile_photo_url: MyString
