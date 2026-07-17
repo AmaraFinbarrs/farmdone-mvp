@@ -3,22 +3,22 @@
     <p><em> Please select one login method</em><span class="required-astericks">*</span></p>
     <div data-controller="login-toggle" class="flex flex-col gap-6 w-full">
         <div class="flex items-center gap-4">
-        <div class="flex items-center gap-2">
-            <%= f.radio_button :login_type, "email", 
-                data: { action: "change->login-toggle#toggle"},
-                checked: (f.object.login_type == 'email')%>
-            <%= f.label :login_type do %>
-                <span>Email</span>
-            <% end %>
-        </div>
-        <div class="flex items-center gap-2">
-            <%= f.radio_button :login_type, "mobile_number", 
-                data: { action: "change->login-toggle#toggle"},
-                checked: (f.object.login_type == 'mobile_number')%>
-            <%= f.label :login_type do %>
-                <span>Phone Number</span>
-            <% end %>
-        </div>
+            <div class="flex items-center gap-2">
+                <%= f.radio_button :login_type, "email", 
+                    data: { action: "change->login-toggle#toggle"},
+                    checked: (f.object.login_type == 'email')%>
+                <%= f.label :login_type, value: "email" do %>
+                    <span>Email</span>
+                <% end %>
+            </div>
+            <div class="flex items-center gap-2">
+                <%= f.radio_button :login_type, "mobile_number", 
+                    data: { action: "change->login-toggle#toggle"},
+                    checked: (f.object.login_type == 'mobile_number')%>
+                <%= f.label :login_type, value: "mobile_number" do %>
+                    <span>Phone Number</span>
+                <% end %>
+            </div>
         </div>
 
         <div class="field <%="hidden" unless f.object.login_type == 'email' %>" data-login-toggle-target="emailContainer">

@@ -8,27 +8,27 @@ class Owner < ApplicationRecord
 
   # Name validations
   validates :firstname, :lastname, presence: true,
-    format: { with: AppConfig::TEXT_REGEXP, message: "isn't a valid name" }
+    format: { with: AppConfig::TEXT_REGEXP, message: "is invalid" }
 
   validates :middlename, allow_blank: true,
-    format: { with: AppConfig::TEXT_REGEXP, message: "isn't a valid name" }
+    format: { with: AppConfig::TEXT_REGEXP, message: "is invalid" }
 
   # Uniqueness validations (Crucial to allow blank here)
   validates :email, :mobile_number, uniqueness: true, allow_blank: true
 
   # Format validations
   validates :mobile_number, allow_blank: true,
-    format: { with: AppConfig::SAFE_PHONE_REGEX, message: "isn't valid" }
+    format: { with: AppConfig::SAFE_PHONE_REGEX, message: "is invalid" }
 
   validates :email, allow_blank: true,
-    format: { with: Devise.email_regexp, message: "isn't valid" }
+    format: { with: Devise.email_regexp, message: "is invalid" }
 
   # Date of Birth validation
   validates :date_of_birth, presence: true,
     comparison: { less_than_or_equal_to: 16.years.ago.to_date, message: "must be at least 16 years old" }
 
-  # Virtual Attribute (login_type) validations
-  validates :login_type, presence: { message: "You must select one login method." }
+  # Login Type validations
+  validates :login_type, presence: true
   validates :login_type, inclusion: {
     in: %w[email mobile_number],
     message: "Please choose a valid sign-in method."
@@ -39,12 +39,12 @@ class Owner < ApplicationRecord
   validates :mobile_number, presence: { message: "is required when Phone Number is selected." }, if: -> { login_type == "mobile_number" }
 
   # Enforce validation only when a password is being set or changed
-  validates :password,
-            format: {
-              with: AppConfig::PASSWORD_FORMAT,
-              message: "must include at least one uppercase letter, one lowercase letter, one number, and one special character"
-            },
-            if: :password_required?
+  validates :password, presence: true, format: { with: AppConfig::PASSWORD_FORMAT,
+    message: "must include at least one uppercase letter, one lowercase letter, one number, and one special character"
+  }
+
+  # Location validations
+  validates :country, :state, presence: true
 
 
   private
