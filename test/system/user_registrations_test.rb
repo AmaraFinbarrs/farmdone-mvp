@@ -4,7 +4,6 @@ require "test_helpers/owner_test_helper"
 class UserRegistrationsTest < ApplicationSystemTestCase
   # Mix the helper methods into this test class!
   include OwnerTestHelper
-  # fixtures :owners
 
   test "owner registers with blank data and sees error messages" do
     # Step 1: Owner visits registration page

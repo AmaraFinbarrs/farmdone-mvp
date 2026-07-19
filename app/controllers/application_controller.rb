@@ -5,11 +5,6 @@ class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   def states
-    puts helpers.state_options_for_select(params[:country_id]).present?
-    puts "ANSWER"
-    puts " "
-    puts " "
-    puts " "
     # This reads the country code from the URL parameter (e.g., /countries/NG/states)
     options = helpers.state_options_for_select(params[:country_id])
 
