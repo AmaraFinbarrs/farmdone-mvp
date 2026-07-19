@@ -44,7 +44,7 @@ gem "image_processing", "~> 1.2"
 gem "devise", "~> 5.0"
 
 # For easy styling options
-gem "tailwindcss-rails", "~> 4.6"
+gem "tailwindcss-rails", "~> 3.3.1"
 
 # Use omniauthable with devise
 gem "omniauth", ">= 2.0.0"
