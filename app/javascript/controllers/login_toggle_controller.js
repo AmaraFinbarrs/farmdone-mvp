@@ -13,7 +13,7 @@ export default class extends Controller {
 
     // Safely toggles 'hidden' based on the truthy/falsy statement
     this.emailContainerTarget.classList.toggle("hidden", selectedType !== "email")
-    this.phoneContainerTarget.classList.toggle("hidden", selectedType !== "phone_number")
+    this.phoneContainerTarget.classList.toggle("hidden", selectedType !== "mobile_number")
     
   }
 }
