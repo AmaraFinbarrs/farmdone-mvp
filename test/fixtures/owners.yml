@@ -6,9 +6,10 @@ one:
   lastname: Finbarrs-Ezema
   date_of_birth: 1997-10-25
   profile_photo_url: https://randomuser.me/api/portraits/thumb/women/65.jpg
-  mobile_number: 08033389756
-  login_type: mobile_number
-  email: <%= "" %>
+  email: amarafinbarrs@gmail.com
+  login_type: email
+  country: Nigeria
+  state: Enugu
   country_code: <%= "+234" %>
 
 two:
@@ -19,5 +20,6 @@ two:
   profile_photo_url: https://randomuser.me/api/portraits/thumb/men/65.jpg
   mobile_number: 08033389757
   login_type: mobile_number
-  email: <%= "" %>
   country_code: <%= "+234" %>
+  country: Nigeria
+  state: Rivers

@@ -1,6 +1,11 @@
 require "application_system_test_case"
+require "test_helpers/owner_test_helper"
 
 class UserRegistrationsTest < ApplicationSystemTestCase
+  # Mix the helper methods into this test class!
+  include OwnerTestHelper
+  # fixtures :owners
+
   test "owner registers with blank data and sees error messages" do
     # Step 1: Owner visits registration page
     visit new_owner_registration_path
@@ -19,38 +24,27 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     sleep 3
   end
 
-  # test "Owner cannot register with invalid data and sees error messages" do
-  #   # 1. Visit your registration page
-  #   visit new_owner_registration_path
-  #   sleep 1.5
+  test "owner register with correct details" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+    sleep 1.5
 
-  #   # 2. Test Case: Blank/Invalid Email & Short Password
-  #   fill_in "First Name", with: "123456"
-  #   fill_in "Middle Name", with: "123456"
-  #   fill_in "Last Name", with: "123456"
-  #   fill_in "Date of Birth", with: "==="
-  #   select "Nigeria", from: "Country:"
-  #   sleep 1.5
-  #   select "Enugu", from: "State:"
-  #   sleep 1.5
-  #   # 1. Choose the radio button
-  #   choose "Email"
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:one))
 
-  #   # 2. Assert that the correct text field is now visible before filling it in
-  #   # (Capybara will automatically wait up to 2 seconds for this to appear)
-  #   assert_selector "input[type='email']", visible: true
+    # Password fields
+    fill_in "Password", with: "amara123)A"
+    sleep 1.5
+    fill_in "Confirm Password", with: "amara123)A"
+    sleep 1.5
 
-  #   # 3. Proceed with filling it out
-  #   fill_in "Email", with: "not-a-valid"
-  #   sleep 1.5
+    # 3. Click Submit
+    click_button "Register"
 
-  #   fill_in "Password", with: "1234567"
-  #   fill_in "Confirm Password", with: "1234567" # Password mismatch
-  #   sleep 1.5
+    sleep 3
+  end
 
-  #   click_button "Register"
-
-  #   sleep 3
+  # test do
 
   #   # 3. Assertions: Check that the user is still on the same page and sees validation errors
   #   # assert_current_path new_owner_registration_path
