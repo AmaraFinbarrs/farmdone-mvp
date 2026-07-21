@@ -23,7 +23,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     sleep 3
   end
 
-  test "owner register with correct details and login type email" do
+  test "owner registers with correct details and login type of email" do
     # 1. Visit your registration page
     visit new_owner_registration_path
     sleep 1
@@ -43,7 +43,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     sleep 3
   end
 
-  test "owner register with correct details and login type mobile number" do
+  test "owner register with correct details and login type of mobile number" do
     # 1. Visit your registration page
     visit new_owner_registration_path
     sleep 1
