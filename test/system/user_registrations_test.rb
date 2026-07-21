@@ -20,47 +20,57 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "State can't be blank"
     assert_text "Login type can't be blank"
     assert_text "Password must include "
-    sleep 3
   end
 
   test "owner registers with correct details and login type of email" do
     # 1. Visit your registration page
     visit new_owner_registration_path
-    sleep 1
 
     # 2. Test Case
     owner_registration_with_passed_test_case(owners(:one))
 
-    # Password fields
-    fill_in "Password", with: "amara123)A"
-    sleep 1
-    fill_in "owner[password_confirmation]", with: "amara123)A"
-    sleep 1
+    # 3. Click Submit
+    click_button "Register"
+    assert_text "confirmation link"
+  end
+
+  test "owner registers with correct details and login type of mobile number" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:two))
 
     # 3. Click Submit
     click_button "Register"
     assert_text "confirmation link"
-    sleep 3
   end
 
-  test "owner register with correct details and login type of mobile number" do
+  # owner_with_login_type_email_already_a_member
+  test "owner with login type email already a member" do
     # 1. Visit your registration page
     visit new_owner_registration_path
     sleep 1
 
     # 2. Test Case
-    owner_registration_with_passed_test_case(owners(:two))
-
-    # Password fields
-    fill_in "Password", with: "amara123)A"
-    sleep 1
-    fill_in "owner[password_confirmation]", with: "amara123)A"
-    sleep 1
+    owner_registration_with_passed_test_case(owners(:one), true)
 
     # 3. Click Submit
     click_button "Register"
-    assert_text "confirmation link"
-    sleep 3
+    assert_text "already been taken"
+  end
+
+  # owner_with_login_type_mobile_number_already_a_member
+  test "owner with login type mobile number already a member" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:two), true)
+
+    # 3. Click Submit
+    click_button "Register"
+    assert_text "already been taken"
   end
 
   # test do
