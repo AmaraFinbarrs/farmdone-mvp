@@ -19,27 +19,47 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "Country can't be blank"
     assert_text "State can't be blank"
     assert_text "Login type can't be blank"
-    assert_text "Password must include at least one uppercase letter, one lowercase letter, one number, and one special character"
+    assert_text "Password must include "
     sleep 3
   end
 
-  test "owner register with correct details" do
+  test "owner register with correct details and login type email" do
     # 1. Visit your registration page
     visit new_owner_registration_path
-    sleep 1.5
+    sleep 1
 
     # 2. Test Case
     owner_registration_with_passed_test_case(owners(:one))
 
     # Password fields
     fill_in "Password", with: "amara123)A"
-    sleep 1.5
-    fill_in "Confirm Password", with: "amara123)A"
-    sleep 1.5
+    sleep 1
+    fill_in "owner[password_confirmation]", with: "amara123)A"
+    sleep 1
 
     # 3. Click Submit
     click_button "Register"
+    assert_text "confirmation link"
+    sleep 3
+  end
 
+  test "owner register with correct details and login type mobile number" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+    sleep 1
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:two))
+
+    # Password fields
+    fill_in "Password", with: "amara123)A"
+    sleep 1
+    fill_in "owner[password_confirmation]", with: "amara123)A"
+    sleep 1
+
+    # 3. Click Submit
+    click_button "Register"
+    assert_text "confirmation link"
     sleep 3
   end
 

@@ -15,7 +15,7 @@ module OwnerTestHelper
     sleep 1.5
     select owner.state, from: "State:"
     sleep 1.5
-  
+
     # Radio button fields
     if owner.login_type == "email"
       choose "Email"
@@ -28,7 +28,7 @@ module OwnerTestHelper
     else
       choose "Phone Number"
       # Make hidden text field visible
-      assert_selector "input[type='mobile_number']", visible: true
+      assert_selector "input[type='tel']", visible: true
       sleep 1
       # Fill in the now visible text field
       fill_in "Phone Number", with: "08045389757"
