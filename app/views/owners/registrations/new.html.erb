@@ -79,14 +79,11 @@
           <%= f.label :password, class: "label-absolute" do %>
             <span>Password</span><span class="required-astericks">*</span>
           <% end %>
-          <!--<% if @minimum_password_length %>
-            <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-          <% end %>-->
           <%= f.password_field :password, autocomplete: "new-password" %>
       </div>
     
       <div class="field">
-        <%= f.label :password, class: "label-absolute" do %>
+        <%= f.label :password_confirmation, class: "label-absolute", value: "Password Confirmation" do %>
           <span>Confirm Password</span><span class="required-astericks">*</span>
         <% end %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password"%>
