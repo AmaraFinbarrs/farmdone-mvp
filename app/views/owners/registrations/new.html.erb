@@ -36,7 +36,7 @@
           <%= f.label :date_of_birth, class: "label-absolute" do %>
             <span>Date of Birth</span><span class="required-astericks">*</span>
           <% end %>
-          <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", 
+          <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", min: 150.years.ago.to_date, 
           max: 16.years.ago.to_date, value: f.object.date_of_birth.presence %>
         </div>
       </div>

@@ -73,6 +73,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "already been taken"
   end
 
+  # owner_with_email_login_with_invalid_names
   test "owner with email login with invalid names" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -88,6 +89,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "is invalid"
   end
 
+  # owner_with_mobile_number_login_with_invalid_names
   test "owner with mobile number login with invalid names" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -101,5 +103,31 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "Lastname"
     assert_text "Middlename"
     assert_text "is invalid"
+  end
+
+  # owner_with_email_login_type_and_date_younger_than_16_years_old
+  test "owner with email login type and date younger than 16 years old" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:one), date_older_than_16: false)
+
+    # 3. Click Submit
+    click_button "Register"
+    assert_current_path new_owner_registration_path
+  end
+
+  # owner_with_mobile_number_login_type_and_date_older_than_150_years_old
+  test "owner with mobile number login type and date older than 150 years old" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:two), date_older_than_150: true)
+
+    # 3. Click Submit
+    click_button "Register"
+    assert_current_path new_owner_registration_path
   end
 end

@@ -1,5 +1,8 @@
 module OwnerTestHelper
-  def owner_registration_with_passed_test_case(owner, existing: false, valid_names: true)
+  def owner_registration_with_passed_test_case(
+      owner, existing: false, valid_names: true, date_older_than_16: true,
+      date_older_than_150: false
+    )
     # Text fields
     if valid_names
       fill_in "First Name", with: owner.firstname
@@ -11,7 +14,9 @@ module OwnerTestHelper
       fill_in "Last Name", with: "Sarah_Doe"
     end
 
-    fill_in "Date of Birth", with: owner.date_of_birth
+    fill_in "Date of Birth", with: (
+      date_older_than_150 ? "01-07-1800" : date_older_than_16 ? owner.date_of_birth : "01-07-2025"
+    )
 
     # Select fields
     select owner.country, from: "Country:"

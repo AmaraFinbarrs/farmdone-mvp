@@ -24,8 +24,19 @@ class Owner < ApplicationRecord
     format: { with: Devise.email_regexp, message: "is invalid" }
 
   # Date of Birth validation
-  validates :date_of_birth, presence: true,
-    comparison: { less_than_or_equal_to: 16.years.ago.to_date, message: "must be at least 16 years old" }
+  validates :date_of_birth, presence: true
+
+  # a. Check minimum age (16 years old)
+  validates :date_of_birth, comparison: {
+    less_than_or_equal_to: -> { 16.years.ago.to_date },
+    message: "must be at least 16 years old"
+  }
+
+  # b. Check maximum age (Sanity check: e.g. 100 years old)
+  validates :date_of_birth, comparison: {
+    greater_than_or_equal_to: -> { 150.years.ago.to_date },
+    message: "must be a realistic date of birth"
+  }
 
   # Login Type validations
   validates :login_type, presence: true
