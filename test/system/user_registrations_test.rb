@@ -17,7 +17,6 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "Lastname can't be blank"
     assert_text "Date of birth can't be blank"
     assert_text "Country can't be blank"
-    assert_text "State can't be blank"
     assert_text "Login type can't be blank"
     assert_text "Password must include "
   end
@@ -125,6 +124,19 @@ class UserRegistrationsTest < ApplicationSystemTestCase
 
     # 2. Test Case
     owner_registration_with_passed_test_case(owners(:two), date_older_than_150: true)
+
+    # 3. Click Submit
+    click_button "Register"
+    assert_current_path new_owner_registration_path
+  end
+
+  # mismatched password
+  test "mismatched password" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:two), mismatched_password: true)
 
     # 3. Click Submit
     click_button "Register"

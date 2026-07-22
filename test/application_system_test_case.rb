@@ -8,6 +8,10 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   browser_type = ENV["CI"] ? :headless_chrome : :chrome
 
   driven_by :selenium, using: browser_type, screen_size: [ 1400, 1400 ] do |driver_options|
+    # Force Chrome UI and rendered page scale down to 80% (0.8)
+    driver_options.add_argument("--force-device-scale-factor=0.8")
+    driver_options.add_argument("--high-dpi-support=0.8")
+
     # Keep your debugging hooks intact for local work
     if ENV["SLOW_TEST"]
       driver_options.add_argument("--auto-open-devtools-for-tabs") # Opens DevTools automatically

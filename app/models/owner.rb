@@ -1,44 +1,29 @@
 class Owner < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
-  # Include default devise modules. Others available are:
+  # DEVISE MODULES
   devise :database_authenticatable, :registerable, :recoverable, :validatable,
     :trackable, :timeoutable, :omniauthable, :rememberable, :confirmable, :lockable
   has_many :workers, dependent: :destroy
   has_many :farms, dependent: :destroy
 
-  # Name validations
+  # VALIDATIONS
+  # 1. Name validations
   validates :firstname, :lastname, presence: true,
     format: { with: AppConfig::TEXT_REGEXP, message: "is invalid" }
 
   validates :middlename, allow_blank: true,
     format: { with: AppConfig::TEXT_REGEXP, message: "is invalid" }
 
-  # Uniqueness validations (Crucial to allow blank here)
+  # 2. Credentials Validations
   validates :email, :mobile_number, uniqueness: true, allow_blank: true
 
-  # Format validations
   validates :mobile_number, allow_blank: true,
     format: { with: AppConfig::SAFE_PHONE_REGEX, message: "is invalid" }
 
   validates :email, allow_blank: true,
     format: { with: Devise.email_regexp, message: "is invalid" }
 
-  # Date of Birth validation
-  validates :date_of_birth, presence: true
-
-  # a. Check minimum age (16 years old)
-  validates :date_of_birth, comparison: {
-    less_than_or_equal_to: -> { 16.years.ago.to_date },
-    message: "must be at least 16 years old"
-  }
-
-  # b. Check maximum age (Sanity check: e.g. 100 years old)
-  validates :date_of_birth, comparison: {
-    greater_than_or_equal_to: -> { 150.years.ago.to_date },
-    message: "must be a realistic date of birth"
-  }
-
-  # Login Type validations
+  # 3. Login Type validations
   validates :login_type, presence: true
   validates :login_type, inclusion: {
     in: %w[email mobile_number],
@@ -54,8 +39,31 @@ class Owner < ApplicationRecord
     message: "must include at least one uppercase letter, one lowercase letter, one number, and one special character"
   }
 
-  # Location validations
-  validates :country, :state, presence: true
+  # 4. Date of Birth validation
+  validates :date_of_birth, presence: true
+
+  # a. Check minimum age (16 years old)
+  validates :date_of_birth, comparison: {
+    less_than_or_equal_to: -> { 16.years.ago.to_date },
+    message: "must be at least 16 years old"
+  }
+
+  # b. Check maximum age (Sanity check: e.g. 150 years old)
+  validates :date_of_birth, comparison: {
+    greater_than_or_equal_to: -> { 150.years.ago.to_date },
+    message: "must be a realistic date of birth"
+  }
+
+  # 5. Location validations
+  validates :country, presence: true, inclusion: {
+    in: -> { ISO3166::Country.codes },
+    message: "is not valid"
+  }
+  # a. Validate presence of state ONLY if country is present
+  validates :state, presence: true, if: :country?
+
+  # b. Custom validation to ensure state belongs to the selected country
+  validate :validate_state_code_belongs_to_country, if: -> { country.present? && state.present? }
 
 
   private
@@ -86,5 +94,18 @@ class Owner < ApplicationRecord
   # Don't break Devise's internal password checks on standard logins
   def password_required?
     new_record? || password.present? || password_confirmation.present?
+  end
+
+  def validate_state_code_belongs_to_country
+    c = ISO3166::Country.new(country)
+    return unless c
+
+    # `c.subdivisions.keys` returns an array of state codes: ["CA", "NY", "TX"...]
+    valid_state_codes = c.subdivisions.keys
+
+    # Check case-insensitively or enforce upper case (e.g. "CA")
+    unless valid_state_codes.include?(state.upcase)
+      errors.add(:state, "is not valid")
+    end
   end
 end

@@ -1,7 +1,7 @@
 module OwnerTestHelper
   def owner_registration_with_passed_test_case(
-      owner, existing: false, valid_names: true, date_older_than_16: true,
-      date_older_than_150: false
+    owner, existing: false, valid_names: true, date_older_than_16: true,
+    date_older_than_150: false, mismatched_password: false
     )
     # Text fields
     if valid_names
@@ -38,7 +38,7 @@ module OwnerTestHelper
     end
 
     # Password fields
-    fill_in "Password", with: "amara123)A"
-    fill_in "owner[password_confirmation]", with: "amara123)A"
+    fill_in "Password", with: (mismatched_password ? "amara123)A" : "amara123)A")
+    fill_in "owner[password_confirmation]", with: (mismatched_password ? "amara123)Aamara123)A" : "amara123)A")
   end
 end
