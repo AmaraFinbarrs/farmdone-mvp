@@ -13,6 +13,7 @@ footer{
 }
 
 footer .social-media-link{
+  width: 1.8rem;
   transition: background-color 0.2s ease
 }
 
