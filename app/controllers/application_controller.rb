@@ -15,14 +15,14 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     # 1. Permitted on login form
-    devise_parameter_sanitizer.permit(:sign_in, keys: [ :email, :mobile_number, :login_type ])
+    devise_parameter_sanitizer.permit(:sign_in, keys: [ :email, :mobile_number, :country_code, :login_type ])
 
     # 2. Permitted on registration form (so Rails saves them to the DB)
     devise_parameter_sanitizer.permit(
       :sign_up, keys: [
         :firstname, :lastname, :middlename,
         :email, :mobile_number, :date_of_birth,
-        :login_type, :country, :state
+        :login_type, :country, :state, :country_code
       ]
     )
   end

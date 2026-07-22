@@ -9,7 +9,7 @@ module ApplicationHelper
   # 2. Dedicated Phone Prefix Dropdown (e.g., "+234 (Nigeria)" -> "234")
   def country_code_options_for_select
     WORLD_COUNTRIES_DICTIONARY.map do |key, data|
-      [ "+#{data['country_code']} (#{data['name']})", data["country_code"] ]
+      [ "+#{data['country_code']} #{" "} (#{data['flag']}#{data['name']})", data["country_code"] ]
     end.sort_by { |label, _value| label }
   end
 

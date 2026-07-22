@@ -6,7 +6,6 @@ class AddDeviseToOwners < ActiveRecord::Migration[8.1]
       ## Database authenticatable
       t.string :email
       t.string :mobile_number
-      t.string :country_code
       t.string :login_type,              null: false, default: ""
       t.string :encrypted_password, null: false, default: ""
 

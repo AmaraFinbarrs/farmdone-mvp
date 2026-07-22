@@ -28,6 +28,10 @@ form{
         position: relative;
     }
 
+    .subfield-country-code {
+        width: fit-content;
+    }
+
     .field_with_errors:has(.label-absolute){
         position: absolute;
 

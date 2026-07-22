@@ -29,10 +29,22 @@
         </div>
         
         <div class="field <%="hidden" unless f.object.login_type == 'mobile_number'%>" data-login-toggle-target="phoneContainer">
-            <%= f.label :mobile_number, class: "label-absolute" do %>
-                <span>Phone Number</span><span class="required-astericks">*</span>
-            <% end %>
-            <%= f.telephone_field :mobile_number, class: "w-full", autocomplete: "tel", value: f.object.mobile_number.presence %>
+            <div class="subfield-country-code">
+                <%= f.label :country_code, class: "label-absolute" do %>
+                    <span>Select Country Code:</span><span class="required-astericks">*</span>
+                <% end %>
+                <%= f.select :country_code,
+                            country_code_options_for_select,
+                            { include_blank: true, selected: f.object.country.presence},
+                            { "data-action" => "change->country-states#updateStates" }
+                %>
+            </div>
+            <div class="subfield">
+                <%= f.label :mobile_number, class: "label-absolute" do %>
+                    <span>Phone Number</span><span class="required-astericks">*</span>
+                <% end %>
+                <%= f.telephone_field :mobile_number, class: "w-full", autocomplete: "tel", value: f.object.mobile_number.presence %>
+            </div>
         </div>
     </div>
 <% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_14_130407) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_22_145235) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -69,7 +69,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_14_130407) do
     t.string "confirmation_token"
     t.datetime "confirmed_at"
     t.string "country", default: "", null: false
-    t.string "country_code"
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at"
     t.string "current_sign_in_ip"

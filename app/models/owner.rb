@@ -65,6 +65,9 @@ class Owner < ApplicationRecord
   # b. Custom validation to ensure state belongs to the selected country
   validate :validate_state_code_belongs_to_country, if: -> { country.present? && state.present? }
 
+  # VIRTUAL ATTRIBUTE
+  attr_accessor :country_code
+
 
   private
 
