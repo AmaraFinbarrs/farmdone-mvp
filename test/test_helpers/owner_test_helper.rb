@@ -1,9 +1,16 @@
 module OwnerTestHelper
-  def owner_registration_with_passed_test_case(owner, existing = false)
+  def owner_registration_with_passed_test_case(owner, existing: false, valid_names: true)
     # Text fields
-    fill_in "First Name", with: owner.firstname
-    fill_in "Middle Name", with: owner.middlename
-    fill_in "Last Name", with: owner.lastname
+    if valid_names
+      fill_in "First Name", with: owner.firstname
+      fill_in "Middle Name", with: owner.middlename
+      fill_in "Last Name", with: owner.lastname
+    else
+      fill_in "First Name", with: "John123"
+      fill_in "Middle Name", with: "Alex@Home"
+      fill_in "Last Name", with: "Sarah_Doe"
+    end
+
     fill_in "Date of Birth", with: owner.date_of_birth
 
     # Select fields

@@ -53,7 +53,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     sleep 1
 
     # 2. Test Case
-    owner_registration_with_passed_test_case(owners(:one), true)
+    owner_registration_with_passed_test_case(owners(:one), existing: true)
 
     # 3. Click Submit
     click_button "Register"
@@ -66,44 +66,40 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     visit new_owner_registration_path
 
     # 2. Test Case
-    owner_registration_with_passed_test_case(owners(:two), true)
+    owner_registration_with_passed_test_case(owners(:two), existing: true)
 
     # 3. Click Submit
     click_button "Register"
     assert_text "already been taken"
   end
 
-  # test do
+  test "owner with email login with invalid names" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
 
-  #   # 3. Assertions: Check that the user is still on the same page and sees validation errors
-  #   # assert_current_path new_owner_registration_path
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:one), valid_names: false)
 
-  #   # 1. Find the email input field
-  #   email_field = find('input[type="email"]')
+    # 3. Click Submit
+    click_button "Register"
+    assert_text "Firstname"
+    assert_text "Lastname"
+    assert_text "Middlename"
+    assert_text "is invalid"
+  end
 
-  #   # 2. Grab its native browser validation message
-  #   validation_message = email_field.native.property("validationMessage")
+  test "owner with mobile number login with invalid names" do
+    # 1. Visit your registration page
+    visit new_owner_registration_path
 
-  #   # 3. Assert that it matches the browser text exactly
-  #   assert_equal "Please include an '@' in the email address. 'not-a-valid' is missing an '@'.", validation_message
-  #   sleep 1.5
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owners(:two), valid_names: false)
 
-  #   fill_in "Email", with: "not@gmail.com"
-  #   sleep 1.5
-
-  #   click_button "Register"
-  #   sleep 3
-
-  #   flunk "This test was explicitly failed here."
-
-  #   # assert_text "Middlename is invalid"
-  #   # assert_text "Lastname is invalid"
-  #   # assert_text "Date of Birth is invalid"
-  #   # assert_text "Country is invalid"
-  #   # assert_text "State is invalid"
-  #   # assert_text "Login Type is invalid"
-  #   # assert_text "Email is invalid"
-  #   # assert_text "Password must include at least one uppercase letter, one lowercase letter, one number, and one special character"
-  #   sleep 2
-  # end
+    # 3. Click Submit
+    click_button "Register"
+    assert_text "Firstname"
+    assert_text "Lastname"
+    assert_text "Middlename"
+    assert_text "is invalid"
+  end
 end
