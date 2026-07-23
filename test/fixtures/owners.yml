@@ -10,7 +10,6 @@ one:
   login_type: email
   country: Nigeria
   state: Enugu
-  country_code: <%= "+234" %>
 
 two:
   firstname: Ofordile
@@ -20,6 +19,5 @@ two:
   profile_photo_url: https://randomuser.me/api/portraits/thumb/men/65.jpg
   mobile_number: 08033389757
   login_type: mobile_number
-  country_code: <%= "+234" %>
   country: Nigeria
   state: Rivers

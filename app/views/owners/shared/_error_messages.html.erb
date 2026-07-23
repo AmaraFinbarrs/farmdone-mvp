@@ -1,4 +1,7 @@
-<% if resource&.errors&.key?(field).present? %>
+
+
+<%# Expects local variables: 'resource' (e.g. @owner) and 'field' (e.g. :email) %>
+<% if resource&.errors&.key?(field) %>
   <div class="field-error-message">
     <p><%= resource.errors.full_messages_for(field)[0] %></p>
   </div>

@@ -27,7 +27,7 @@
                 <span>Email</span><span class="required-astericks">*</span>
             <% end %>
             <%= f.email_field :email, class: "w-full", autocomplete: "email", value: f.object.email.presence %>
-            <%= render "owners/shared/error_messages", resource: resource, field: :login_type %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :email %>
         </div>
         
         <div class="field <%="hidden" unless f.object.login_type == 'mobile_number'%>" data-login-toggle-target="phoneContainer">

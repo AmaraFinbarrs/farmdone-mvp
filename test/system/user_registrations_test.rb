@@ -5,6 +5,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
   # Mix the helper methods into this test class!
   include OwnerTestHelper
 
+  # test_owner_registers_with_blank_data_and_sees_error_messages
   test "owner registers with blank data and sees error messages" do
     # Step 1: Owner visits registration page
     visit new_owner_registration_path
@@ -18,7 +19,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "Date of birth can't be blank"
     assert_text "Country can't be blank"
     assert_text "Login type can't be blank"
-    assert_text "Password must include "
+    assert_text "Password can't be blank"
   end
 
   test "owner registers with correct details and login type of email" do

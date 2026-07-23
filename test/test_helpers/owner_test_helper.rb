@@ -34,6 +34,7 @@ module OwnerTestHelper
       # Make hidden text field visible
       assert_selector "input[type='tel']", visible: true
       # Fill in the now visible field
+      select "234", from: "Country Code"
       fill_in "Phone Number", with: (existing ? owner.mobile_number : "08045389757")
     end
 
