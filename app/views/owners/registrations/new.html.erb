@@ -5,7 +5,7 @@
 
 
     <%= field_set_tag "" do %>
-      <p><em>Fields with asterisk are required</em><span class="required-astericks">*</span></p>
+      <p>Fields with asterisk are required<span class="required-astericks">*</span></p>
       <div class="field">
 
         <div class="subfield">
@@ -75,16 +75,26 @@
 
     <%= render "owners/shared/login_toggle", f:f %>
   
-    <%= field_set_tag "" do %>
-        <p><em>Create a secure password</em><span class="required-astericks">*</span></p>
-      <% if @minimum_password_length %>
-        <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-      <% end %>
+    <%= field_set_tag "", data: { controller: "toggle-password-visibility" } do %>
+      <p>Create a secure password<span class="required-astericks">*</span></p>
+      <div class="password-field-heading">
+        <% if @minimum_password_length %>
+          <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+        <% end %>
+        <%= button_tag type: "button",
+          data: { action: "click->toggle-password-visibility#toggle" },
+          class: "password-toggle",
+          aria: { label: "Toggle password visibility" } do %>
+          <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
+          <i class="fa-solid fa-eye-slash !hidden" data-toggle-password-visibility-target="hideIcon"></i>
+        <% end %>
+      </div>
+
       <div class="field">
           <%= f.label :password, class: "label-absolute" do %>
             <span>Password</span><span class="required-astericks">*</span>
           <% end %>
-          <%= f.password_field :password, autocomplete: "new-password" %>
+          <%= f.password_field :password, autocomplete: "new-password", data: { toggle_password_visibility_target: "input" } %>
           <%= render "owners/shared/error_messages", resource: resource, field: :password %>
       </div>
     
@@ -92,7 +102,7 @@
         <%= f.label :password_confirmation, class: "label-absolute", value: "Password Confirmation" do %>
           <span>Confirm Password</span><span class="required-astericks">*</span>
         <% end %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password"%>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", data: { toggle_password_visibility_target: "input" }%>
         <%= render "owners/shared/error_messages", resource: resource, field: :password_confirmation %>
       </div>
     <% end %>

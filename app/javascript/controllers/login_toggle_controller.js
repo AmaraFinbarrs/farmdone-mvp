@@ -4,10 +4,6 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = [ "emailContainer", "phoneContainer"]
 
-  connect() {
-    console.log(" Hello! The login-toggle controller is successfully connected!");
-  }
-
   toggle(event) {
     const selectedType = event.target.value
 
