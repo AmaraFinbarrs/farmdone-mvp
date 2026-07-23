@@ -6,6 +6,9 @@ class Owner < ApplicationRecord
   has_many :workers, dependent: :destroy
   has_many :farms, dependent: :destroy
 
+  # VIRTUAL ATTRIBUTE
+  attr_accessor :country_code
+
   # VALIDATIONS
   # 1. Name validations
   validates :firstname, :lastname, presence: true,
@@ -31,8 +34,9 @@ class Owner < ApplicationRecord
   }, allow_blank: true
 
   # Dependent Conditional Presence validations
-  validates :email, presence: { message: "is required when Email is selected." }, if: -> { login_type == "email" }
-  validates :mobile_number, presence: { message: "is required when Phone Number is selected." }, if: -> { login_type == "mobile_number" }
+  validates :email, presence: { message: "is required." }, if: -> { login_type == "email" }
+  validates :mobile_number, presence: { message: "is required." }, if: -> { login_type == "mobile_number" }
+  validates :country_code, presence: { message: "is required." }, if: -> { login_type == "mobile_number" }
 
   # Enforce validation only when a password is being set or changed
   validates :password, presence: true, format: { with: AppConfig::PASSWORD_FORMAT,
@@ -64,10 +68,6 @@ class Owner < ApplicationRecord
 
   # b. Custom validation to ensure state belongs to the selected country
   validate :validate_state_code_belongs_to_country, if: -> { country.present? && state.present? }
-
-  # VIRTUAL ATTRIBUTE
-  attr_accessor :country_code
-
 
   private
 
