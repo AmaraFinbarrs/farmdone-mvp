@@ -3,11 +3,13 @@ class Owner < ApplicationRecord
   # DEVISE MODULES
   devise :database_authenticatable, :registerable, :recoverable, :validatable,
     :trackable, :timeoutable, :omniauthable, :rememberable, :confirmable, :lockable
-  has_many :workers, dependent: :destroy
-  has_many :farms, dependent: :destroy
 
   # VIRTUAL ATTRIBUTE
   attr_accessor :country_code
+
+  # ASSOCIATIONS
+  has_many :workers, dependent: :destroy
+  has_many :farms, dependent: :destroy
 
   # VALIDATIONS
   # 1. Name validations
@@ -34,9 +36,12 @@ class Owner < ApplicationRecord
   }, allow_blank: true
 
   # Dependent Conditional Presence validations
-  validates :email, presence: { message: "is required." }, if: -> { login_type == "email" }
-  validates :mobile_number, presence: { message: "is required." }, if: -> { login_type == "mobile_number" }
-  validates :country_code, presence: { message: "is required." }, if: -> { login_type == "mobile_number" }
+  validates :email, presence: true, if: -> { login_type == "email" }
+  validates :mobile_number, presence: true, if: -> { login_type == "mobile_number" }
+  validates :country_code, presence: true, inclusion: {
+    in: ->(_record) { ISO3166::Country.all.map(&:country_code).compact.uniq },
+    message: "is not a valid country calling code"
+  }, if: -> { login_type == "mobile_number" }
 
   # Enforce validation only when a password is being set or changed
   validates :password, presence: true, format: { with: AppConfig::PASSWORD_FORMAT,

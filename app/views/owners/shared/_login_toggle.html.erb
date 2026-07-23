@@ -19,6 +19,7 @@
                     <span>Phone Number</span>
                 <% end %>
             </div>
+            <%= render "owners/shared/error_messages", resource: resource, field: :login_type %>
         </div>
 
         <div class="field <%="hidden" unless f.object.login_type == 'email' %>" data-login-toggle-target="emailContainer">
@@ -26,6 +27,7 @@
                 <span>Email</span><span class="required-astericks">*</span>
             <% end %>
             <%= f.email_field :email, class: "w-full", autocomplete: "email", value: f.object.email.presence %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :login_type %>
         </div>
         
         <div class="field <%="hidden" unless f.object.login_type == 'mobile_number'%>" data-login-toggle-target="phoneContainer">
@@ -35,15 +37,17 @@
                 <% end %>
                 <%= f.select :country_code,
                             country_code_options_for_select,
-                            { include_blank: true, selected: f.object.country.presence},
+                            { include_blank: true, selected: f.object.country_code.presence},
                             { "data-action" => "change->country-states#updateStates" }
                 %>
+                <%= render "owners/shared/error_messages", resource: resource, field: :country_code %>
             </div>
             <div class="subfield">
                 <%= f.label :mobile_number, class: "label-absolute" do %>
                     <span>Phone Number</span><span class="required-astericks">*</span>
                 <% end %>
                 <%= f.telephone_field :mobile_number, class: "w-full", autocomplete: "tel", value: f.object.mobile_number.presence %>
+                <%= render "owners/shared/error_messages", resource: resource, field: :mobile_number %>
             </div>
         </div>
     </div>

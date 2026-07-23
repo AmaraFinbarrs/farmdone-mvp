@@ -12,19 +12,28 @@ form{
         flex-direction: column;
         gap: 1rem;
 
-        border: 1px solid var(--color-primary-10);
         text-align: start;
-        /* padding: 1rem; */
         border-radius: 5px;
-        background: var(--color-primary-10);
     }
+
     .field:not(.hidden),
     .field_with_errors:has(input),
-    .field_with_errors:has(select),
+    .field_with_errors:has(select){
+        width: 100%;
+        display: flex;
+        gap: 0.5rem;
+        position: relative;
+    }
+
+    .field:not(:has(.subfield)){
+        flex-direction: column;
+        gap: 0rem;
+    }
+
     .subfield{
         width: 100%;
         display: flex;
-        gap: 8px;
+        flex-direction: column;
         position: relative;
     }
 
@@ -62,6 +71,10 @@ form{
     label {
         font-size: var(--small-label-text-font-size);
         font-weight: 600;
+    }
+
+    .field-error-message{
+        color: var(--color-danger-100);
     }
 
     input[type=radio],

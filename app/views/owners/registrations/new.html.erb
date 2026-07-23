@@ -3,7 +3,6 @@
   
   <%= form_for(resource, as: resource_name,  url: registration_path(resource_name)) do |f| %>
 
-    <%= render "owners/shared/error_messages", resource: resource %>
 
     <%= field_set_tag "" do %>
       <p><em>Fields with asterisk are required</em><span class="required-astericks">*</span></p>
@@ -14,6 +13,7 @@
             <span>First Name</span><span class="required-astericks">*</span>
           <% end %>
           <%= f.text_field :firstname, autocomplete: "firstname", value: f.object.firstname.presence %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :firstname %>
         </div>
 
         <div class="subfield">
@@ -21,6 +21,7 @@
             Middle Name
           <% end %>
           <%= f.text_field :middlename, autocomplete: "middlename", value: f.object.middlename.presence %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :middlename %>
         </div>
       </div>
 
@@ -30,6 +31,7 @@
             <span>Last Name</span><span class="required-astericks">*</span>
           <% end %>
           <%= f.text_field :lastname, autocomplete: "lastname", value: f.object.lastname.presence %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :lastname %>
         </div>
 
         <div class="subfield">
@@ -38,6 +40,7 @@
           <% end %>
           <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", min: 150.years.ago.to_date, 
           max: 16.years.ago.to_date, value: f.object.date_of_birth.presence %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :date_of_birth %>
         </div>
       </div>
 
@@ -52,6 +55,7 @@
                        { include_blank: true, selected: f.object.country.presence},
                        { "data-action" => "change->country-states#updateStates" }
           %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :country %>
         </div>
 
         <%# 2. State Dropdown %>
@@ -64,6 +68,7 @@
                        { include_blank: true, selected: f.object.state.presence},
                        { "data-country-states-target" => "stateSelect" }
           %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :state %>
         </div>
       </div>
     <% end %>
@@ -80,6 +85,7 @@
             <span>Password</span><span class="required-astericks">*</span>
           <% end %>
           <%= f.password_field :password, autocomplete: "new-password" %>
+          <%= render "owners/shared/error_messages", resource: resource, field: :password %>
       </div>
     
       <div class="field">
@@ -87,6 +93,7 @@
           <span>Confirm Password</span><span class="required-astericks">*</span>
         <% end %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password"%>
+        <%= render "owners/shared/error_messages", resource: resource, field: :password_confirmation %>
       </div>
     <% end %>
   
