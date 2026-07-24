@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_22_145235) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -68,7 +68,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_22_145235) do
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
     t.datetime "confirmed_at"
-    t.string "country", default: "", null: false
+    t.string "country"
+    t.string "country_code"
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at"
     t.string "current_sign_in_ip"
@@ -76,20 +77,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_22_145235) do
     t.string "email"
     t.string "encrypted_password", default: "", null: false
     t.integer "failed_attempts", default: 0, null: false
-    t.string "firstname", default: "", null: false
+    t.string "firstname"
     t.datetime "last_sign_in_at"
     t.string "last_sign_in_ip"
-    t.string "lastname", default: "", null: false
+    t.string "lastname"
     t.datetime "locked_at"
-    t.string "login_type", default: "", null: false
-    t.string "middlename", default: "", null: false
+    t.string "login_type"
+    t.string "middlename"
     t.string "mobile_number"
-    t.string "profile_photo_url", default: "", null: false
+    t.string "profile_photo_url"
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
     t.integer "sign_in_count", default: 0, null: false
-    t.string "state", default: "", null: false
+    t.string "state"
     t.string "unconfirmed_email"
     t.string "unlock_token"
     t.datetime "updated_at", null: false
@@ -136,10 +137,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_22_145235) do
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
     t.datetime "confirmed_at"
+    t.string "country_code"
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at"
     t.string "current_sign_in_ip"
-    t.string "email", default: "", null: false
+    t.string "email"
     t.string "encrypted_password", default: "", null: false
     t.integer "failed_attempts", default: 0, null: false
     t.integer "farm_id", null: false
@@ -149,7 +151,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_22_145235) do
     t.string "lastname"
     t.datetime "locked_at"
     t.string "middlename"
-    t.string "mobile_number", default: "", null: false
+    t.string "mobile_number"
     t.integer "owner_id", null: false
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"

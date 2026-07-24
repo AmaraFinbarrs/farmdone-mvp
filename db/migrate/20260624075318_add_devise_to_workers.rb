@@ -4,8 +4,9 @@ class AddDeviseToWorkers < ActiveRecord::Migration[8.1]
   def self.up
     change_table :workers do |t|
       ## Database authenticatable
-      t.string :email,              null: false, default: ""
-      t.string :mobile_number,              null: false, default: ""
+      t.string :email
+      t.string :country_code
+      t.string :mobile_number
       t.string :encrypted_password, null: false, default: ""
 
       ## Recoverable
