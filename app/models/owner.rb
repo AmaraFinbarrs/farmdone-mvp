@@ -4,9 +4,6 @@ class Owner < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :validatable,
     :trackable, :timeoutable, :omniauthable, :rememberable, :confirmable, :lockable
 
-  # VIRTUAL ATTRIBUTE
-  attr_accessor :country_code
-
   # ASSOCIATIONS
   has_many :workers, dependent: :destroy
   has_many :farms, dependent: :destroy
@@ -46,7 +43,7 @@ class Owner < ApplicationRecord
   # Enforce validation only when a password is being set or changed
   validates :password, presence: true, format: { with: AppConfig::PASSWORD_FORMAT,
     message: "must include at least one uppercase letter, one lowercase letter, one number, and one special character"
-  }
+  }, if: -> { password_required? }
 
   # 4. Date of Birth validation
   validates :date_of_birth, presence: true
@@ -73,6 +70,10 @@ class Owner < ApplicationRecord
 
   # b. Custom validation to ensure state belongs to the selected country
   validate :validate_state_code_belongs_to_country, if: -> { country.present? && state.present? }
+
+  # CALLBACKS
+  # Normalize empty strings to nil so database UNIQUE constraints don't fail
+  before_validation :nilify_blank_email, :nilify_blank_mobile_number
 
   private
 
@@ -115,5 +116,13 @@ class Owner < ApplicationRecord
     unless valid_state_codes.include?(state.upcase)
       errors.add(:state, "is not valid")
     end
+  end
+
+  def nilify_blank_email
+    self.email = nil if email.blank?
+  end
+
+  def nilify_blank_mobile_number
+    self.mobile_number = nil if mobile_number.blank?
   end
 end

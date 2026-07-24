@@ -44,7 +44,7 @@ class Owners::RegistrationsController < Devise::RegistrationsController
   def configure_sign_up_params
     if params.dig(:owner, :login_type) == "email"
       devise_parameter_sanitizer.permit(:sign_up, keys: [
-        :email, :firstname, :middlename, :lastname, :country_code,
+        :email, :firstname, :middlename, :lastname,
         :date_of_birth, :country, :state, :login_type,
         :password, :password_confirmation
       ])
