@@ -7,6 +7,8 @@ class AddDeviseToWorkers < ActiveRecord::Migration[8.1]
       t.string :email
       t.string :country_code
       t.string :mobile_number
+      t.string :staff_id
+      t.string :login_type
       t.string :encrypted_password, null: false, default: ""
 
       ## Recoverable
@@ -28,6 +30,7 @@ class AddDeviseToWorkers < ActiveRecord::Migration[8.1]
       t.datetime :confirmed_at
       t.datetime :confirmation_sent_at
       t.string   :unconfirmed_email # Only if using reconfirmable
+      t.string   :unconfirmed_mobile_number
 
       # Lockable
       t.integer  :failed_attempts, default: 0, null: false # Only if lock strategy is :failed_attempts
@@ -41,6 +44,8 @@ class AddDeviseToWorkers < ActiveRecord::Migration[8.1]
 
     add_index :workers, :email,                unique: true
     add_index :workers, :mobile_number,                unique: true
+    add_index :workers, :staff_id, unique: true
+    add_index :workers, :login_type
     add_index :workers, :reset_password_token, unique: true
     add_index :workers, :confirmation_token,   unique: true
     add_index :workers, :unlock_token,         unique: true

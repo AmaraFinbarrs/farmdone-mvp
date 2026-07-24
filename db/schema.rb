@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_24_161333) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -92,6 +92,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.integer "sign_in_count", default: 0, null: false
     t.string "state"
     t.string "unconfirmed_email"
+    t.string "unconfirmed_mobile_number"
     t.string "unlock_token"
     t.datetime "updated_at", null: false
     t.index ["confirmation_token"], name: "index_owners_on_confirmation_token", unique: true
@@ -150,6 +151,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.string "last_sign_in_ip"
     t.string "lastname"
     t.datetime "locked_at"
+    t.string "login_type"
     t.string "middlename"
     t.string "mobile_number"
     t.integer "owner_id", null: false
@@ -157,15 +159,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
     t.integer "sign_in_count", default: 0, null: false
+    t.string "staff_id"
     t.string "unconfirmed_email"
+    t.string "unconfirmed_mobile_number"
     t.string "unlock_token"
     t.datetime "updated_at", null: false
     t.index ["confirmation_token"], name: "index_workers_on_confirmation_token", unique: true
     t.index ["email"], name: "index_workers_on_email", unique: true
     t.index ["farm_id"], name: "index_workers_on_farm_id"
+    t.index ["login_type"], name: "index_workers_on_login_type"
     t.index ["mobile_number"], name: "index_workers_on_mobile_number", unique: true
     t.index ["owner_id"], name: "index_workers_on_owner_id"
     t.index ["reset_password_token"], name: "index_workers_on_reset_password_token", unique: true
+    t.index ["staff_id"], name: "index_workers_on_staff_id", unique: true
     t.index ["unlock_token"], name: "index_workers_on_unlock_token", unique: true
   end
 
