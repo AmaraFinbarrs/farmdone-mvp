@@ -12,9 +12,17 @@ class Owners::ConfirmationsController < Devise::ConfirmationsController
   # end
 
   # GET /resource/confirmation?confirmation_token=abcdef
-  # def show
-  #   super
-  # end
+  def show
+    self.resource = resource_class.confirm_by_token(params[:confirmation_token])
+
+    if resource.errors.empty?
+      handle_show_flash_message
+      respond_with_navigational(resource) { redirect_to after_confirmation_path_for(resource_name, resource) }
+    else
+      # TODO: use `error_status` when the default changes to `:unprocessable_entity` / `:unprocessable_content`.
+      respond_with_navigational(resource.errors, status: :unprocessable_entity) { render :new }
+    end
+  end
 
   # protected
 
@@ -27,4 +35,15 @@ class Owners::ConfirmationsController < Devise::ConfirmationsController
   # def after_confirmation_path_for(resource_name, resource)
   #   super(resource_name, resource)
   # end
+  #
+
+  private
+
+  def handle_show_flash_message
+    if resource.login_type == "email"
+      set_flash_message!(:notice, :confirmed_email)
+    else
+      set_flash_message!(:notice, :confirmed_mobile_number)
+    end
+  end
 end

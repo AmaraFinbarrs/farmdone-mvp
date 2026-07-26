@@ -9,6 +9,10 @@ Rails.application.routes.draw do
   }
   devise_for :workers
 
+  devise_scope :owner do
+    get "/c/:confirmation_token", to: "owners/confirmations#show", as: :sms_confirm
+  end
+
   # For guests
   unauthenticated do
     root "pages#home"
@@ -16,7 +20,7 @@ Rails.application.routes.draw do
 
   # For authenticated owners
   authenticated :owner do
-    root to: "owner_application#dashboard", as: :owner_root
+    root to: "owner_application#dashboard", as: :owner_rooout
   end
 
   # For authenticated workers
@@ -36,4 +40,5 @@ Rails.application.routes.draw do
   get "owners_application/dashboard"
 
   get "/countries/:country_id/states", to: "application#states", as: :country_states, defaults: { format: "json" }
+  # get "/c/:confirmation_token", to: "owners/confirmations#show", as: :sms_confirm
 end
