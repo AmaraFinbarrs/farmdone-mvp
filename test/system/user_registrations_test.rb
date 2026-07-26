@@ -22,6 +22,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "Password can't be blank"
   end
 
+  # test_owner_registers_with_correct_details_and_login_type_of_email
   test "owner registers with correct details and login type of email" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -34,6 +35,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "confirmation link"
   end
 
+  # test_owner_registers_with_correct_details_and_login_type_of_mobile_number
   test "owner registers with correct details and login type of mobile number" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -46,7 +48,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "confirmation link"
   end
 
-  # owner_with_login_type_email_already_a_member
+  # test_owner_with_login_type_email_already_a_member
   test "owner with login type email already a member" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -60,7 +62,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "already been taken"
   end
 
-  # owner_with_login_type_mobile_number_already_a_member
+  # test_owner_with_login_type_mobile_number_already_a_member
   test "owner with login type mobile number already a member" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -73,7 +75,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "already been taken"
   end
 
-  # owner_with_email_login_with_invalid_names
+  # test_owner_with_email_login_with_invalid_names
   test "owner with email login with invalid names" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -89,7 +91,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "is invalid"
   end
 
-  # owner_with_mobile_number_login_with_invalid_names
+  # test_owner_with_mobile_number_login_with_invalid_names
   test "owner with mobile number login with invalid names" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -105,7 +107,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_text "is invalid"
   end
 
-  # owner_with_email_login_type_and_date_younger_than_16_years_old
+  # test_owner_with_email_login_type_and_date_younger_than_16_years_old
   test "owner with email login type and date younger than 16 years old" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -118,7 +120,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_current_path new_owner_registration_path
   end
 
-  # owner_with_mobile_number_login_type_and_date_older_than_150_years_old
+  # test_owner_with_mobile_number_login_type_and_date_older_than_150_years_old
   test "owner with mobile number login type and date older than 150 years old" do
     # 1. Visit your registration page
     visit new_owner_registration_path
@@ -131,7 +133,7 @@ class UserRegistrationsTest < ApplicationSystemTestCase
     assert_current_path new_owner_registration_path
   end
 
-  # mismatched password
+  # test_mismatched_password
   test "mismatched password" do
     # 1. Visit your registration page
     visit new_owner_registration_path
