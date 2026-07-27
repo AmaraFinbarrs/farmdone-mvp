@@ -59,19 +59,18 @@ class Owners::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
-    if params.dig(:owner, :login_type) == "email"
-      devise_parameter_sanitizer.permit(:sign_up, keys: [
-        :email, :firstname, :middlename, :lastname,
-        :date_of_birth, :country, :state, :login_type,
-        :password, :password_confirmation
-      ])
+    # 1. Base keys shared by ALL registration types
+    common_keys = [ :firstname, :middlename, :lastname, :date_of_birth, :country, :state, :login_type]
+
+    # 2. Add keys based on login type
+    extra_keys = if params.dig(:owner, :login_type) == "email"
+      [ :email ]
     else
-      devise_parameter_sanitizer.permit(:sign_up, keys: [
-        :mobile_number, :firstname, :middlename, :lastname, :country_code,
-        :date_of_birth, :country, :state, :login_type,
-        :password, :password_confirmation
-      ])
+      [ :mobile_number, :country_code ]
     end
+
+    # 3. Pass the combined list to Devise
+    devise_parameter_sanitizer.permit(:sign_up, keys: common_keys + extra_keys)
   end
 
   # If you have extra params to permit, append them to the sanitizer.
