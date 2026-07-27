@@ -51,6 +51,8 @@
 .text-headline-md {
   font-size: var(--medium-headline-text-font-size);
   font-weight: 200;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 .text-headline-lg {
   font-size: var(--large-headline-text-font-size);
@@ -71,6 +73,9 @@
 .text-display-lg {
   font-size: var(--large-display-text-font-size);
   font-weight: 100;
+  opacity: 80%;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
 }
 
 
