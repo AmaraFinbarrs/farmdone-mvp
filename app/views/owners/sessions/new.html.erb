@@ -6,21 +6,7 @@
 
     <%= render "owners/shared/login_toggle", f:f %>
   
-    <%= field_set_tag "Enter Your Password", class: "w-full" do %>
-    <div class="field">
-      <%= f.password_field :password, autocomplete: "current-password", 
-      placeholder: "Password", aria: { label: "Password" } %>
-    </div>
-    <% end %>
-  
-    <% if devise_mapping.rememberable? %>
-      <div class="field flex items-center gap-2">
-        <%= f.check_box :remember_me %>
-        <%= f.label :remember_me, "Remember My Details" %>
-      </div>
-    <% end %>
-  
-    <div class="actions w-full flex justify-center gap-2">
+    <div class="actions">
       <%= f.button type: :submit, class: "btn-primary flex items-center justify-center gap-2" do %>
         <i class="fa-solid fa-right-to-bracket btn-primary-icon"></i>
         <span class="btn-primary-text">Log in</span>
@@ -33,31 +19,14 @@
     </div>
 
   <% end %>
-   <div class="w-full flex items-center justify-center gap-1">
-      <hr class="flex-grow">
-      <span class="px-3">
-        or sign in with
-      </span>
-      <hr class="flex-grow  ">
-    </div>
+  <div class="w-full flex items-center justify-center gap-1">
+    <hr class="flex-grow">
+    <span class="px-3">
+      Check out other useful options below!
+    </span>
+    <hr class="flex-grow  ">
+  </div>
 
-    <div class="flex gap-2.5">
-      <%= link_to "#", class: "btn-icon", target: "_blank", rel: "noopener" do %>
-          <i class="fa-brands fa-facebook-f"></i>
-      <% end %>
-
-      <%= link_to "#", class: "btn-icon", target: "_blank", rel: "noopener" do %>
-          <i class="fa-brands fa-x-twitter"></i>
-      <% end %>
-
-      <%= link_to "#", class: "btn-icon", target: "_blank", rel: "noopener" do %>
-          <i class="fa-brands fa-reddit-alien"></i>
-      <% end %>
-    </div>
-
-    <p class="">Check out other useful options below!</p>
-  
   <%= render "owners/shared/links" %>
 
-  <div class="bb mb-6"></div>
 </main>

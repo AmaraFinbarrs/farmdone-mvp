@@ -1,32 +1,4 @@
-<!--<%- if controller_name != 'sessions' %>
-  <p><%= link_to "Log in", new_owner_session_path(resource_name) %></p>
-<% end %>
-
-<%- if devise_mapping.registerable? && controller_name != 'registrations' %>
-  <p><%= link_to "Register Your Account", new_owner_registration_path(resource_name) %></p>
-<% end %>
-
-<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
-  <p><%= link_to "Forgot your password?", new_password_path(resource_name) %></p>
-<% end %>
-
-<%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-  <p><%= link_to "Resend Confirmation Instructions?", new_owner_confirmation_path(resource_name) %></p>
-<% end %>
-
-<%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-  <p><%= link_to "Resend Unlock Instructions?", new_owner_unlock_path(resource_name) %></p>
-<% end %>
-
-<%- if devise_mapping.omniauthable? %>
-  <%- resource_class.omniauth_providers.each do |provider| %>
-    <p><%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}", omniauth_authorize_path(resource_name, provider), data: { turbo: false } %></p>
-  <% end %>
-<% end %>-->
-
-
-<div class="btn-container flex gap-3 justify-center ">
-
+<div class="other-actions">
   <%# Log In Link %>
   <%- if controller_name != 'sessions' %>
     <%= link_to new_owner_session_path(resource_name), class: "btn-primary flex items-center" do %>
@@ -76,5 +48,4 @@
       <% end %>
     <% end %>
   <% end %>
-
 </div>
