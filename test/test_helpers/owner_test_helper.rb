@@ -42,4 +42,20 @@ module OwnerTestHelper
     fill_in "Password", with: (mismatched_password ? "amara123)A" : "amara123)A")
     fill_in "owner[password_confirmation]", with: (mismatched_password ? "amara123)Aamara123)A" : "amara123)A")
   end
+
+  def member_sign_in
+    # 1. Visit your registration page
+    visit new_owner_registration_path
+
+    # 2. Test Case
+    owner_registration_with_passed_test_case(owner(:one))
+
+    # 3. Check that owner is now a member
+    assert_difference "Owner.count", 1 do
+      click_button "Register"
+    end
+
+    new_owner = Owner.find_by!(email: owner(:one).email)
+    new_owner.confirm
+  end
 end
