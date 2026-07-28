@@ -25,7 +25,7 @@ class Owners::SessionsController < Devise::SessionsController
   #   devise_parameter_sanitizer.permit(:sign_in, keys: [:attribute])
   # end
 
-  def configure_sign_up_params
+  def configure_sign_in_params
     # 1. Base keys shared by ALL registration types
     common_keys = [ :login_type ]
 

@@ -20,12 +20,12 @@ Rails.application.routes.draw do
 
   # For authenticated owners
   authenticated :owner do
-    root to: "owner_application#dashboard", as: :owner_rooout
+    root to: "owners_application#dashboard", as: :owner_root
   end
 
   # For authenticated workers
   authenticated :worker do
-    root to: "worker_application#dashboard", as: :worker_root
+    root to: "workers_application#dashboard", as: :worker_root
   end
 
   get "pages/home", as: :home
@@ -40,5 +40,4 @@ Rails.application.routes.draw do
   get "owners_application/dashboard"
 
   get "/countries/:country_id/states", to: "application#states", as: :country_states, defaults: { format: "json" }
-  # get "/c/:confirmation_token", to: "owners/confirmations#show", as: :sms_confirm
 end
