@@ -1,4 +1,5 @@
 .pages-app{
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -84,6 +85,7 @@
     .pages-app{
         display: flex;
         flex-direction: row-reverse;
+        /* height: 100%; */
 
          .top-container {
             height: 100%;
