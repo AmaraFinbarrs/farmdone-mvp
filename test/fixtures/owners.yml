@@ -8,8 +8,8 @@ one:
   profile_photo_url: https://randomuser.me/api/portraits/thumb/women/65.jpg
   email: amarafinbarrs@gmail.com
   login_type: email
-  country: NG
-  state: EN
+  country: Nigeria
+  state: Enugu
 
 two:
   firstname: Ofordile
@@ -20,5 +20,5 @@ two:
   country_code: 234
   mobile_number: 08033389757
   login_type: mobile_number
-  country: NG
-  state: RI
+  country: Nigeria
+  state: Rivers

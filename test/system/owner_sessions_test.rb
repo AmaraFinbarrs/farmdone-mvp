@@ -15,7 +15,9 @@ class OwnerSessionsTest < ApplicationSystemTestCase
     owner.update!(
       password: "amara123)A",
       password_confirmation: "amara123)A",
-      confirmed_at: Time.current
+      confirmed_at: Time.current,
+      country: "NG",
+      state: "EN"
     )
 
     # 1. Go directly to login page
@@ -41,7 +43,9 @@ class OwnerSessionsTest < ApplicationSystemTestCase
     owner.update!(
       password: "amara123)A",
       password_confirmation: "amara123)A",
-      confirmed_at: Time.current
+      confirmed_at: Time.current,
+      country: "NG",
+      state: "EN"
     )
 
     # 1. Go directly to login page

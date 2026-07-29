@@ -60,7 +60,7 @@ class Owners::RegistrationsController < Devise::RegistrationsController
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
     # 1. Base keys shared by ALL registration types
-    common_keys = [ :firstname, :middlename, :lastname, :date_of_birth, :country, :state, :login_type]
+    common_keys = [ :firstname, :middlename, :lastname, :date_of_birth, :country, :state, :login_type ]
 
     # 2. Add keys based on login type
     extra_keys = if params.dig(:owner, :login_type) == "email"
