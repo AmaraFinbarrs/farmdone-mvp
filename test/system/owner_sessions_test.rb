@@ -77,15 +77,12 @@ class OwnerSessionsTest < ApplicationSystemTestCase
     choose "Email"
     fill_in "Email", with: "mandibles.finbz.234@gmail.com"
     fill_in "Password", with: "amara123)A"
-    sleep 1
 
     # 3. Submit
     click_button "Log in"
-    sleep 3
 
     # 4. Assert success
     assert_text "Invalid"
-    sleep 5
   end
 
   # test_non_member_signs_in_with_mobile_number
@@ -97,16 +94,13 @@ class OwnerSessionsTest < ApplicationSystemTestCase
     choose "Phone Number"
     select "+44", from: "Country Code", match: :first
     fill_in "Phone Number", with: "8033376427"
-    sleep 1
 
     fill_in "Password", with: "amara123)A"
 
     # 3. Submit
     click_button "Log in"
-    sleep 3
 
     # 4. Assert success
     assert_text "Invalid"
-    sleep 5
   end
 end
