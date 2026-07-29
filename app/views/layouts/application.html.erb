@@ -27,9 +27,11 @@
   </head>
 
   <body>
-    <%= render "layouts/navbar" %>
-    <%= render "layouts/flash_messages" %>
-    <%= yield %>
+    <%= render "layouts/navbar" %> 
+    <main>
+      <%= render "layouts/flash_messages" %>
+      <%= yield %>
+    </main>
     <%= render "layouts/footer" %>
   </body>
 </html>
