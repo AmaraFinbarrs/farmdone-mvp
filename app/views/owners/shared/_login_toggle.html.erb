@@ -52,11 +52,19 @@
         </div>
     </div>
     <% if controller_name == "sessions" and action_name == "new" %>
-        <div class="field">
+        <div class="field" data-controller="toggle-password-visibility">
             <%= f.label :password, class: "label-absolute" do %>
                 <span>Password</span><span class="required-astericks">*</span>
             <% end %>
-            <%= f.password_field :password, autocomplete: "new-password", data: { toggle_password_visibility_target: "input" } %>
+            <%= f.password_field :password, autocomplete: "new-password", 
+            data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" } %>
+            <%= button_tag type: "button",
+                data: { action: "click->toggle-password-visibility#toggle", "toggle-password-visibility-target": "button" },
+                class: "login-password-toggle hidden",
+                aria: { label: "Toggle password visibility" } do %>
+                <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
+                <i class="fa-solid fa-eye-slash !hidden" data-toggle-password-visibility-target="hideIcon"></i>
+            <% end %>
             <%= render "owners/shared/error_messages", resource: resource, field: :password %>
         </div>
         <% if devise_mapping.rememberable? %>

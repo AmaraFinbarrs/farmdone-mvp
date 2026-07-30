@@ -180,3 +180,13 @@ form{
     margin-bottom: 1rem;
     margin-top: 1rem;
 }
+
+.login-password-toggle{
+    position: absolute;
+    right: 1rem;
+    top: 1.3rem;
+
+    i{
+        font-size: 1.25rem;
+    }
+}

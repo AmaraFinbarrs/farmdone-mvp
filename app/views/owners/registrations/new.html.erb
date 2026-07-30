@@ -82,7 +82,8 @@
           <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
         <% end %>
         <%= button_tag type: "button",
-          data: { action: "click->toggle-password-visibility#toggle" },
+          data: { action: "click->toggle-password-visibility#toggle",
+            toggle_password_visibility_target: "button" },
           class: "password-toggle",
           aria: { label: "Toggle password visibility" } do %>
           <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
@@ -94,7 +95,8 @@
           <%= f.label :password, class: "label-absolute" do %>
             <span>Password</span><span class="required-astericks">*</span>
           <% end %>
-          <%= f.password_field :password, autocomplete: "new-password", data: { toggle_password_visibility_target: "input" } %>
+          <%= f.password_field :password, autocomplete: "new-password", 
+          data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" } %>
           <%= render "owners/shared/error_messages", resource: resource, field: :password %>
       </div>
     
@@ -102,7 +104,8 @@
         <%= f.label :password_confirmation, class: "label-absolute", value: "Password Confirmation" do %>
           <span>Confirm Password</span><span class="required-astericks">*</span>
         <% end %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", data: { toggle_password_visibility_target: "input" }%>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+        data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" }%>
         <%= render "owners/shared/error_messages", resource: resource, field: :password_confirmation %>
       </div>
     <% end %>

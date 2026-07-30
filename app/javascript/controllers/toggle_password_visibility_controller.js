@@ -2,27 +2,37 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="toggle-password-visibility"
 export default class extends Controller {
-  // Define all the targets we will use
-  static targets = ["input", "showIcon", "hideIcon"]
+  static targets = ["input", "showIcon", "hideIcon", "button"]
 
-  toggle(){
-    // Check if the first input field is empty (no characters typed yet)
-    if (this.inputTargets[0].value.trim() === "") {
-      // focus the field so the user can start typing
-      this.inputTargets[0].focus()
-      return
+  connect() {
+    this.toggleButtonVisibility()
+  }
+
+  // Check all inputs: show button if ANY input field has typed text
+  toggleButtonVisibility() {
+    if (!this.hasInputTarget) return
+
+    const hasValue = this.inputTargets.some(input => input.value.trim().length > 0)
+
+    if (this.hasButtonTarget) {
+      this.buttonTarget.classList.toggle("hidden", !hasValue)
     }
+  }
 
-    // Get the password input selector.
-    const isPassword =  this.inputTargets[0].type === "password"
+  toggle() {
+    if (!this.hasInputTarget) return
+
+    // Determine state from the first input field
+    const isPassword = this.inputTargets[0].type === "password"
     const newType = isPassword ? "text" : "password"
 
-    // Switch all input targets type to text
+    // Toggle type for ALL inputs within this controller scope (Password & Confirmation)
     this.inputTargets.forEach(input => input.type = newType)
 
-
     // Toggle icon visibility classes
-    this.showIconTarget.classList.toggle("!hidden", isPassword)
-    this.hideIconTarget.classList.toggle("!hidden", !isPassword)
+    if (this.hasShowIconTarget && this.hasHideIconTarget) {
+      this.showIconTarget.classList.toggle("!hidden", isPassword)
+      this.hideIconTarget.classList.toggle("!hidden", !isPassword)
+    }
   }
 }
