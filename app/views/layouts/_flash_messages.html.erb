@@ -1,14 +1,20 @@
 <!-- app/views/layouts/_flash_messages.html.erb -->
 <% if flash.present? %>
-<div class="flash <%="primary-background-color" if controller_name == "pages" && action_name == "app"%>">
+<div class="flash <%="primary-background-color" if controller_name == "pages" && action_name == "app"%>" data-controller="flash" >
   <% flash.each do |type, message| %>
     <% if type == 'notice' %>
-      <div class="flash-notice">
-        <%= message %>
+      <div class="flash-notice" data-flash-target="<%= type %>">
+        <span class="flash-message"><%= message %></span>
+        <button type="button" data-action='click->flash#dismissNotice' aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
     <% elsif type == 'alert' %>
-      <div class="flash-alert">
-        <%= message %>
+      <div class="flash-alert" data-flash-target="<%= type %>">
+        <span class="flash-message"><%= message %></span>
+        <button type="button" data-action='click->flash#dismissAlert' aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
     <% end %>
   <% end %>
