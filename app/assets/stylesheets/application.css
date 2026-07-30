@@ -18,14 +18,14 @@
 :root {
   /* COLOR STYLES */
   /* Primary Color Variant */
-  --color-primary-100: rgb(69 122 0); /*#457a00*/
-  --color-primary-60: rgb(143 175 102);
-  --color-primary-15: rgb(227 235 217);
-  --color-primary-20: rgb(218 228 204);
-  --color-primary-10: rgb(236 242 230);
-  --color-primary-100-2: rgb(98 150 38);
-  --color-primary-100-3: rgb(127 179 67);
-  --color-primary-100-4: rgb(157 209 96);
+  --color-primary-100: rgb(69 122 0);    /* #457a00 */
+  --color-primary-60: rgb(143 175 102);  /* #8faf66 */
+  --color-primary-15: rgb(227 235 217);  /* #e3ebd9 */
+  --color-primary-20: rgb(218 228 204);  /* #dae4cc */
+  --color-primary-10: rgb(236 242 230);  /* #ecf2e6 */
+  --color-primary-100-2: rgb(98 150 38); /* #629626 */
+  --color-primary-100-3: rgb(127 179 67);/* #7fb343 */
+  --color-primary-100-4: rgb(157 209 96);/* #9dd160 */
 
   /* Secondary Color Variant */
   --color-secondary-100: rgb(65 2 0);      /* #410200 (Main Brand) */

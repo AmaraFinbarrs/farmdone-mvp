@@ -91,3 +91,6 @@ end
 gem "countries", "~> 8.1"
 
 gem "benchmark", "~> 0.5.0"
+
+# To convert head css style to inline styles
+gem "premailer-rails"

@@ -2,12 +2,57 @@
 <html>
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <script src="https://kit.fontawesome.com/770b971a84.js" crossorigin="anonymous"></script>
     <style>
-      /* Email styles need to be inline */
+      /* Base Body Styles */
+      body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        background-color: #ecf2e6;
+        color: #457a00;
+        font-family: 'Blinker', Arial, sans-serif;
+        font-size: 12px;
+        line-height: 1.5;
+        font-weight: 400;
+      }
+
+      /* Card Container */
+      .email-card {
+        background-color: #dae4cc;
+        border-radius: 10px;
+        border: 1px solid #e3ebd9; /* Solid fallback for clients that strip box-shadow */
+        box-shadow: 0px 12px 12px 0px #e3ebd9;
+        padding: 12px 24px;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 700px; /* Safe fixed max-width instead of percentages */
+      }
+
+      p, li {
+        font-weight: 500;
+        font-size: 12px;
+      }
+
+      /* Responsive Media Queries (Classic Syntax) */
+      @media only screen and (min-width: 744px) {
+        body, p, li {
+          font-size: 14px !important;
+          font-weight: 400 !important;
+        }
+      }
+
+      @media only screen and (min-width: 1024px) {
+        body, p, li {
+          font-size: 16px !important;
+        }
+      }
     </style>
   </head>
 
   <body>
-    <%= yield %>
+    <div class="email-card">
+      <%= yield %>
+    </div>
   </body>
 </html>
