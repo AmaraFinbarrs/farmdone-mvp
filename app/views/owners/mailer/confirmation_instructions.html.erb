@@ -1,5 +1,18 @@
-<p>Welcome <%= @email %>!</p>
+<div class="confirmation-email">
+  <p>Hello <%= @resource.firstname.presence || "there" %>,</p>
+  <br>
 
-<p>You can confirm your account email through the link below:</p>
+  <p>Welcome to FarmDone!</p>
 
-<p><%= link_to 'Confirm my account', confirmation_url(@resource, confirmation_token: @token) %></p>
+  <p>Thank you for joining us! We’re thrilled to have you on board.</p>
+
+  <p>Please confirm your email address so we can activate your account and get you started:</p>
+
+  <div class="cta-wrapper">
+    <%= link_to 'Confirm My Account', confirmation_url(@resource, confirmation_token: @token), class: 'btn-primary' %>
+  </div>
+
+  <p class="subtext">If you didn't create an account with FarmDone, you can safely ignore this email.</p>
+
+  <%= render 'owners/mailer/sign_off' %>
+</div>
