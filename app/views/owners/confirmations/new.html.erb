@@ -1,16 +1,21 @@
-<h2>Resend confirmation instructions</h2>
-
-<%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "owners/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Resend confirmation instructions" %>
-  </div>
-<% end %>
-
-<%= render "owners/shared/links" %>
+<div class="owner-confirmations-new">
+  <h2 class="text-headline-md">Resend confirmation instructions</h2>
+  
+  <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
+  
+    <div class="field">
+      <%= f.label :email, class: "label-absolute" do %>
+        <span>Email</span><span class="required-astericks">*</span>
+      <% end %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %></p>
+      <%= render "owners/shared/error_messages", resource: resource, field: :email %>
+    </div>
+  
+    <div class="actions">
+      <%= f.button type: :submit, class: "btn-primary" do %>
+        <i class="fa-solid fa-envelope-circle-check btn-primary-icon"></i>
+        <span class="btn-primary-text">Resend confirmation instructions</span>
+      <% end %>
+    </div>
+  <% end %>
+</div>

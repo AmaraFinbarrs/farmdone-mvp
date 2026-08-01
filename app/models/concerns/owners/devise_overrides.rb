@@ -47,6 +47,10 @@ module Owners
       end
     end
 
+    def pending_reconfirmation?
+      self.class.reconfirmable && unconfirmed_keys?
+    end
+
     protected
 
     def send_confirmation_notification?
@@ -55,10 +59,6 @@ module Owners
 
     def reconfirmation_required?
       self.class.reconfirmable && @reconfirmation_required && reconfirmable_keys_present?
-    end
-
-    def pending_reconfirmation?
-      self.class.reconfirmable && unconfirmed_keys?
     end
 
     private
