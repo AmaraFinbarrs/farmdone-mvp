@@ -3,18 +3,12 @@
   
   <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
   
-    <div class="field">
-      <%= f.label :email, class: "label-absolute" do %>
-        <span>Email</span><span class="required-astericks">*</span>
-      <% end %>
-      <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-      <%= render "owners/shared/error_messages", resource: resource, field: :email %>
-    </div>
+    <%= render "owners/shared/login_toggle", f:f %>
   
     <div class="actions">
       <%= f.button type: :submit, class: "btn-primary" do %>
-        <i class="fa-solid fa-key btn-primary-icon"></i>
-        <span class="btn-primary-text">Send me password reset instructions</span>
+        <i class="fa-solid fa-paper-plane btn-primary-icon"></i>
+        <span class="btn-primary-text">Send Password Reset Instructions</span>
       <% end %>
 
       <%= link_to new_owner_session_path, class: "btn-primary flex items-center" do %>
