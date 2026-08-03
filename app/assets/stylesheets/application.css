@@ -144,6 +144,7 @@ body, html {
 
 body {
   /* Styles */
+  -webkit-font-smoothing: antialiased;
   font-family: var(--font-family-sans);
   background-color:var(--color-primary-10);
   color: var(--color-primary-100);
@@ -158,6 +159,16 @@ body {
   font-weight: 400;
   text-align: center;
 }
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
 nav, footer{
   flex: 0 0 auto;
 }
@@ -171,6 +182,10 @@ p, li{
   font-weight: 500;
 }
 
+a{
+  text-decoration: none;
+  color: var(--color-primary-100);
+}
 
 @media (width >= 744px) {
   p, li{

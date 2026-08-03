@@ -1,9 +1,9 @@
-<footer class="flex flex-col">
-    <div class="social-media-links flex gap-2 justify-center pb-0.5">
+<footer class="footer-container">
+    <div class="social-media-cta">
         <div class="social-media-text">
             Find us on social media:
         </div>
-        <div class="flex gap-2.5">
+        <div class="social-media-links">
            <%= link_to "#", class: "social-media-link btn-icon", target: "_blank", rel: "noopener" do %>
                 <i class="fa-brands fa-facebook-f"></i>
             <% end %>
@@ -17,13 +17,13 @@
             <% end %>
         </div>
     </div>
-    <div class="footer-links flex gap-2.5 justify-center py-1">
+    <div class="footer-links">
         <%= link_to "Terms and Conditions", terms_path, class: "footer-link" %>
         <%= link_to "Privacy", privacy_path, class: "footer-link" %>
         <%= link_to "Cookie Policy", cookie_path, class: "footer-link" %>
         <%= link_to "Data Protection", data_protection_path, class: "footer-link" %>
     </div>
-    <div class="footer-text-group flex gap-2 justify-center py-1">
+    <div class="footer-text-group">
         <div class="footer-text">
             Copyright  © 2026 
         </div> <div>|</div>

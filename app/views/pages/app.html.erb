@@ -4,24 +4,16 @@
         <%= image_tag "illustration-main.png" %>
      </div>
   </div>
-  <div class="bottom-container flex flex-col items-center justify-center gap-3">
-    <%= link_to root_path, class: "logo flex gap-1" do %>
-      <div class="logo-img flex items-center"><%= image_tag "primary-logo.png", alt: "FarmDone Logo", class: "logo-img" %></div>
-      <div class="logo-text flex items-center">FarmDone</div>
+  <div class="bottom-container">
+    <%= link_to root_path, class: "logo" do %>
+      <div class="logo-img"><%= image_tag "primary-logo.png", alt: "FarmDone Logo", class: "logo-img" %></div>
+      <div class="logo-text">FarmDone</div>
     <% end %>
-    <div class="intro-text flex flex-col gap-2">
+    <div class="intro-text">
       <p class="primary-text">Hello</p>
       <p class="primary-text">We are glad to be part of your farm!</p>
       <p class="primary-text">Which option describes you best?</p>
     </div>
-    <div class="btn-container flex justify-center">
-        <%= link_to new_owner_session_path, class: "btn-primary flex items-center" do %>
-          <i class="fa-solid fa-user-tie btn-primary-icon"></i>
-          <p class="btn-primary-text"> Farm Owner</p>
-        <% end %>
-        <%= link_to "#", class: "btn-primary flex items-center" do %>
-          <i class="fa-solid fa-tractor btn-primary-icon"></i>
-          <p class="btn-primary-text"> Farm Worker</p>
-        <% end %>
-    </div>
+    
+    <%= render "owners/shared/access_buttons" %>
 </div>
