@@ -2,6 +2,10 @@
  * PRIMARY BUTTON STYLES
  * ================================== */
 .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   padding: 1rem;
   border-radius: 5px;
   border: 1px solid rgba(69, 122, 0, 0.5);
@@ -10,6 +14,10 @@
 }
 
 .btn-primary-filled{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   padding: 1rem;
   border-radius: 5px;
   background: var(--color-primary-100);

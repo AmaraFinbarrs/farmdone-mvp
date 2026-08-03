@@ -1,22 +1,22 @@
 <div class="access-buttons">
     <div class="btn-container">
         <% if resource_name == :owner %>
-            <%= link_to new_owner_session_path, class: "btn-primary-filled flex items-center disabled" do %>
+            <%= link_to new_owner_session_path, class: "btn-primary-filled" do %>
                 <i class="fa-solid fa-user-tie btn-primary-icon"></i>
-                <p class="btn-primary-text"> Farm Owner</p>
+                <span class="btn-primary-text"> Farm Owner</span>
             <% end %>
             <%= link_to "#", class: "btn-primary flex items-center" do %>
                 <i class="fa-solid fa-tractor btn-primary-icon"></i>
-                <p class="btn-primary-text"> Farm Worker</p>
+                <span class="btn-primary-text"> Farm Worker</span>
             <% end %>
         <% else %>
             <%= link_to new_owner_session_path, class: "btn-primary flex items-center" do %>
                 <i class="fa-solid fa-user-tie btn-primary-icon"></i>
-                <p class="btn-primary-text"> Farm Owner</p>
+                <span class="btn-primary-text"> Farm Owner</span>
             <% end %>
             <%= link_to "#", class: "btn-primary-filled flex items-center" do %>
                 <i class="fa-solid fa-tractor btn-primary-icon"></i>
-                <p class="btn-primary-text"> Farm Worker</p>
+                <span class="btn-primary-text"> Farm Worker</span>
             <% end %>
         <% end %>
     </div>
