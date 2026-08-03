@@ -84,12 +84,12 @@
 @media (width >= 1024px){
     .pages-app{
         display: flex;
-        flex-direction: row-reverse;
+        flex-direction: row;
         /* height: 100%; */
 
          .top-container {
             height: 100%;
-            align-items: center;
+            align-items: end;
             border-radius: 20px;
 
             .illustration-container{

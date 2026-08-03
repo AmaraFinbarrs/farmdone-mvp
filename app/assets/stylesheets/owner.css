@@ -10,3 +10,153 @@
     padding: 0px 1.5rem;
     gap: 16px;
 }
+
+
+.owner-sessions-new-plus-illustration,
+.owner-registrations-new-plus-illustration,
+.owner-passwords-new-plus-illustration,
+.owner-confirmations-new-plus-illustration{
+    .left-container{
+        display: none;
+    }
+}
+
+@media (width >= 1024px){
+    /* SESSIONS NEW PAGE */
+    .owner-sessions-new-plus-illustration{
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+
+        .left-container {
+            border-radius: 20px;
+            background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+
+            flex: 1 1 auto;
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+
+            .illustration-container{
+                img{
+                    width: 500px;
+                    aspect-ratio: 1;
+                }
+            }
+        }
+
+        .owner-sessions-new{
+            width: calc(100% / 2.5);
+            flex: 0 0 auto;
+            padding: 0rem 2.5rem;
+
+        }
+    }
+
+    /* REGISTRATIONS NEW PAGE */
+    .owner-registrations-new-plus-illustration {
+        display: flex;
+        flex-direction: row;
+        min-height: 100vh; /* Ensures the wrapper is tall enough to scroll */
+        align-items: flex-start; /* Prevents flex items from stretching height naturally */
+
+        .left-container {
+            border-radius: 20px;
+            background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+            flex: 1 1 auto;
+
+            /* 1. Make it sticky */
+            position: sticky;
+            top: 0; /* Distance from top of viewport when stuck */
+            height: calc(100vh - 16rem); /* Fills the viewport height */
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+
+            .illustration-container {
+            img {
+                width: 500px;
+                aspect-ratio: 1;
+            }
+            }
+        }
+
+        .owner-registrations-new {
+            width: calc(100% / 2.5);
+            flex: 0 0 auto;
+            padding: 0rem 2.5rem;
+            
+            /* Ensures this side expands and scrolls naturally with page content */
+        }
+    }
+
+    /* CONFIRMATIONS NEW PAGE */
+    .owner-confirmations-new-plus-illustration{
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+
+        .left-container {
+            border-radius: 20px;
+            background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+
+            flex: 1 1 auto;
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+
+            .illustration-container{
+                img{
+                    width: 500px;
+                    aspect-ratio: 1;
+                }
+            }
+        }
+
+        .owner-confirmations-new{
+            width: calc(100% / 2.5);
+            flex: 0 0 auto;
+            padding: 0rem 2.5rem;
+
+            justify-content: center;
+
+        }
+    }
+
+    /* PASSWORD NEW PAGE */
+    .owner-passwords-new-plus-illustration{
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+
+        .left-container {
+            border-radius: 20px;
+            background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+
+            flex: 1 1 auto;
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+
+            .illustration-container{
+                img{
+                    width: 500px;
+                    aspect-ratio: 1;
+                }
+            }
+        }
+
+        .owner-passwords-new{
+            width: calc(100% / 2.5);
+            flex: 0 0 auto;
+            padding: 0rem 2.5rem;
+
+            justify-content: center;
+
+        }
+    }
+}

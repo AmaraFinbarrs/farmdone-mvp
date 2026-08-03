@@ -1,27 +1,35 @@
-<div class="owner-sessions-new">
-  <h1 class="text-headline-md">Log Into Your Account</h2>
-  <%= render "owners/shared/access_buttons" %>
-  
-  <%= form_with(model: resource, as: :resource_name, url: owner_session_path(@owner)) do |f| %>
-
-    <%= render "owners/shared/login_toggle", f:f %>
-  
-    <div class="actions">
-      <%= f.button type: :submit, class: "btn-primary flex items-center justify-center gap-2" do %>
-        <i class="fa-solid fa-right-to-bracket btn-primary-icon"></i>
-        <span class="btn-primary-text">Log in</span>
-      <% end %>
+<div class="owner-sessions-new-plus-illustration">
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
     </div>
-
-  <% end %>
-  <div class="w-full flex items-center justify-center gap-1">
-    <hr class="flex-grow">
-    <span class="px-3">
-      Check out other useful options below!
-    </span>
-    <hr class="flex-grow  ">
   </div>
-
-  <%= render "owners/shared/links" %>
-
+  
+  <div class="owner-sessions-new">
+    <h1 class="text-headline-md">Log Into Your Account</h2>
+    <%= render "owners/shared/access_buttons" %>
+  
+    <%= form_with(model: resource, as: :resource_name, url: owner_session_path(@owner)) do |f| %>
+  
+      <%= render "owners/shared/login_toggle", f:f %>
+  
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn-primary flex items-center justify-center gap-2" do %>
+          <i class="fa-solid fa-right-to-bracket btn-primary-icon"></i>
+          <span class="btn-primary-text">Log in</span>
+        <% end %>
+      </div>
+  
+    <% end %>
+    <div class="w-full flex items-center justify-center gap-1">
+      <hr class="flex-grow">
+      <span class="px-3">
+        Check out other useful options below!
+      </span>
+      <hr class="flex-grow  ">
+    </div>
+  
+    <%= render "owners/shared/links" %>
+  
+  </div>
 </div>
