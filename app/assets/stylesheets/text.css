@@ -84,6 +84,32 @@
   color: var(--color-warning-100);
 }
 
+.centered-text-between-dividers{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+
+  hr{
+    flex: 1 1 auto;
+    border-top: 1px solid var(--color-primary-20);
+  }
+
+  span{
+    flex: 0 0 auto;
+    padding: 0rem 0.25rem;
+  }
+}
+
 .invisible-text{
   visibility: hidden;
+}
+
+.text-center{
+  text-align: center;
+}
+
+.text-left{
+  text-align: left;
 }

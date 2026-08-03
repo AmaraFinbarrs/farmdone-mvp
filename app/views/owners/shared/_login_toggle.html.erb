@@ -1,9 +1,9 @@
 
 <%= field_set_tag "" do %>
     <p>Please select one login method<span class="required-astericks">*</span></p>
-    <div data-controller="login-toggle" class="flex flex-col gap-6 w-full">
-        <div class="flex items-center gap-4">
-            <div class="flex items-center gap-2">
+    <div data-controller="login-toggle" class="login-toggle-container">
+        <div class="login-method-toggle">
+            <div class="login-email-toggle">
                 <%= f.radio_button :login_type, "email", 
                     data: { action: "change->login-toggle#toggle"},
                     checked: (f.object.login_type == 'email')%>
@@ -11,7 +11,7 @@
                     <span>Email</span>
                 <% end %>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="login-mobile-number-toggle">
                 <%= f.radio_button :login_type, "mobile_number", 
                     data: { action: "change->login-toggle#toggle"},
                     checked: (f.object.login_type == 'mobile_number')%>
@@ -26,7 +26,7 @@
             <%= f.label :email, class: "label-absolute" do %>
                 <span>Email</span><span class="required-astericks">*</span>
             <% end %>
-            <%= f.email_field :email, class: "w-full", autocomplete: "email", value: f.object.email.presence %>
+            <%= f.email_field :email, autocomplete: "email", value: f.object.email.presence %>
             <%= render "owners/shared/error_messages", resource: resource, field: :email %>
         </div>
         
@@ -46,7 +46,7 @@
                 <%= f.label :mobile_number, class: "label-absolute" do %>
                     <span>Phone Number</span><span class="required-astericks">*</span>
                 <% end %>
-                <%= f.telephone_field :mobile_number, class: "w-full", autocomplete: "tel", value: f.object.mobile_number.presence %>
+                <%= f.telephone_field :mobile_number, autocomplete: "tel", value: f.object.mobile_number.presence %>
                 <%= render "owners/shared/error_messages", resource: resource, field: :mobile_number %>
             </div>
         </div>

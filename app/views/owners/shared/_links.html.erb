@@ -1,50 +1,50 @@
 <div class="other-actions">
   <%# Log In Link %>
   <%- if controller_name != 'sessions' %>
-    <%= link_to new_owner_session_path, class: "btn-primary flex items-center" do %>
-      <i class="fa-solid fa-right-to-bracket btn-primary-icon"></i>
-      <p class="btn-primary-text">Log in</p>
+    <%= link_to new_owner_session_path, class: "btn btn-primary flex items-center" do %>
+      <i class="fa-solid fa-right-to-bracket btn-icon"></i>
+      <p class="btn-text">Log in</p>
     <% end %>
   <% end %>
 
   <%# Registration Link %>
   <%- if devise_mapping.registerable? && controller_name != 'registrations' %>
-    <%= link_to new_owner_registration_path, class: "btn-info flex items-center" do %>
-      <i class="fa-solid fa-user-plus btn-primary-icon"></i>
-      <p class="btn-primary-text">Register</p>
+    <%= link_to new_owner_registration_path, class: "btn btn-primary" do %>
+      <i class="fa-solid fa-user-plus btn-icon"></i>
+      <p class="btn-text">Register</p>
     <% end %>
   <% end %>
 
   <%# Forgot Password Link %>
   <%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
-    <%= link_to new_password_path(resource_name), class: "btn-primary flex items-center" do %>
-      <i class="fa-solid fa-key btn-primary-icon"></i>
-      <p class="btn-primary-text">Forgot Password</p>
+    <%= link_to new_password_path(resource_name), class: "btn btn-primary flex items-center" do %>
+      <i class="fa-solid fa-key btn-icon"></i>
+      <p class="btn-text">Forgot Password</p>
     <% end %>
   <% end %>
 
   <%# Confirmation Instructions Link %>
   <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-    <%= link_to new_owner_confirmation_path(resource_name), class: "btn-primary flex items-center" do %>
-      <i class="fa-solid fa-envelope-circle-check btn-primary-icon"></i>
-      <p class="btn-primary-text">Reconfirm</p>
+    <%= link_to new_owner_confirmation_path(resource_name), class: "btn btn-primary flex items-center" do %>
+      <i class="fa-solid fa-envelope-circle-check btn-icon"></i>
+      <p class="btn-text">Reconfirm</p>
     <% end %>
   <% end %>
 
   <%# Unlock Instructions Link %>
   <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-    <%= link_to new_owner_unlock_path(resource_name), class: "btn-primary flex items-center" do %>
-      <i class="fa-solid fa-lock-open btn-primary-icon"></i>
-      <p class="btn-primary-text">Unlock</p>
+    <%= link_to new_owner_unlock_path(resource_name), class: "btn btn-primary flex items-center" do %>
+      <i class="fa-solid fa-lock-open btn-icon"></i>
+      <p class="btn-text">Unlock</p>
     <% end %>
   <% end %>
 
   <%# OmniAuth Social Buttons %>
   <%- if devise_mapping.omniauthable? %>
     <%- resource_class.omniauth_providers.each do |provider| %>
-      <%= button_to omniauth_authorize_path(resource_name, provider), data: { turbo: false }, class: "btn-primary flex items-center w-full justify-center" do %>
-        <i class="fa-brands fa-<%= provider.to_s %> btn-primary-icon"></i>
-        <span class="btn-primary-text">Sign in with <%= OmniAuth::Utils.camelize(provider) %></span>
+      <%= button_to omniauth_authorize_path(resource_name, provider), data: { turbo: false }, class: "btn btn-primary flex items-center w-full justify-center" do %>
+        <i class="fa-brands fa-<%= provider.to_s %> btn-icon"></i>
+        <span class="btn-text">Sign in with <%= OmniAuth::Utils.camelize(provider) %></span>
       <% end %>
     <% end %>
   <% end %>

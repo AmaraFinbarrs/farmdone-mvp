@@ -14,22 +14,18 @@
       <%= render "owners/shared/login_toggle", f:f %>
   
       <div class="actions">
-        <%= f.button type: :submit, class: "btn-primary" do %>
-          <i class="fa-solid fa-right-to-bracket btn-primary-icon"></i>
-          <span class="btn-primary-text">Log in</span>
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-right-to-bracket btn-icon"></i>
+          <span class="btn-text">Log in</span>
         <% end %>
       </div>
   
     <% end %>
-    <div class="w-full flex items-center justify-center gap-1">
-      <hr class="flex-grow">
-      <span class="px-3">
-        Check out other useful options below!
-      </span>
-      <hr class="flex-grow  ">
+    <div class="centered-text-between-dividers">
+      <hr> <span> Check out other useful options below!</span><hr>
     </div>
   
     <%= render "owners/shared/links" %>
   
-  </div>
+  </div> 
 </div>

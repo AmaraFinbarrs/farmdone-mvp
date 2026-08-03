@@ -54,6 +54,7 @@
 
         .owner-sessions-new{
             width: calc(100% / 2.5);
+            height: calc(100vh - 16rem);
             flex: 0 0 auto;
             padding: 0rem 2.5rem;
 
@@ -91,6 +92,7 @@
 
         .owner-registrations-new {
             width: calc(100% / 2.5);
+            height: calc(100vh - 16rem);
             flex: 0 0 auto;
             padding: 0rem 2.5rem;
             
@@ -132,6 +134,7 @@
         .owner-confirmations-new{
             width: calc(100% / 2.5);
             flex: 0 0 auto;
+            height: calc(100vh - 16rem);
             padding: 0rem 2.5rem;
 
             justify-content: center;
@@ -151,6 +154,7 @@
             border-radius: 20px;
             background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
 
+            justify-content: center;
             flex: 1 1 auto;
 
             /* Make it sticky */
@@ -172,6 +176,7 @@
 
         .owner-passwords-new{
             width: calc(100% / 2.5);
+            height: calc(100vh - 16rem);
             flex: 0 0 auto;
             padding: 0rem 2.5rem;
 

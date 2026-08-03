@@ -84,11 +84,11 @@
 
             .btn-container{
                 .btn-primary{
-                    /* .btn-primary-icon{
+                    /* .btn-icon{
                         width: 24px;
                         aspect-ratio: 1;
                     } */
-                    .btn-primary-text{
+                    .btn-text{
                         font-size: var(--medium-label-text-font-size);
                     }
                 }
@@ -137,11 +137,11 @@
             }
             .btn-container{
                 .btn-primary{
-                    /* .btn-primary-icon{
+                    /* .btn-icon{
                         width: 24px;
                         aspect-ratio: 1;
                     } */
-                    .btn-primary-text{
+                    .btn-text{
                         font-size: var(--large-label-text-font-size);
                     }
                 }
