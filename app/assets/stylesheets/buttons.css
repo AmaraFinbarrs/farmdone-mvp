@@ -1,3 +1,22 @@
+/* Remove default button styling */
+button{
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: 1rem;
+  cursor: pointer;
+}
+
+.btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
 /* ==================================
  * PRIMARY BUTTON STYLES
  * ================================== */
