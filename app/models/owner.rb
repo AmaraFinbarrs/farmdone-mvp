@@ -2,7 +2,7 @@ class Owner < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   # DEVISE MODULES
   devise :database_authenticatable, :registerable, :recoverable, :validatable,
-  :trackable, :timeoutable, :omniauthable, :rememberable, :confirmable, :lockable
+        :trackable, :timeoutable, :rememberable, :confirmable, :lockable
 
   # ASSOCIATIONS
   has_many :workers, dependent: :destroy

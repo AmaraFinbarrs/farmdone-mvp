@@ -47,14 +47,14 @@ gem "devise", "~> 5.0"
 # gem "tailwindcss-rails", "~> 3.3.1"
 
 # Use omniauthable with devise
-gem "omniauth", ">= 2.0.0"
-gem "omniauth-rails_csrf_protection"
+# gem "omniauth", ">= 2.0.0"
+# gem "omniauth-rails_csrf_protection"
 
-# Add the specific providers for devise omniauthable
-gem "omniauth-google-oauth2"
-gem "omniauth-twitter2"
-gem "omniauth-facebook"
-gem "omniauth-apple"
+# # Add the specific providers for devise omniauthable
+# gem "omniauth-google-oauth2"
+# gem "omniauth-twitter2"
+# gem "omniauth-facebook"
+# gem "omniauth-apple"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
