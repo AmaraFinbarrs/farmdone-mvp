@@ -1,16 +1,29 @@
-<h2>Resend unlock instructions</h2>
 
-<%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "owners/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+<div class="owner-confirmations-new-plus-illustration">
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
+    </div>
   </div>
 
-  <div class="actions">
-    <%= f.submit "Resend unlock instructions" %>
+  <div class="owner-confirmations-new">
+    <h2 class="text-headline-md">Resend unlock instructions</h2>
+  
+    <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
+  
+      <%= render "owners/shared/login_toggle", f:f %>
+  
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-paper-plane btn-icon"></i>
+          <span class="btn-text">Resend unlock instructions</span>
+        <% end %>
+  
+        <%= link_to new_owner_session_path, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-chevron-left btn-icon"></i>
+          <span class="btn-text">Back to Log in</span>
+        <% end %>
+      </div>
+    <% end %>
   </div>
-<% end %>
-
-<%= render "owners/shared/links" %>
+</div>
