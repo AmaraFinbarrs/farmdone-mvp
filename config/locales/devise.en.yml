@@ -5,7 +5,8 @@ en:
     confirmations:
       confirmed_email: "Your email address has been successfully confirmed."
       confirmed_mobile_number: "Your phone number has been successfully confirmed."
-      send_instructions: "You will receive an email with instructions for how to confirm your email address in a few minutes."
+      send_email_instructions: "You will receive an email with instructions for how to confirm your email address in a few minutes."
+      send_sms_instructions: "You will receive an SMS with instructions for how to confirm your email address in a few minutes."
       send_paranoid_instructions: "If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes."
     failure:
       already_authenticated: "You are already signed in."
@@ -17,6 +18,8 @@ en:
       timeout: "Your session expired. Please sign in again to continue."
       unauthenticated: "You need to sign in or sign up before continuing."
       unconfirmed: "You have to confirm your email address before continuing."
+      unconfirmed_email: "You have to confirm your email address before continuing."
+      unconfirmed_mobile_number: "You have to confirm your phone_number before continuing."
     mailer:
       confirmation_instructions:
         subject: "Confirmation instructions"
@@ -33,7 +36,8 @@ en:
       success: "Successfully authenticated from %{kind} account."
     passwords:
       no_token: "You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided."
-      send_instructions: "You will receive an email with instructions on how to reset your password in a few minutes."
+      send_email_instructions: "You will receive an email with instructions on how to reset your password in a few minutes."
+      send_sms_instructions: "You will receive an SMS with instructions on how to reset your password in a few minutes."
       send_paranoid_instructions: "If your email address exists in our database, you will receive a password recovery link at your email address in a few minutes."
       updated: "Your password has been changed successfully. You are now signed in."
       updated_not_active: "Your password has been changed successfully."
@@ -52,8 +56,9 @@ en:
       signed_out: "Signed out successfully."
       already_signed_out: "Signed out successfully."
     unlocks:
-      send_instructions: "You will receive an email with instructions for how to unlock your account in a few minutes."
-      send_paranoid_instructions: "If your account exists, you will receive an email with instructions for how to unlock it in a few minutes."
+      send_email_instructions: "You will receive an email with instructions for how to unlock your account in a few minutes."
+      send_sms_instructions: "You will receive an SMS with instructions for how to unlock your account in a few minutes."
+      send_paranoid_instructions: "If your account exists, instructions will be sent to you on how to unlock it in a few minutes."
       unlocked: "Your account has been unlocked successfully. Please sign in to continue."
   errors:
     messages:
