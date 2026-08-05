@@ -163,7 +163,7 @@ Devise.setup do |config|
   config.reconfirmable = true
 
   # Defines which key will be used when confirming an account
-  config.confirmation_keys = { email: false, country_code: false, mobile_number: false }
+  config.confirmation_keys = [ :login_type, :email, :country_code, :mobile_number, :staff_id ]
 
   # ==> Configuration for :rememberable
   # The time the user will be remembered without asking for credentials again.
@@ -200,7 +200,7 @@ Devise.setup do |config|
   config.lock_strategy = :failed_attempts
 
   # Defines which key will be used when locking and unlocking an account
-  config.unlock_keys = { email: false, country_code: false, mobile_number: false }
+  config.unlock_keys = [ :login_type, :email, :country_code, :mobile_number, :staff_id ]
 
   # Defines which strategy will be used to unlock an account.
   # :email = Sends an unlock link to the user email
@@ -222,7 +222,7 @@ Devise.setup do |config|
   # ==> Configuration for :recoverable
   #
   # Defines which key will be used when recovering the password for an account
-  config.reset_password_keys = { email: false, country_code: false, mobile_number: false }
+  config.reset_password_keys = [ :login_type, :email, :country_code, :mobile_number, :staff_id ]
 
   # Time interval you can reset your password with a reset password key.
   # Don't put a too small interval or your users won't have the time to
@@ -315,5 +315,5 @@ Devise.setup do |config|
   # config.sign_in_after_change_password = true
 end
 
-  # CUSTOMISATIONS
-  Devise::Models::Authenticatable::UNSAFE_ATTRIBUTES_FOR_SERIALIZATION << :unconfirmed_mobile_number
+# CUSTOMISATIONS
+Devise::Models::Authenticatable::UNSAFE_ATTRIBUTES_FOR_SERIALIZATION << :unconfirmed_mobile_number
