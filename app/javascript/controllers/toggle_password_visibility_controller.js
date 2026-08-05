@@ -31,8 +31,8 @@ export default class extends Controller {
 
     // Toggle icon visibility classes
     if (this.hasShowIconTarget && this.hasHideIconTarget) {
-      this.showIconTarget.classList.toggle("!hidden", isPassword)
-      this.hideIconTarget.classList.toggle("!hidden", !isPassword)
+      this.showIconTarget.classList.toggle("hidden", isPassword)
+      this.hideIconTarget.classList.toggle("hidden", !isPassword)
     }
   }
 }

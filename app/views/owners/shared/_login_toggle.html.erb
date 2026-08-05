@@ -63,7 +63,7 @@
                 class: "login-password-toggle hidden",
                 aria: { label: "Toggle password visibility" } do %>
                 <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
-                <i class="fa-solid fa-eye-slash !hidden" data-toggle-password-visibility-target="hideIcon"></i>
+                <i class="fa-solid fa-eye-slash hidden" data-toggle-password-visibility-target="hideIcon"></i>
             <% end %>
             <%= render "owners/shared/error_messages", resource: resource, field: :password %>
         </div>
