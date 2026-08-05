@@ -10,6 +10,7 @@ Rails.application.routes.draw do
 
   devise_scope :owner do
     get "/c/:confirmation_token", to: "owners/confirmations#show", as: :sms_confirm
+    get "/u/:unlock_token", to: "owners/unlocks#show", as: :sms_unlock
   end
 
   # For guests

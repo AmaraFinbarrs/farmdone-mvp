@@ -1,37 +1,13 @@
-# app/models/concerns/owners/devise_overrides.rb
-module Owners
-  module DeviseOverrides
+# app/models/concerns/devise_overrides_models/confirmable.rb
+
+module DeviseOverridesModels
+  module Confirmable
     extend ActiveSupport::Concern
 
-    # Instance methods (like custom password or confirmation behavior)
-    included do
-      # Example: Customizing password requirements or email updates
-    end
-
-    # Class methods
     class_methods do
-      # Override Devise's lookup to find an Owner by email OR mobile_number
-      def find_first_by_auth_conditions(tainted_conditions, opts = {})
-        # 1. Sanitize keys through Devise parameter filter
-        filtered_params = devise_parameter_filter.filter(tainted_conditions)
-
-        login_type = filtered_params.delete(:login_type)&.to_s
-
-        # 2. Extract only keys relevant to the selected login_type
-        auth_conditions = case login_type
-        when "email"
-          filtered_params.slice(:email)
-        when "mobile_number"
-          filtered_params.slice(:country_code, :mobile_number)
-        else
-          # Fallback: keep non-nil attributes (standard Devise behavior)
-          filtered_params.compact
-        end
-
-        # 3. Perform standard Devise adapter lookup
-        to_adapter.find_first(auth_conditions.merge(opts))
-      end
     end
+
+    # INSTANCE METHODS
 
     # Send confirmation instructions by email
     def send_confirmation_instructions
@@ -63,22 +39,13 @@ module Owners
 
     private
 
-    # Don't break Devise's internal password checks on standard logins
-    def password_required?
-      new_record? || password.present? || password_confirmation.present?
-    end
-
-    def email_required?
-      false
-    end
-
     def confirmable_keys_present?
       (self.email.present? || self.mobile_number.present?)
     end
 
     def reconfirmable_keys_present?
       (self.email.present? || self.unconfirmed_email.present? ||
-       self.mobile_number.present? || self.unconfirmed_mobile_number.present?)
+      self.mobile_number.present? || self.unconfirmed_mobile_number.present?)
     end
 
     def unconfirmed_keys?

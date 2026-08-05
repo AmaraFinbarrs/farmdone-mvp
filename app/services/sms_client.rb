@@ -21,6 +21,11 @@ class SmsClient
       send_sms(to: to, body: body)
     end
 
+    def send_unlock_instructions(to:, url:)
+      body = "Unlock your account using this link: #{url}"
+      send_sms(to: to, body: body)
+    end
+
     def messages
       @messages ||= []
     end

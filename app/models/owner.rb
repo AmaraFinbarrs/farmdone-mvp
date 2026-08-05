@@ -16,12 +16,13 @@ class Owner < ApplicationRecord
   before_validation :nilify_blank_attributes
 
   # DEVISE RELATED METHOD
-  include Owners::DeviseOverrides
+  include DeviseOverridesModels
 
   private
 
   def nilify_blank_attributes
     self.email = email.presence
     self.mobile_number = mobile_number.presence
+    self.country_code = country_code.presence
   end
 end
