@@ -31,7 +31,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 0.75rem;
+        gap: 1rem;
 
         .logo{
             display: flex;
@@ -118,6 +118,7 @@
         }
 
         .bottom-container {
+            gap: 2rem;
             width: calc(100% / 2.5);
             height: 100%;
             padding: 0rem;
