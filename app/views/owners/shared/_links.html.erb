@@ -9,7 +9,7 @@
 
   <%# Forgot Password Link %>
   <%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
-    <%= link_to new_password_path(resource_name), class: "btn btn-primary flex items-center" do %>
+    <%= link_to new_owner_password_path, class: "btn btn-primary" do %>
       <i class="fa-solid fa-key btn-icon"></i>
       <p class="btn-text">Password</p>
     <% end %>
@@ -17,15 +17,15 @@
 
   <%# Confirmation Instructions Link %>
   <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-    <%= link_to new_owner_confirmation_path(resource_name), class: "btn btn-primary flex items-center" do %>
+    <%= link_to new_owner_confirmation_path, class: "btn btn-primary" do %>
       <i class="fa-solid fa-envelope-circle-check btn-icon"></i>
       <p class="btn-text">Reconfirm</p>
     <% end %>
   <% end %>
 
   <%# Unlock Instructions Link %>
-  <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-    <%= link_to new_owner_unlock_path(resource_name), class: "btn btn-primary flex items-center" do %>
+  <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:login_type) && controller_name != 'unlocks' %>
+    <%= link_to new_owner_unlock_path, class: "btn btn-primary" do %>
       <i class="fa-solid fa-lock-open btn-icon"></i>
       <p class="btn-text">Unlock</p>
     <% end %>
