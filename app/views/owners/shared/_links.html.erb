@@ -7,14 +7,6 @@
     <% end %>
   <% end %>
 
-  <%# Forgot Password Link %>
-  <%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
-    <%= link_to new_owner_password_path, class: "btn btn-primary" do %>
-      <i class="fa-solid fa-key btn-icon"></i>
-      <p class="btn-text">Password</p>
-    <% end %>
-  <% end %>
-
   <%# Confirmation Instructions Link %>
   <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
     <%= link_to new_owner_confirmation_path, class: "btn btn-primary" do %>
