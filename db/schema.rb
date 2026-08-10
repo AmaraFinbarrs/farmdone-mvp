@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_24_161333) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_075318) do
   create_table "addresses", force: :cascade do |t|
     t.integer "addressable_id", null: false
     t.string "addressable_type", null: false
@@ -91,6 +91,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_24_161333) do
     t.string "reset_password_token"
     t.integer "sign_in_count", default: 0, null: false
     t.string "state"
+    t.string "unconfirmed_country_code"
     t.string "unconfirmed_email"
     t.string "unconfirmed_mobile_number"
     t.string "unlock_token"
@@ -160,6 +161,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_24_161333) do
     t.string "reset_password_token"
     t.integer "sign_in_count", default: 0, null: false
     t.string "staff_id"
+    t.string "unconfirmed_country_code"
     t.string "unconfirmed_email"
     t.string "unconfirmed_mobile_number"
     t.string "unlock_token"
