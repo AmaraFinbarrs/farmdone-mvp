@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Owners::ConfirmationsController < Devise::ConfirmationsController
+  include DeviseOverridesControllers
   # GET /resource/confirmation/new
   # def new
   #   super

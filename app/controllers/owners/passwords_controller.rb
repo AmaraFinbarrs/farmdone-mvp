@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Owners::PasswordsController < Devise::PasswordsController
+  include DeviseOverridesControllers
   # GET /resource/password/new
   # def new
   #   super
