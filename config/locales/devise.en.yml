@@ -6,7 +6,7 @@ en:
       confirmed_email: "Your email address has been successfully confirmed."
       confirmed_mobile_number: "Your phone number has been successfully confirmed."
       send_email_instructions: "You will receive an email with instructions for how to confirm your email address in a few minutes."
-      send_sms_instructions: "You will receive an SMS with instructions for how to confirm your email address in a few minutes."
+      send_sms_instructions: "You will receive an SMS with instructions for how to confirm your phone number in a few minutes."
       send_paranoid_instructions: "If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes."
     failure:
       already_authenticated: "You are already signed in."
