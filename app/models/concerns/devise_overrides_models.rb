@@ -7,4 +7,5 @@ module DeviseOverridesModels
   include DeviseOverridesModels::Authenticatable
   include DeviseOverridesModels::Confirmable
   include DeviseOverridesModels::Lockable
+  include DeviseOverridesModels::DatabaseAuthenticatable
 end
