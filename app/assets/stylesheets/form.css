@@ -104,11 +104,11 @@ form{
 
     input[type=radio],
     input[type=checkbox]{
-        width: 24px;
-        height: 24px;
         appearance: none;
         -webkit-appearance: none;
-        /* border-radius: 50%; */
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
         background: var(--color-primary-10);
         border: 2px solid var(--color-primary-100);
         cursor: pointer;
@@ -116,6 +116,8 @@ form{
 
     input[type=radio]:checked,
     input[type=checkbox]:checked{
+        -webkit-appearance: none;
+        appearance: none;
         border-color: var(--color-primary-100);
         background-image: url("primary-logo.png");
         background-size: 100%;
@@ -135,12 +137,27 @@ form{
     input[type="text"],
     input[type="date"],
     select {
+        width: 100%;
+        /* Ensures padding doesn't push the field out */
+        box-sizing: border-box;
+        /* Removes Safari/Chrome native sizing quirks */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
         border: 1px solid var(--color-primary-60);
         padding: 1.5rem 0rem 0.75rem 0.5rem;
         border-radius: 5px;
         background: var(--color-primary-15);
         flex: 0 0 auto;
-        width: 100%;
+        font-size: 1rem;
+    }
+
+    /* 1. Target the empty internal WebKit container */
+    input[type="date"]::-webkit-date-and-time-value {
+        /* Forces the empty state value box to occupy full line height */
+        min-height: 1.5em; 
+        display: block;
+        text-align: left;
     }
 
     .actions{

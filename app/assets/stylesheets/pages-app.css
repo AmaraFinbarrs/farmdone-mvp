@@ -7,7 +7,7 @@
 
     .top-container {
         width: 100%;
-        flex: 1 1 auto;
+        flex: 1 0 25rem;
         background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
 
         display: flex;
@@ -16,7 +16,7 @@
 
         .illustration-container{
             img{
-                width: 300px;
+                width: 18.75rem;
                 aspect-ratio: 1;
             }
         }
