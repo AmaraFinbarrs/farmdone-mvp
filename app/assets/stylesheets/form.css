@@ -150,6 +150,7 @@ form{
         background: var(--color-primary-15);
         flex: 0 0 auto;
         font-size: 1rem;
+        color: var(--color-secondary-100);
     }
 
     /* 1. Target the empty internal WebKit container */
