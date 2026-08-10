@@ -16,6 +16,16 @@ class SmsClient
       end
     end
 
+    def send_password_changed_notification
+      body = "We're contacting you to notify you that your password has been changed."
+      send_sms(to: to, body: body)
+    end
+
+    def send_mobile_number_changed_notification
+      body = "We're contacting you to notify you that your phone number has been changed."
+      send_sms(to: to, body: body)
+    end
+
     def send_confirmation_instructions(to:, url:)
       body = "Confirm your account using this link: #{url}"
       send_sms(to: to, body: body)

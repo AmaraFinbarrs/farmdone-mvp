@@ -7,15 +7,6 @@ module DeviseOverridesModels
     # Delegate instance-level calls to the class implementation
     delegate :lock_strategy_enabled?, :unlock_strategy_enabled?, to: :class
 
-    def self.required_fields(klass)
-      attributes = []
-      attributes << :failed_attempts if klass.lock_strategy_enabled?(:failed_attempts)
-      attributes << :locked_at if klass.unlock_strategy_enabled?(:time)
-      attributes << :unlock_token if klass.unlock_strategy_enabled?(:login_type)
-
-      attributes
-    end
-
     def lock_access!(opts = {})
       self.locked_at = Time.now.utc
       if unlock_strategy_enabled?(:login_type) && opts.fetch(:send_instructions, true)
@@ -38,6 +29,18 @@ module DeviseOverridesModels
 
       # Return the raw token to be used in the email or SMS
       raw
+    end
+
+    # Checks whether the record is locked or not, yielding to the block
+    # if it's locked, otherwise adds an error to email.
+    def if_access_locked
+      if access_locked?
+        yield
+      else
+        attribute = (login_type == "email") ? :email : :mobile_number
+        errors.add(attribute, :not_locked)
+        false
+      end
     end
 
     def send_sms_unlock_instructions(unlock_token)
@@ -83,6 +86,7 @@ module DeviseOverridesModels
       # Handles both Devise router routing checks (:email)
       # and application logic checks (:login_type)
       def unlock_strategy_enabled?(strategy)
+        # For tightly coupled Devise code with strategy :email
         strategy = :login_type if strategy == :email
 
         unlock_strategy == strategy ||
