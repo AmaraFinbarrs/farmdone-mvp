@@ -38,19 +38,14 @@ module DeviseOverridesModels
       def find_or_initialize_with_errors(required_attributes, attributes, error = :invalid)
         attributes.try(:permit!)
         raw_attributes = attributes.to_h.with_indifferent_access
-        puts " "
-        puts "raw_attributesU: #{raw_attributes}"
 
         # 1. Filter out blank values for required attributes
         auth_attributes = raw_attributes.slice(*required_attributes)
                                         .delete_if { |_, v| v.blank? }
 
-        puts "auth_attributes: #{auth_attributes}"
-        puts "required_attributes: #{required_attributes}"
         # 2. Query DB if all required fields for this request are present
         if auth_attributes.size == required_attributes.size
           record = find_first_by_auth_conditions(auth_attributes)
-          puts "record #{record.inspect}"
           return record if record
         end
 
@@ -63,10 +58,7 @@ module DeviseOverridesModels
           if auth_attributes.size == required_attributes.size
             # Attach the lookup error (:not_found / :invalid) to the actual target attribute(s)
             target_keys = required_attributes - [ :login_type, :country_code, :unconfirmed_country_code ]
-            puts "target_keys: #{target_keys}"
             target_keys.each { |key| record.errors.add(key, error) }
-            puts "Error: #{record.errors.messages}"
-            puts " "
           end
         end
       end

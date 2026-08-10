@@ -20,6 +20,7 @@ module DeviseOverridesModels
         confirmation_keys.delete(:staff_id) if Worker
         confirmation_keys
       end
+
       def required_fields(klass)
         fields = super(klass)
         fields << :unconfirmed_mobile_number if klass.reconfirmable
@@ -64,10 +65,8 @@ module DeviseOverridesModels
         attributes = attributes.slice(*confirmation_keys).permit!.to_h if attributes.respond_to? :permit
         login_type = attributes[:login_type]
         unconfirmed_required_attributes = unconfirmed_confirmation_keys_for(login_type)
-        puts " "
-        puts "unconfirmed_required_attributes: #{unconfirmed_required_attributes}"
-        puts " "
         unconfirmed_attributes = attributes.symbolize_keys
+
         # Populate unconfirmed attributes with previous equivalent and remove previous equivalent
         if login_type == "email"
           unconfirmed_attributes[:unconfirmed_email] = unconfirmed_attributes.delete(:email)
@@ -84,9 +83,6 @@ module DeviseOverridesModels
         confirmable = find_by_unconfirmed_attribute_with_errors(attributes) if reconfirmable
         unless confirmable.try(:persisted?)
           confirmation_keys = confirmation_keys_for(attributes[:login_type])
-           puts "I AM HEREEEEE"
-          puts "confirmation_keys: #{confirmation_keys}"
-          puts "attributes: #{attributes}"
           confirmable = find_or_initialize_with_errors(confirmation_keys, attributes, :not_found)
         end
         confirmable.resend_confirmation_instructions if confirmable.persisted?
