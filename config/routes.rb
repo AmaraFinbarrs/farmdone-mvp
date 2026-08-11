@@ -11,7 +11,7 @@ Rails.application.routes.draw do
   devise_scope :owner do
     get "/c/:confirmation_token", to: "owners/confirmations#show", as: :sms_confirm
     get "/u/:unlock_token", to: "owners/unlocks#show", as: :sms_unlock
-    get "/r/:reset_password_token", to: "owners/passwords#show", as: :sms_reset_password
+    get "/r/:reset_password_token", to: "owners/passwords#edit", as: :sms_reset_password
   end
 
   # For guests

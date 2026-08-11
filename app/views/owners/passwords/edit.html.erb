@@ -1,25 +1,58 @@
-<h2>Change your password</h2>
+<div class="owner-passwords-edit-plus-illustration">
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
+    </div>
+  </div>
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "owners/shared/error_messages", resource: resource %>
-  <%= f.hidden_field :reset_password_token %>
 
-  <div class="field">
-    <p><%= f.label :password, "New password" %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+  <div class="owner-passwords-edit">
+    <h2 class="text-headline-md">Change your password</h2>
+    
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+      <%= f.hidden_field :reset_password_token %>
+    
+       <%= field_set_tag "", data: { controller: "toggle-password-visibility" } do %>
+        <div class="password-field-heading">
+          <% if @minimum_password_length %>
+            <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+          <% end %>
+          <%= button_tag type: "button",
+            data: { action: "click->toggle-password-visibility#toggle",
+              toggle_password_visibility_target: "button" },
+            class: "password-toggle",
+            aria: { label: "Toggle password visibility" } do %>
+            <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
+            <i class="fa-solid fa-eye-slash hidden" data-toggle-password-visibility-target="hideIcon"></i>
+          <% end %>
+        </div>
+  
+        <div class="field">
+            <%= f.label :password, class: "label-absolute" do %>
+              <span>New Password</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.password_field :password, autocomplete: "new-password", autofocus: true,
+            data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" } %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :password %>
+        </div>
+  
+        <div class="field">
+          <%= f.label :password_confirmation, class: "label-absolute", value: "Password Confirmation" do %>
+            <span>Confirm New Password</span><span class="required-astericks">*</span>
+          <% end %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",
+          data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" }%>
+          <%= render "owners/shared/error_messages", resource: resource, field: :password_confirmation %>
+        </div>
+      <% end %>
+    
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-key btn-icon"></i>
+          <span class="btn-text">Change My Password</span>
+        <% end %>
+      </div>
     <% end %>
-    <p><%= f.password_field :password, autofocus: true, autocomplete: "new-password" %></p>
   </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation, "Confirm new password" %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Change my password" %>
-  </div>
-<% end %>
-
-<%= render "owners/shared/links" %>
+  
+</div>

@@ -21,7 +21,7 @@ class SmsClient
       send_sms(to: to, body: body)
     end
 
-    def send_password_changed_notification
+    def send_password_changed_notification(to:)
       body = "We're contacting you to notify you that your password has been changed."
       send_sms(to: to, body: body)
     end
