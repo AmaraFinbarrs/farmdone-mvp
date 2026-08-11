@@ -44,6 +44,10 @@ module DeviseOverridesModels
                                         .delete_if { |_, v| v.blank? }
 
         # 2. Query DB if all required fields for this request are present
+        puts " "
+        puts "auth_attributes: #{auth_attributes}"
+        puts "required_attributes: #{required_attributes}"
+        puts " "
         if auth_attributes.size == required_attributes.size
           record = find_first_by_auth_conditions(auth_attributes)
           return record if record

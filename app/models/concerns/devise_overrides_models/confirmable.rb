@@ -92,7 +92,7 @@ module DeviseOverridesModels
 
     # INSTANCE METHODS
 
-    # Send confirmation instructions by email
+    # Send confirmation instructions
     def send_confirmation_instructions
       unless @raw_confirmation_token
         generate_confirmation_token!
@@ -240,7 +240,7 @@ module DeviseOverridesModels
       )
 
       # 2. Target unconfirmed_mobile_number if they are changing phone numbers, or fall back to mobile_number
-      target_number = pending_reconfirmation? ? unconfirmed_mobile_number : mobile_number
+      target_number = pending_reconfirmation? ? "+#{unconfirmed_country_code}#{unconfirmed_mobile_number}" : "+#{country_code}#{mobile_number}"
 
       # 3. Deliver SMS
       SmsClient.send_confirmation_instructions(to: target_number, url: url)

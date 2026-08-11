@@ -16,6 +16,11 @@ class SmsClient
       end
     end
 
+    def send_reset_password_instructions(to:, url:)
+      body = "Reset your password using this link: #{url}"
+      send_sms(to: to, body: body)
+    end
+
     def send_password_changed_notification
       body = "We're contacting you to notify you that your password has been changed."
       send_sms(to: to, body: body)

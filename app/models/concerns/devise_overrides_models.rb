@@ -8,4 +8,5 @@ module DeviseOverridesModels
   include DeviseOverridesModels::Confirmable
   include DeviseOverridesModels::Lockable
   include DeviseOverridesModels::DatabaseAuthenticatable
+  include DeviseOverridesModels::Recoverable
 end
