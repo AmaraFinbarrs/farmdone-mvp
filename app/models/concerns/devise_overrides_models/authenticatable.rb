@@ -4,6 +4,8 @@ module DeviseOverridesModels
   module Authenticatable
     extend ActiveSupport::Concern
 
+    UNSAFE_ATTRIBUTES_FOR_SERIALIZATION += [ :unconfirmed_mobile_number, :unconfirmed_country_code ]
+
     # Class methods
     class_methods do
       # Override Devise's lookup to find an Owner by email OR mobile_number
