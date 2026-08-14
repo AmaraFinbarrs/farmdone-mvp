@@ -178,6 +178,12 @@ module DeviseOverridesModels
       postpone
     end
 
+    # Enable 2FA requirement automatically as soon as the account is confirmed
+    def after_confirmation
+      super
+      update!(otp_required_for_login: true)
+    end
+
     # --- MOBILE POSTPONE CHECK ---
     def postpone_mobile_change?
       return false unless login_type == "mobile_number"
