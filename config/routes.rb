@@ -41,4 +41,9 @@ Rails.application.routes.draw do
   get "owners_application/dashboard"
 
   get "/countries/:country_id/states", to: "application#states", as: :country_states, defaults: { format: "json" }
+
+  # 2fa routes
+  get "two_factor_authentication/show"
+  get "two_factor_authentication/create"
+  get "two_factor_authentication/resend"
 end
