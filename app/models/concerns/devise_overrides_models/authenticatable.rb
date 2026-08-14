@@ -4,7 +4,7 @@ module DeviseOverridesModels
   module Authenticatable
     extend ActiveSupport::Concern
 
-    UNSAFE_ATTRIBUTES_FOR_SERIALIZATION += [ :unconfirmed_mobile_number, :unconfirmed_country_code ]
+    Devise::Models::Authenticatable::UNSAFE_ATTRIBUTES_FOR_SERIALIZATION.concat([ :unconfirmed_mobile_number, :unconfirmed_country_code ])
 
     # Class methods
     class_methods do
