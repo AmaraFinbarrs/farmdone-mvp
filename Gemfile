@@ -43,22 +43,6 @@ gem "image_processing", "~> 1.2"
 # For secure authentication and authorization
 gem "devise", "~> 5.0"
 
-# Enable two-factor authentication
-gem "devise-two-factor"
-
-# For easy styling options
-# gem "tailwindcss-rails", "~> 3.3.1"
-
-# Use omniauthable with devise
-# gem "omniauth", ">= 2.0.0"
-# gem "omniauth-rails_csrf_protection"
-
-# # Add the specific providers for devise omniauthable
-# gem "omniauth-google-oauth2"
-# gem "omniauth-twitter2"
-# gem "omniauth-facebook"
-# gem "omniauth-apple"
-
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
