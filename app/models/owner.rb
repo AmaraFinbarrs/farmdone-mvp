@@ -15,8 +15,11 @@ class Owner < ApplicationRecord
   # Normalize empty strings to nil so database UNIQUE constraints don't fail
   before_validation :nilify_blank_attributes
 
-  # DEVISE RELATED METHOD
+  # DEVISE METHOD
   include DeviseOverridesModels
+
+  # 2FA METHODS
+  include TwoFactorAuthentication
 
   private
 
