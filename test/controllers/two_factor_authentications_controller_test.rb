@@ -1,6 +1,6 @@
 require "test_helper"
 
-class TwoFactorAuthenticationControllerTest < ActionDispatch::IntegrationTest
+class TwoFactorAuthenticationsControllerTest < ActionDispatch::IntegrationTest
   test "should get show" do
     get two_factor_authentication_show_url
     assert_response :success
