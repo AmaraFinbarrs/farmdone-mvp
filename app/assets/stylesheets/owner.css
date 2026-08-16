@@ -2,7 +2,8 @@
 .owner-registrations-new,
 .owner-passwords-new,
 .owner-confirmations-new,
-.owner-passwords-edit{
+.owner-passwords-edit,
+.two-factor-show{
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -17,7 +18,8 @@
 .owner-registrations-new-plus-illustration,
 .owner-passwords-new-plus-illustration,
 .owner-confirmations-new-plus-illustration,
-.owner-passwords-edit-plus-illustration{
+.owner-passwords-edit-plus-illustration,
+.two-factor-show-plus-illustration{
     .left-container{
         display: none;
     }
@@ -220,6 +222,49 @@
         }
 
         .owner-passwords-edit{
+            width: calc(100% / 2.5);
+            height: calc(100vh - 16rem);
+            flex: 0 0 auto;
+            padding: 0rem 2.5rem;
+
+            justify-content: center;
+
+        }
+    }
+
+     /* 2FA SHOW PAGE */
+    .two-factor-show-plus-illustration{
+        display: flex;
+        flex-direction: row;
+        min-height: 100vh; /* Ensures the wrapper is tall enough to scroll */
+        align-items: flex-start; /* Prevents flex items from stretching height naturally */
+
+
+        .left-container {
+            border-radius: 20px;
+            background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+
+            justify-content: center;
+            flex: 1 1 auto;
+
+            /* Make it sticky */
+            position: sticky;
+            top: 0; /* Distance from top of viewport when stuck */
+            height: calc(100vh - 16rem); /* Fills the viewport height */
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+
+            .illustration-container{
+                img{
+                    width: 500px;
+                    aspect-ratio: 1;
+                }
+            }
+        }
+
+        .two-factor-show{
             width: calc(100% / 2.5);
             height: calc(100vh - 16rem);
             flex: 0 0 auto;

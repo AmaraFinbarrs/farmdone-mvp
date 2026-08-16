@@ -13,6 +13,25 @@ class Owners::SessionsController < Devise::SessionsController
   #   super
   # end
 
+  def create
+    self.resource = warden.authenticate!(auth_options)
+
+    if resource.otp_required_for_login?
+      resource.send_login_otp!
+
+      session[:otp_resource_id]    = resource.id
+      session[:otp_resource_scope] = "owner"
+
+      sign_out(resource) # Prevents unauthorized session access
+
+      redirect_to two_factor_authentication_path, notice: "An OTP code has been sent."
+    else
+      set_flash_message!(:notice, :signed_in)
+      sign_in(resource_name, resource)
+      respond_with resource, location: after_sign_in_path_for(resource)
+    end
+  end
+
   # DELETE /resource/sign_out
   # def destroy
   #   super

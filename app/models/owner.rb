@@ -1,25 +1,27 @@
 class Owner < ApplicationRecord
-  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  # CONCERNS
+  # Devise concerns
+  include DeviseOverridesModels
+  # 2fa concerns
+  include TwoFactorAuthentication
+  # Validation concerns
+  include Owners::OwnerValidations
+
   # DEVISE MODULES
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable, :recoverable, :validatable,
         :trackable, :timeoutable, :rememberable, :confirmable, :lockable
+
+  # ENCRYPTED ATTRIBUTES
+  encrypts :direct_otp
 
   # ASSOCIATIONS
   has_many :workers, dependent: :destroy
   has_many :farms, dependent: :destroy
 
-  # VALIDATIONS
-  include Owners::OwnerValidations
-
   # CALLBACKS
   # Normalize empty strings to nil so database UNIQUE constraints don't fail
   before_validation :nilify_blank_attributes
-
-  # DEVISE METHOD
-  include DeviseOverridesModels
-
-  # 2FA METHODS
-  include TwoFactorAuthentication
 
   private
 

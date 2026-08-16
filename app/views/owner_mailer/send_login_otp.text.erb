@@ -1,0 +1,9 @@
+Login Verification Code
+
+Hello <%= @owner.try(:first_name) || "there" %>,
+
+Your 6-digit verification code is: <%= @code %>
+
+This code is valid for 10 minutes. Do not share this code with anyone.
+
+If you did not request this code, please ignore this email.
