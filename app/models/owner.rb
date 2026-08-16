@@ -1,12 +1,4 @@
 class Owner < ApplicationRecord
-  # CONCERNS
-  # Devise concerns
-  include DeviseOverridesModels
-  # 2fa concerns
-  include TwoFactorAuthentication
-  # Validation concerns
-  include Owners::OwnerValidations
-
   # DEVISE MODULES
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable, :recoverable, :validatable,
@@ -22,6 +14,14 @@ class Owner < ApplicationRecord
   # CALLBACKS
   # Normalize empty strings to nil so database UNIQUE constraints don't fail
   before_validation :nilify_blank_attributes
+
+  # CONCERNS
+  # Devise concerns
+  include DeviseOverridesModels
+  # 2fa concerns
+  include TwoFactorAuthentication
+  # Validation concerns
+  include Owners::OwnerValidations
 
   private
 
