@@ -41,6 +41,11 @@ class SmsClient
       send_sms(to: to, body: body)
     end
 
+    def send_login_otp(to:, code:)
+      body = "You OTP is #{code}"
+      send_sms(to: to, body: body)
+    end
+
     def messages
       @messages ||= []
     end

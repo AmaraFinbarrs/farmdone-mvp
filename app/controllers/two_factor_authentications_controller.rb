@@ -1,16 +1,18 @@
 class TwoFactorAuthenticationsController < ApplicationController
-  # before_action :find_otp_resource
+  before_action :find_otp_resource
 
   # GET /two_factor_authentication
   def show
+    if @resource.direct_otp_expired?
+      redirect_to_login_page("That code has expired. Please log in again.")
+    end
   end
 
   # POST /two_factor_authentication
   def create
     # 1. Check if the code has timed out on the server clock
     if @resource.direct_otp_expired?
-      flash.now[:alert] = "That code has expired. Please request a new code below."
-      render :show, status: :unprocessable_entity
+      redirect_to_login_page("That code has expired. Please log in again.")
 
     # 2. Check if the submitted code matches
     elsif @resource.direct_otp_valid?(params[:otp_attempt])
@@ -18,7 +20,7 @@ class TwoFactorAuthenticationsController < ApplicationController
       @resource.clear_direct_otp!
 
       # Complete sign in (e.g., Devise sign_in)
-      sign_in(@resource_name, @resource)
+      sign_in(@resource)
       redirect_to root_path, notice: "Signed in successfully!"
 
     # 3. Handle incorrect code
@@ -57,6 +59,20 @@ class TwoFactorAuthenticationsController < ApplicationController
 
   def redirect_to_login_page(message)
     scope = session[:otp_resource_scope]
-    redirect_to send("new_#{scope}_session_path"), alert: message
+
+    # 1. Clear the 2FA-specific session data
+    session.delete(:otp_resource_id)
+    session.delete(:otp_resource_scope)
+
+    if scope.present? && responding_to_scope_path?(scope)
+      redirect_to send("new_#{scope}_session_path"), alert: message
+    else
+      redirect_back fallback_location: root_path, alert: "Forbidden Action"
+    end
+  end
+
+
+  def responding_to_scope_path?(scope)
+    respond_to?("new_#{scope}_session_path", true)
   end
 end

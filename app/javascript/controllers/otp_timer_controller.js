@@ -1,8 +1,8 @@
-import { Controller } from "@hotwired/stimulus"
+import { Controller } from "@hotwired/stimulus" 
 
 export default class extends Controller {
-  static targets = ["countdown", "resendContainer"]
-  static values = { expiresAt: String }
+  static targets = ["countdown"]
+  static values = { expiresAt: String, loginUrl: String }
 
   connect() {
     if (!this.hasExpiresAtValue) return
@@ -23,7 +23,12 @@ export default class extends Controller {
     if (distance <= 0) {
       clearInterval(this.timer)
       this.countdownTarget.textContent = "00:00"
-      this.resendContainerTarget.classList.remove("d-none") // Show resend UI when expired
+
+      // Auto-redirect to the sign-in page when timer expires
+      if (this.hasLoginUrlValue) {
+        Turbo.visit(this.loginUrlValue)
+      }
+      
       return
     }
 
