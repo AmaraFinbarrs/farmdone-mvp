@@ -1,11 +1,11 @@
-<div class="owner-confirmations-new-plus-illustration">
+<div class="main-container-with-illustration">
   <div class="left-container">
     <div class="illustration-container">
       <%= image_tag "illustration-main.png" %>
     </div>
   </div>
 
-  <div class="owner-confirmations-new">
+  <div class="content-container-not-full">
     <h2 class="text-headline-md">Resend confirmation instructions</h2>
   
     <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>

@@ -1,4 +1,4 @@
-<div class="two-factor-show-plus-illustration">
+<div class="main-container-with-illustration">
   <%# Illustration Block%>
   <div class="left-container">
     <div class="illustration-container">
@@ -7,7 +7,7 @@
   </div>
     
   <%# The Main Content%>
-  <div class="two-factor-show" data-controller="otp-timer" 
+  <div class="content-container-not-full" data-controller="otp-timer" 
     data-otp-timer-expires-at-value="<%= @resource&.otp_expires_at&.iso8601 %>"
     data-otp-timer-login-url-value="<%= request.path %>">
 
