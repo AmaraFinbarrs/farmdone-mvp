@@ -1,4 +1,6 @@
-/*REMOVE DEFAULT BUTTON STYLING */
+/* ==============================
+* REMOVE DEFAULT BUTTON STYLING 
+================================ */
 button{
   background: none;
   border: none;
@@ -8,7 +10,25 @@ button{
   cursor: pointer;
 }
 
-/* SHARED BUTTON STYLES */
+/* =============================
+* FOR BUTTON GROUP ARRANGEMENT
+================================ */
+.access-buttons{
+  margin-bottom: 1rem;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+/* ===========================
+  * BUTTON WITH ICON AND TEXT
+ ============================= */
+
+ /*  1. Shared Button Styles */
 .btn{
   display: flex;
   align-items: center;
@@ -29,18 +49,7 @@ button{
   }
 }
 
-.access-buttons{
-  margin-bottom: 1rem;
-}
-
-.btn-container {
-  display: flex;
-  justify-content: center;
-  gap: 0.625rem;
-  width: 100%;
-}
-
-/* PRIMARY BUTTON STYLES */
+/* 2. Primary Button */
 .btn-primary {
   border: 1px solid var(--color-primary-60);
   transition: background-color 0.2s ease
@@ -61,60 +70,7 @@ button{
   outline-offset: 2px;
 }
 
-/* ================================
- * ICON ONLY BUTTON STYLES
-==================================*/
-/* 1. Primary Icon Buttons */
-.btn-icon-only{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 3rem;
-  aspect-ratio: 1;
-  border-radius: 0.3125rem;
-  cursor: pointer;
-  i{
-    font-size: 1rem;
-  }
-}
-
-.btn-icon-only-primary{
-  border: 1px solid var(--color-primary-100);
-  transition: background-color 0.2s ease;
-}
-
-.btn-icon-only-primary:focus-visible{
-  outline: 3px solid var(--color-primary-100);
-  outline-offset: 2px;
-}
-
-.btn-icon-only-primary:hover{
-  background: var(--color-primary-20);
-}
-
-.btn-icon-only-secondary{
-  border: 1px solid var(--color-secondary-100);
-  background: var(--color-secondary-10);
-  transition: background-color 0.2s ease;
-}
-
-.btn-icon-only-secondary:hover{
-  background: var(--color-secondary-20);
-}
-
-.btn-icon-only-information{
-  border: 1px solid var(--color-information-100);
-  transition: background-color 0.2s ease;
-}
-
-.btn-icon-only-information:hover{
-  border: 1px solid var(--color-information-20);
-}
-
-/* ==============================
-INFO BUTTON STYLES
-================================== */
-
+/* 3. Information Button */
 .btn-information {
   color: var(--color-information-100);
   border: 1px solid var(--color-information-100);
@@ -129,4 +85,58 @@ INFO BUTTON STYLES
 
 .btn-information:hover {
   background-color: var(--color-information-20);
+}
+
+/* ================================
+ * BUTTONS WITH ICON ONLY
+==================================*/
+
+/*  1. Shared Button Styles */
+.btn-icon-only{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 0.3125rem;
+  cursor: pointer;
+  i{
+    font-size: 1rem;
+  }
+}
+
+/* 2. Primary Button */
+.btn-icon-only-primary{
+  border: 1px solid var(--color-primary-100);
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon-only-primary:focus-visible{
+  outline: 3px solid var(--color-primary-100);
+  outline-offset: 2px;
+}
+
+.btn-icon-only-primary:hover{
+  background: var(--color-primary-20);
+}
+
+/* 2. Secondary Button */
+.btn-icon-only-secondary{
+  border: 1px solid var(--color-secondary-100);
+  background: var(--color-secondary-10);
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon-only-secondary:hover{
+  background: var(--color-secondary-20);
+}
+
+/* 3. Information Button */
+.btn-icon-only-information{
+  border: 1px solid var(--color-information-100);
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon-only-information:hover{
+  border: 1px solid var(--color-information-20);
 }
