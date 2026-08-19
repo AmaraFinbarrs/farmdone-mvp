@@ -6,6 +6,7 @@
   </div>
 
   <div class="content-container-full">
+    <%= render "layouts/flash_messages" %>
     <h2 class="text-headline-md">Register Your Account</h2>
   
     <%= form_for(resource, as: resource_name,  url: registration_path(resource_name)) do |f| %>

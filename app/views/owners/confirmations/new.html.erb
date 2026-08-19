@@ -6,6 +6,8 @@
   </div>
 
   <div class="content-container-not-full">
+    <%= render "layouts/flash_messages" %>
+    
     <h2 class="text-headline-md">Resend confirmation instructions</h2>
   
     <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>

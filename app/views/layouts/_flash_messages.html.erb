@@ -20,3 +20,26 @@
   <% end %>
 </div>
 <% end %>
+
+<div class="<%= class_names(
+      "flash",
+      "primary-background-color" => (controller_name == "pages" && action_name == "app"),
+      "hide-flash-on-smaller-screens" => local_assigns[:hide_flash_on_smaller_screens],
+      "hide-flash-on-larger-screens" => local_assigns[:hide_flash_on_larger_screens]
+    ) %>" 
+     data-controller="flash">
+
+  <div class="flash-notice" data-flash-target="notice">
+    <span class="flash-message">Lorem ipsum dolor sit amet.</span>
+    <button type="button" data-action='click->flash#dismissNotice' aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="flash-alert" data-flash-target="alert">
+    <span class="flash-message"><%= local_assigns[:hide_flash_on_larger_screens]%></span>
+    <button type="button" data-action='click->flash#dismissAlert' aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+</div>

@@ -5,6 +5,7 @@
      </div>
   </div>
   <div class="bottom-container">
+    <%= render "layouts/flash_messages", hide_flash_on_smaller_screens: true %>
     <%= link_to root_path, class: "logo" do %>
       <div class="logo-img"><%= image_tag "primary-logo.png", alt: "FarmDone Logo", class: "logo-img" %></div>
       <div class="logo-text">FarmDone</div>

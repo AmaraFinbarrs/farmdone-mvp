@@ -24,4 +24,11 @@ module ApplicationHelper
       [ state["name"], state["initials"] ]
     end.sort_by { |name, _value| name }
   end
+
+  def hide_app_wide_flash_message?
+    return true if controller_name.in?(%w[sessions confirmations passwords unlocks])
+    return true if controller_name == "registrations" && action_name == "new"
+
+    false
+  end
 end
