@@ -1,7 +1,7 @@
 # FarmDone MVP
 - **Product Name:** FarmDone
 - **Version:** MVP
-- **Commencement Date:** 4th of April 2026
+- **Commencement Date:** 4th of April 2025
 - **Founder and Developer:** [Amara Finbarrs](https://github.com/AmaraFinbarrs)
 
 ## About 
