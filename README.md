@@ -32,3 +32,6 @@ They engage with the content created by the farmer responding in the form of che
 The following properly document the process of this
 
 - [User Stories](/docs/user-stories.md)
+- [Functional Specification](/docs/functional-spec.md)
+- [Database Design](./docs/database-design.md)
+- [ERD Diagram](./docs/images/erd-diagram.jpeg)
