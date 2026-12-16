@@ -74,7 +74,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "devise", "~> 5.0"
 # Embed the entire ISO country database
 gem "countries", "~> 8.1"
 
