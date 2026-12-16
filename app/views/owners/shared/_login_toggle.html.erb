@@ -1,0 +1,78 @@
+
+<%= field_set_tag "" do %>
+    <p>Please select one login method<span class="required-astericks">*</span></p>
+    <div data-controller="login-toggle" class="login-toggle-container">
+        <div class="login-method-toggle">
+            <div class="login-email-toggle">
+                <%= f.radio_button :login_type, "email", 
+                    data: { action: "change->login-toggle#toggle"},
+                    checked: (f.object.login_type == 'email')%>
+                <%= f.label :login_type, value: "email" do %>
+                    <span>Email</span>
+                <% end %>
+            </div>
+            <div class="login-mobile-number-toggle">
+                <%= f.radio_button :login_type, "mobile_number", 
+                    data: { action: "change->login-toggle#toggle"},
+                    checked: (f.object.login_type == 'mobile_number')%>
+                <%= f.label :login_type, value: "mobile_number" do %>
+                    <span>Phone Number</span>
+                <% end %>
+            </div>
+            <%= render "owners/shared/error_messages", resource: resource, field: :login_type %>
+        </div>
+
+        <% pending_confirmation = resource&.pending_reconfirmation?%>
+        <div class="field <%="hidden" unless f.object.login_type == 'email' %>" data-login-toggle-target="emailContainer">
+            <%= f.label :email, class: "label-absolute" do %>
+                <span>Email</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.email_field :email, autocomplete: "email", value:(pending_confirmation ? f.object.unconfirmed_email.presence : f.object.email.presence) %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :email %>
+        </div>
+        
+        <div class="field <%="hidden" unless f.object.login_type == 'mobile_number'%>" data-login-toggle-target="phoneContainer">
+            <div class="subfield-country-code">
+                <%= f.label :country_code, class: "label-absolute" do %>
+                    <span>Select Country Code:</span><span class="required-astericks">*</span>
+                <% end %>
+                <%= f.select :country_code,
+                            country_code_options_for_select,
+                            { include_blank: true, selected: (pending_confirmation ? f.object.unconfirmed_country_code.presence : f.object.country_code.presence)},
+                            { "data-action" => "change->country-states#updateStates" }
+                %>
+                <%= render "owners/shared/error_messages", resource: resource, field: :country_code %>
+            </div>
+            <div class="subfield">
+                <%= f.label :mobile_number, class: "label-absolute" do %>
+                    <span>Phone Number</span><span class="required-astericks">*</span>
+                <% end %>
+                <%= f.telephone_field :mobile_number, autocomplete: "tel", value: (pending_confirmation ? f.object.unconfirmed_mobile_number : f.object.mobile_number.presence )%>
+                <%= render "owners/shared/error_messages", resource: resource, field: :mobile_number %>
+            </div>
+        </div>
+    </div>
+    <% if controller_name == "sessions" and action_name == "new" %>
+        <div class="field" data-controller="toggle-password-visibility">
+            <%= f.label :password, class: "label-absolute" do %>
+                <span>Password</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.password_field :password, autocomplete: "new-password", 
+            data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" } %>
+            <%= button_tag type: "button",
+                data: { action: "click->toggle-password-visibility#toggle", "toggle-password-visibility-target": "button" },
+                class: "login-password-toggle hidden",
+                aria: { label: "Toggle password visibility" } do %>
+                <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
+                <i class="fa-solid fa-eye-slash hidden" data-toggle-password-visibility-target="hideIcon"></i>
+            <% end %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :password %>
+        </div>
+        <% if devise_mapping.rememberable? %>
+            <div class="remember-me">
+                <%= f.check_box :remember_me %>
+                <%= f.label :remember_me, "Remember My Details" %>
+            </div>
+        <% end %>
+    <% end %>
+<% end %>

@@ -1,0 +1,65 @@
+.main-container-with-illustration {
+    .left-container {
+        display: none;
+    }
+
+    .content-container-full,
+    .content-container-not-full{
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+
+        padding: 0px 1.5rem;
+        gap: 16px;
+    }
+
+}
+
+@media (width >= 1024px){
+    .main-container-with-illustration {
+        display: flex;
+        flex-direction: row;
+        min-height: calc(100vh - 16rem); /* Ensures the wrapper is tall enough to scroll */
+        align-items: flex-start; /* Prevents flex items from stretching height naturally */
+
+        .left-container {
+            border-radius: 20px;
+            background: linear-gradient(var(--color-primary-100), var(--color-primary-10));
+            flex: 1 1 auto;
+
+            /* Make it sticky */
+            position: sticky;
+            top: 0; /* Distance from top of viewport when stuck */
+            height: calc(100vh - 16rem); /* Fills the viewport height */
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+
+            .illustration-container {
+                img {
+                    width: 500px;
+                    aspect-ratio: 1;
+                }
+            }
+        }
+
+        .content-container-full{
+            width: calc(100% / 2.5);
+            padding: 0rem 2.5rem;
+
+            /* Ensures this side expands and scrolls naturally with page content */
+        }
+
+        .content-container-not-full{
+            width: calc(100% / 2.5);
+            min-height: calc(100vh - 16rem);
+            padding: 0rem 2.5rem;
+
+            justify-content: center;
+            
+            /* Ensures this side expands and scrolls naturally with page content */
+        }
+    }
+}

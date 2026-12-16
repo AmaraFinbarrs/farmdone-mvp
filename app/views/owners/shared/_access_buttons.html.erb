@@ -1,0 +1,35 @@
+<div class="access-buttons">
+    <div class="btn-container">
+        <% if controller_name == "pages" && action_name == "app" %>
+            <%= link_to new_owner_session_path, class: "btn btn-primary" do %>
+                <i class="fa-solid fa-user-tie btn-icon"></i>
+                <p class="btn-text"> Farm Owner</p>
+            <% end %>
+            <%= link_to "#", class: "btn btn-primary" do %>
+                <i class="fa-solid fa-tractor btn-icon"></i>
+                <p class="btn-text"> Farm Worker</p>
+            <% end %>
+            </div>
+        <% else %>
+            <% if resource_name == :owner %>
+                <%= link_to new_owner_session_path, class: "btn btn-primary-filled" do %>
+                    <i class="fa-solid fa-user-tie btn-icon"></i>
+                    <span class="btn-text"> Farm Owner</span>
+                <% end %>
+                <%= link_to "#", class: "btn btn-primary" do %>
+                    <i class="fa-solid fa-tractor btn-icon"></i>
+                    <span class="btn-text"> Farm Worker</span>
+                <% end %>
+            <% else %>
+                <%= link_to new_owner_session_path, class: "btn btn-primary" do %>
+                    <i class="fa-solid fa-user-tie btn-icon"></i>
+                    <span class="btn-text"> Farm Owner</span>
+                <% end %>
+                <%= link_to "#", class: "btn btn btn-primary-filled" do %>
+                    <i class="fa-solid fa-tractor btn-icon"></i>
+                    <span class="btn-text"> Farm Worker</span>
+                <% end %>
+            <% end %>
+        <% end %>
+    </div>
+</div>

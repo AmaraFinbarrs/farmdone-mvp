@@ -40,6 +40,9 @@ gem "thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 2.0"
 
+# For secure authentication and authorization
+gem "devise", "~> 5.0"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -52,6 +55,12 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Read .env.development file
+  gem "dotenv-rails"
+
+  # Test Emails
+  gem "letter_opener"
 end
 
 group :development do
@@ -66,3 +75,10 @@ group :test do
 end
 
 gem "devise", "~> 5.0"
+# Embed the entire ISO country database
+gem "countries", "~> 8.1"
+
+gem "benchmark", "~> 0.5.0"
+
+# To convert head css style to inline styles
+gem "premailer-rails"

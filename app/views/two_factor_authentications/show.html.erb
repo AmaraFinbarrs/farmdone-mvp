@@ -1,0 +1,63 @@
+<div class="main-container-with-illustration">
+  <%# Illustration Block%>
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
+    </div>
+  </div>
+    
+  <%# The Main Content%>
+  <div class="content-container-not-full" data-controller="otp-timer" 
+    data-otp-timer-expires-at-value="<%= @resource&.otp_expires_at&.iso8601 %>"
+    data-otp-timer-login-url-value="<%= request.path %>">
+
+    <h2 class="text-headline-md">Enter Verification Code</h2>
+    
+    <%= form_with url: two_factor_authentication_path, method: :post, local: true do |f| %>
+
+      <p>
+        We sent a 6-digit verification code to <%= masked_otp_destination(@resource) %>.
+      </p>
+
+      <p class="">
+        Code expires in: 
+        <span data-otp-timer-target="countdown" class="">--:--</span>
+      </p>
+
+      <div class="field">
+         <%= f.label :otp_attempt, class: "label-absolute" do %>
+            <span>6-Digit Code</span><span class="required-astericks">*</span>
+        <% end %>
+        <%= f.text_field :otp_attempt,
+                         autofocus: true,
+                         autocomplete: "one-time-code",
+                         inputmode: "numeric",
+                         maxlength: 6,
+                         required: true %>
+      </div>
+    
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-shield-halved btn-icon"></i>
+          <span class="btn-text">Verify Accout & Log In</span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="centered-text-between-dividers">
+      <hr> 
+      <span class="">
+        Didn't receive verification code?
+      </span>
+      <hr>
+    </div>
+
+    <div class="actions"> 
+      <%= button_to resend_two_factor_authentication_path, method: :post, class: "btn btn-primary"  do %>
+        <i class="fa-solid fa-paper-plane btn-icon"></i>
+        <span class="btn-text">Resend New Code</span>
+      <% end %>
+    </div>
+
+  </div>
+</div>

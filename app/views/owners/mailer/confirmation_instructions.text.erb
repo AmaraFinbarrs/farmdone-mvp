@@ -1,0 +1,12 @@
+Hello <%= @resource.firstname.presence || "there" %>,
+
+Welcome to FarmDone!
+Thank you for joining us! We’re thrilled to have you on board.
+
+Please confirm your email address so we can activate your account and get you started by visiting the link below:
+
+<%= confirmation_url(@resource, confirmation_token: @token) %>
+
+If you didn't create an account with FarmDone, you can safely ignore this email.
+
+<%= render 'owners/mailer/sign_off' %>

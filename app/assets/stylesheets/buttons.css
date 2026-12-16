@@ -1,0 +1,142 @@
+/* ==============================
+* REMOVE DEFAULT BUTTON STYLING 
+================================ */
+button{
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: 1rem;
+  cursor: pointer;
+}
+
+/* =============================
+* FOR BUTTON GROUP ARRANGEMENT
+================================ */
+.access-buttons{
+  margin-bottom: 1rem;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+/* ===========================
+  * BUTTON WITH ICON AND TEXT
+ ============================= */
+
+ /*  1. Shared Button Styles */
+.btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+
+  .btn-text {
+    font-size: var(--small-label-text-font-size);
+    font-weight: 600;
+  }
+
+  .btn-icon{
+    font-size: 1rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* 2. Primary Button */
+.btn-primary {
+  border: 1px solid var(--color-primary-60);
+  transition: background-color 0.2s ease
+}
+
+.btn-primary-filled{
+  background: var(--color-primary-100);
+  color: white;
+  cursor: not-allowed;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-20);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-primary-100);
+  outline-offset: 2px;
+}
+
+/* 3. Information Button */
+.btn-information {
+  color: var(--color-information-100);
+  border: 1px solid var(--color-information-100);
+  transition: background-color 0.2s ease
+}
+
+.btn-information-filled{
+  background: var(--color-information-100);
+  color: white;
+  cursor: none;
+}
+
+.btn-information:hover {
+  background-color: var(--color-information-20);
+}
+
+/* ================================
+ * BUTTONS WITH ICON ONLY
+==================================*/
+
+/*  1. Shared Button Styles */
+.btn-icon-only{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 0.3125rem;
+  cursor: pointer;
+  i{
+    font-size: 1rem;
+  }
+}
+
+/* 2. Primary Button */
+.btn-icon-only-primary{
+  border: 1px solid var(--color-primary-100);
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon-only-primary:focus-visible{
+  outline: 3px solid var(--color-primary-100);
+  outline-offset: 2px;
+}
+
+.btn-icon-only-primary:hover{
+  background: var(--color-primary-20);
+}
+
+/* 2. Secondary Button */
+.btn-icon-only-secondary{
+  border: 1px solid var(--color-secondary-100);
+  background: var(--color-secondary-10);
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon-only-secondary:hover{
+  background: var(--color-secondary-20);
+}
+
+/* 3. Information Button */
+.btn-icon-only-information{
+  border: 1px solid var(--color-information-100);
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon-only-information:hover{
+  border: 1px solid var(--color-information-20);
+}

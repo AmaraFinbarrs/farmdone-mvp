@@ -1,0 +1,29 @@
+<div class="main-container-with-illustration">
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
+    </div>
+  </div>
+  
+  <div class="content-container-not-full">
+    <%= render "layouts/flash_messages" %>
+    <h2 class="text-headline-md">Forgot your password?</h2>
+  
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+  
+      <%= render "owners/shared/login_toggle", f:f %>
+  
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-paper-plane btn-icon"></i>
+          <span class="btn-text">Send Password Reset Instructions</span>
+        <% end %>
+  
+        <%= link_to new_owner_session_path, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-chevron-left btn-icon"></i>
+          <span class="btn-text">Back to Log in</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,134 @@
+<div class="main-container-with-illustration">
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
+    </div>
+  </div>
+
+  <div class="content-container-full">
+    <%= render "layouts/flash_messages" %>
+    <h2 class="text-headline-md">Register Your Account</h2>
+  
+    <%= form_for(resource, as: resource_name,  url: registration_path(resource_name)) do |f| %>
+  
+  
+      <%= field_set_tag "" do %>
+        <p>Fields with asterisk are required<span class="required-astericks">*</span></p>
+        <div class="field">
+  
+          <div class="subfield">
+            <%= f.label :firstname, class: "label-absolute" do %>
+              <span>First Name</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.text_field :firstname, autocomplete: "firstname", value: f.object.firstname.presence %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :firstname %>
+          </div>
+  
+          <div class="subfield">
+            <%= f.label :middlename, class: "label-absolute" do %>
+              Middle Name
+            <% end %>
+            <%= f.text_field :middlename, autocomplete: "middlename", value: f.object.middlename.presence %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :middlename %>
+          </div>
+        </div>
+  
+        <div class="field">
+          <div class="subfield">
+            <%= f.label :lastname, class: "label-absolute" do %>
+              <span>Last Name</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.text_field :lastname, autocomplete: "lastname", value: f.object.lastname.presence %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :lastname %>
+          </div>
+  
+          <div class="subfield">
+            <%= f.label :date_of_birth, class: "label-absolute" do %>
+              <span>Date of Birth</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.date_field :date_of_birth, autocomplete: "date_of_birth", min: 150.years.ago.to_date,
+            max: 16.years.ago.to_date, value: f.object.date_of_birth.presence %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :date_of_birth %>
+          </div>
+        </div>
+  
+        <div class="field" data-controller="country-states">
+        <%# 1. Country Dropdown %>
+          <div class="subfield">
+            <%= f.label :country, class: "label-absolute" do %>
+              <span>Select Country:</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.select :country,
+                         country_options_for_select,
+                         { include_blank: true, selected: f.object.country.presence},
+                         { "data-action" => "change->country-states#updateStates" }
+            %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :country %>
+          </div>
+  
+          <%# 2. State Dropdown %>
+          <div class="subfield">
+            <%= f.label :state, class: "label-absolute" do %>
+              <span>Select State:</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.select :state,
+                         state_options_for_select(f.object.country),
+                         { include_blank: true, selected: f.object.state.presence},
+                         { "data-country-states-target" => "stateSelect" }
+            %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :state %>
+          </div>
+        </div>
+      <% end %>
+  
+      <%= render "owners/shared/login_toggle", f:f %>
+  
+      <%= field_set_tag "", data: { controller: "toggle-password-visibility" } do %>
+        <p>Create a secure password<span class="required-astericks">*</span></p>
+        <div class="password-field-heading">
+          <% if @minimum_password_length %>
+            <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+          <% end %>
+          <%= button_tag type: "button",
+            data: { action: "click->toggle-password-visibility#toggle",
+              toggle_password_visibility_target: "button" },
+            class: "password-toggle",
+            aria: { label: "Toggle password visibility" } do %>
+            <i class="fa-solid fa-eye" data-toggle-password-visibility-target="showIcon"></i>
+            <i class="fa-solid fa-eye-slash hidden" data-toggle-password-visibility-target="hideIcon"></i>
+          <% end %>
+        </div>
+  
+        <div class="field">
+            <%= f.label :password, class: "label-absolute" do %>
+              <span>Password</span><span class="required-astericks">*</span>
+            <% end %>
+            <%= f.password_field :password, autocomplete: "new-password",
+            data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" } %>
+            <%= render "owners/shared/error_messages", resource: resource, field: :password %>
+        </div>
+  
+        <div class="field">
+          <%= f.label :password_confirmation, class: "label-absolute", value: "Password Confirmation" do %>
+            <span>Confirm Password</span><span class="required-astericks">*</span>
+          <% end %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",
+          data: { toggle_password_visibility_target: "input", action: "input->toggle-password-visibility#toggleButtonVisibility" }%>
+          <%= render "owners/shared/error_messages", resource: resource, field: :password_confirmation %>
+        </div>
+      <% end %>
+  
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-user-plus btn-icon"></i>
+          <span class="btn-text">Register</span>
+        <% end %>
+  
+        <%= link_to new_owner_session_path, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-chevron-left btn-icon"></i>
+          <span class="btn-text">Back to Log in</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

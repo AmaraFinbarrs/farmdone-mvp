@@ -8,3 +8,198 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ /* import Blinker in from Google */
+@import url('https://fonts.googleapis.com/css2?family=Blinker:wght@100;200;300;400;600;700;800;900&display=swap');
+
+/* ======================================
+   DESIGN TOKENS (CSS VARIABLES)
+   ====================================== */
+:root {
+  /* COLOR STYLES */
+  /* Primary Color Variant */
+  --color-primary-100: rgb(69 122 0);    /* #457a00 */
+  --color-primary-60: rgb(143 175 102);  /* #8faf66 */
+  --color-primary-15: rgb(227 235 217);  /* #e3ebd9 */
+  --color-primary-20: rgb(218 228 204);  /* #dae4cc */
+  --color-primary-10: rgb(236 242 230);  /* #ecf2e6 */
+  --color-primary-100-2: rgb(98 150 38); /* #629626 */
+  --color-primary-100-3: rgb(127 179 67);/* #7fb343 */
+  --color-primary-100-4: rgb(157 209 96);/* #9dd160 */
+
+  /* Secondary Color Variant */
+  --color-secondary-100: rgb(65 2 0);      /* #410200 (Main Brand) */
+  --color-secondary-60: rgb(141 103 102);  /* 60% Opacity Mix */
+  --color-secondary-20: rgb(217 204 204);  /* 20% Opacity Mix */
+  --color-secondary-15: rgb(227 217 217);  /* 15% Opacity Mix */
+  --color-secondary-10: rgb(236 230 230);  /* 10% Opacity Mix (Great for subtle card backgrounds!) */
+  /* Tint Steps (Simulating lighter variations on dark backgrounds) */
+  --color-secondary-100-2: rgb(94 36 34);  /* Step 2 */
+  --color-secondary-100-3: rgb(122 71 69); /* Step 3 */
+  --color-secondary-100-4: rgb(151 105 104);/* Step 4 */
+
+  /* Accent Accentuation System */
+  --color-accent-100: rgb(255 189 167);   /* #FFBDA7 (Main Brand) */
+  --color-accent-60: rgb(255 215 202);    /* 60% Opacity Mix */
+  --color-accent-20: rgb(255 242 237);    /* 20% Opacity Mix */
+  --color-accent-15: rgb(255 245 242);    /* 15% Opacity Mix */
+  --color-accent-10: rgb(255 248 246);    /* 10% Opacity Mix (Ultra-soft warm canvas background) */
+  /* Tint Steps (Darker anchoring steps since the base color is already light) */
+  --color-accent-100-2: rgb(214 146 125); /* Step 2 */
+  --color-accent-100-3: rgb(173 107 87);  /* Step 3 */
+  --color-accent-100-4: rgb(133 71 52);   /* Step 4 (Great for readable text on accent badges!) */
+
+/* Danger & Alert System */
+  --color-danger-100: rgb(208 44 21);      /* #D02C15 (Main Base Color) */
+  --color-danger-60: rgb(227 128 115);    /* 60% Opacity Mix */
+  --color-danger-20: rgb(246 213 208);    /* 20% Opacity Mix */
+  --color-danger-15: rgb(248 223 220);    /* 15% Opacity Mix */
+  --color-danger-10: rgb(250 234 232);    /* 10% Opacity Mix (Perfect soft backdrop for flash alerts) */
+  /* Tint Steps (Deepening the crimson for hover effects or contrast text) */
+  --color-danger-100-2: rgb(167 31 13);   /* Step 2 */
+  --color-danger-100-3: rgb(127 20 7);    /* Step 3 (High-contrast text color) */
+  --color-danger-100-4: rgb(88 11 3);     /* Step 4 */
+
+
+  /* Information & Update System */
+  --color-information-100: rgb(0 123 245);    /* #007BF5 (Main Base Color) */
+  --color-information-60: rgb(102 176 251);   /* 60% Opacity Mix */
+  --color-information-20: rgb(204 229 253);   /* 20% Opacity Mix */
+  --color-information-15: rgb(217 235 254);   /* 15% Opacity Mix */
+  --color-information-10: rgb(230 242 254);   /* 10% Opacity Mix (Perfect backdrop for info/notice flash messages) */
+  /* Tint Steps (Deepening the blue for high contrast text or hover actions) */
+  --color-information-100-2: rgb(0 98 196);   /* Step 2 */
+  --color-information-100-3: rgb(0 74 147);   /* Step 3 (High-contrast text color) */
+  --color-information-100-4: rgb(0 49 98);    /* Step 4 */
+
+  /* Warning & Notice System */
+  --color-warning-100: rgb(231 152 0);     /* #E79800 (Main Base Color) */
+  --color-warning-60: rgb(241 193 102);   /* 60% Opacity Mix */
+  --color-warning-20: rgb(250 234 204);   /* 20% Opacity Mix */
+  --color-warning-15: rgb(251 239 217);   /* 15% Opacity Mix */
+  --color-warning-10: rgb(253 245 230);   /* 10% Opacity Mix (Soft warning card background) */
+  /* Tint Steps (Deepening the amber toward a rich gold/brown for accessible text) */
+  --color-warning-100-2: rgb(185 122 0);   /* Step 2 */
+  --color-warning-100-3: rgb(139 91 0);    /* Step 3 (High-contrast, sunlight-readable text) */
+  --color-warning-100-4: rgb(92 61 0); /* Step 4 */
+
+  /* TYPOGRAPHY STYLES */
+  --font-family-sans: "Blinker", system-ui, -apple-system, sans-serif;
+
+  /* Body Text */
+  --small-body-text-font-size: 0.75rem;
+  --medium-body-text-font-size: 0.875rem;
+  --large-body-text-font-size: 1rem;
+
+  /* Title Text */
+  --small-title-text-font-size: 0.875rem;
+  --medium-title-text-font-size: 1rem;
+  --large-title-text-font-size: 1.375rem;
+
+   /* Label Text */
+  --small-label-text-font-size: 0.6875rem;
+  --medium-label-text-font-size: 0.75rem;
+  --large-label-text-font-size: 0.875rem;
+  
+  /* Headline Text */
+  --small-headline-text-font-size: 1.5rem;
+  --medium-headline-text-font-size: 1.75rem;
+  --large-headline-text-font-size: 2rem;
+
+  /* Display Text */
+  --small-display-text-font-size: 2.25rem;
+  --medium-display-text-font-size: 2.8125rem;
+  --large-display-text-font-size: 3.25rem;
+
+  /* ELEVATION STYLES */
+  --elevation-1: 0px 1px 1px 0px var(--color-primary-15);
+  --elevation-2: 0px 3px 3px 0px var(--color-primary-15);
+  --elevation-3: 0px 6px 6px 0px var(--color-primary-15);
+  --elevation-4: 0px 8px 8px 0px var(--color-primary-15);
+  --elevation-5: 0px 12px 12px 0px var(--color-primary-15);
+  
+  /* Global Layout Tokens */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --transition-fast: 0.2s ease-in-out;
+}
+
+/* ============================
+             HTML TAGS
+   ============================ */
+body, html {
+  overscroll-behavior: none;
+  max-width: 100vw;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  scrollbar-width: thin;          /* Options: auto, thin, none */
+  scrollbar-color: var(--color-primary-100) var(--color-primary-20);
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Styles */
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-family-sans);
+  background-color:var(--color-primary-10);
+  color: var(--color-primary-100);
+
+  /* layout */
+  display: flex;
+  flex-direction: column;
+
+  /* Use .small-body-text as the base text style */
+  font-size: var( --small-body-text-font-size);
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: center;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+nav, footer{
+  flex: 0 0 auto;
+}
+main{
+  overscroll-behavior: none;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  position: relative;
+}
+
+p, li{
+  font-weight: 500;
+}
+
+a{
+  text-decoration: none;
+  color: var(--color-primary-100);
+}
+
+@media (width >= 744px) {
+  p, li{
+    font-size: var( --medium-body-text-font-size);
+    font-weight: 400;
+  }
+}
+
+@media (width >= 1024px) {
+
+  p,li{
+    font-size: var( --large-body-text-font-size);
+    font-weight: 400;
+  }
+}

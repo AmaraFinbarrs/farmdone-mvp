@@ -1,0 +1,21 @@
+<div class="pages-app">
+  <div class="top-container">
+     <div class="illustration-container">
+        <%= image_tag "illustration-main.png" %>
+     </div>
+  </div>
+  <div class="bottom-container">
+    <%= render "layouts/flash_messages", hide_flash_on_smaller_screens: true %>
+    <%= link_to root_path, class: "logo" do %>
+      <div class="logo-img"><%= image_tag "primary-logo.png", alt: "FarmDone Logo", class: "logo-img" %></div>
+      <div class="logo-text">FarmDone</div>
+    <% end %>
+    <div class="intro-text">
+      <p class="primary-text">Hello</p>
+      <p class="primary-text">We are glad to be part of your farm!</p>
+      <p class="primary-text">Which option describes you best?</p>
+    </div>
+    
+    <%= render "owners/shared/access_buttons" %>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+
+/* ==========================================
+   BODY TEXT CLASSES
+   ========================================== */
+.text-body-sm {
+  font-size: var(--small-body-text-font-size);
+}
+.text-body-md {
+  font-size: var(--medium-body-text-font-size);
+}
+.text-body-lg {
+  font-size: var(--large-body-text-font-size);
+}
+
+/* ==========================================
+   TITLE TEXT CLASSES
+   ========================================== */
+.text-title-sm {
+  font-size: var(--small-title-text-font-size);
+  font-weight: 700;
+}
+.text-title-md {
+  font-size: var(--medium-title-text-font-size);
+  font-weight: 700;
+}
+.text-title-lg {
+  font-size: var(--large-title-text-font-size);
+  font-weight: 700;
+}
+
+/* ==========================================
+   LABEL TEXT CLASSES
+   ========================================== */
+.text-label-sm {
+  font-size: var(--small-label-text-font-size);
+}
+.text-label-md {
+  font-size: var(--medium-label-text-font-size);
+}
+.text-label-lg {
+  font-size: var(--large-label-text-font-size);
+}
+
+/* ==========================================
+   HEADLINE TEXT CLASSES
+   ========================================== */
+.text-headline-sm {
+  font-size: var(--small-headline-text-font-size);
+  font-weight: 200;
+}
+.text-headline-md {
+  font-size: var(--medium-headline-text-font-size);
+  font-weight: 200;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.text-headline-lg {
+  font-size: var(--large-headline-text-font-size);
+  font-weight: 200;
+}
+
+/* ==========================================
+   DISPLAY TEXT CLASSES
+   ========================================== */
+.text-display-sm {
+  font-size: var(--small-display-text-font-size);
+  font-weight: 200;
+}
+.text-display-md {
+  font-size: var(--medium-display-text-font-size);
+  font-weight: 100;
+}
+.text-display-lg {
+  font-size: var(--large-display-text-font-size);
+  font-weight: 100;
+  opacity: 80%;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+
+.required-astericks{
+  font-weight: 700;
+  color: var(--color-warning-100);
+}
+
+.centered-text-between-dividers{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+
+  hr{
+    flex: 1 1 auto;
+    border-top: 1px solid var(--color-primary-20);
+  }
+
+  span{
+    flex: 0 0 auto;
+    padding: 0rem 0.25rem;
+  }
+}
+
+.invisible-text{
+  visibility: hidden;
+}
+
+.text-center{
+  text-align: center;
+}
+
+.text-left{
+  text-align: left;
+}

@@ -1,0 +1,25 @@
+<div class="other-actions">
+  <%# Registration Link %>
+  <%- if devise_mapping.registerable? && controller_name != 'registrations' %>
+    <%= link_to new_owner_registration_path, class: "btn btn-primary" do %>
+      <i class="fa-solid fa-user-plus btn-icon"></i>
+      <p class="btn-text">Register</p>
+    <% end %>
+  <% end %>
+
+  <%# Confirmation Instructions Link %>
+  <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
+    <%= link_to new_owner_confirmation_path, class: "btn btn-primary" do %>
+      <i class="fa-solid fa-envelope-circle-check btn-icon"></i>
+      <p class="btn-text">Reconfirm</p>
+    <% end %>
+  <% end %>
+
+  <%# Unlock Instructions Link %>
+  <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:login_type) && controller_name != 'unlocks' %>
+    <%= link_to new_owner_unlock_path, class: "btn btn-primary" do %>
+      <i class="fa-solid fa-lock-open btn-icon"></i>
+      <p class="btn-text">Unlock</p>
+    <% end %>
+  <% end %>
+</div>

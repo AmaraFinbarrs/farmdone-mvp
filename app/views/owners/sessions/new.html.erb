@@ -1,0 +1,39 @@
+<div class="main-container-with-illustration" >
+  <div class="left-container">
+    <div class="illustration-container">
+      <%= image_tag "illustration-main.png" %>
+    </div>
+  </div>
+  
+  <div class="content-container-full">
+    <%= render "layouts/flash_messages" %>
+    <h2 class="text-headline-md">Log Into Your Account</h2>
+    <%= render "owners/shared/access_buttons" %>
+  
+    <%= form_with(model: resource, as: :resource_name, url: owner_session_path(@owner)) do |f| %>
+  
+      <%= render "owners/shared/login_toggle", f:f %>
+  
+      <div class="actions">
+        <%= f.button type: :submit, class: "btn btn-primary" do %>
+          <i class="fa-solid fa-right-to-bracket btn-icon"></i>
+          <span class="btn-text">Log in</span>
+        <% end %>
+
+        <%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
+          <%= link_to new_owner_password_path, class: "btn btn-primary" do %>
+            <i class="fa-solid fa-key btn-icon"></i>
+            <p class="btn-text">Password</p>
+          <% end %>
+        <% end %>
+      </div>
+  
+    <% end %>
+    <div class="centered-text-between-dividers">
+      <hr> <span> Check out other useful options below!</span><hr>
+    </div>
+  
+    <%= render "owners/shared/links" %>
+  
+  </div> 
+</div>

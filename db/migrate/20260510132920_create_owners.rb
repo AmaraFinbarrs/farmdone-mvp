@@ -4,9 +4,10 @@ class CreateOwners < ActiveRecord::Migration[8.1]
       t.string :firstname
       t.string :middlename
       t.string :lastname
+      t.string :country
+      t.string :state
       t.date :date_of_birth
       t.string :profile_photo_url
-      t.string :mobile_number
 
       t.timestamps
     end

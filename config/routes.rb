@@ -1,14 +1,49 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  devise_for :owners, controllers: {
+    confirmations: "owners/confirmations",
+    passwords: "owners/passwords",
+    registrations: "owners/registrations",
+    sessions: "owners/sessions",
+    unlocks: "owners/unlocks"
+  }
+  devise_for :workers
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  devise_scope :owner do
+    get "/c/:confirmation_token", to: "owners/confirmations#show", as: :sms_confirm
+    get "/u/:unlock_token", to: "owners/unlocks#show", as: :sms_unlock
+    get "/r/:reset_password_token", to: "owners/passwords#edit", as: :sms_reset_password
+  end
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  # For guests
+  unauthenticated do
+    root "pages#home"
+  end
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # For authenticated owners
+  authenticated :owner do
+    root to: "owners_application#dashboard", as: :owner_root
+  end
+
+  # For authenticated workers
+  authenticated :worker do
+    root to: "workers_application#dashboard", as: :worker_root
+  end
+
+  get "pages/home", as: :home
+  get "app", to: "pages#app", as: :app
+  get "pre-book", to: "pages#pre_book", as: :pre_book
+  get "terms-and-conditions", to: "pages#terms_and_conditions", as: :terms
+  get "privacy-policy", to: "pages#privacy_policy", as: :privacy
+  get "cookie-policy", to: "pages#cookie_policy", as: :cookie
+  get "data-protection", to: "pages#data_protection", as: :data_protection
+
+  get "workers_application/dashboard"
+  get "owners_application/dashboard"
+
+  get "/countries/:country_id/states", to: "application#states", as: :country_states, defaults: { format: "json" }
+
+  # 2fa routes
+  resource :two_factor_authentication, only: [ :show, :create ] do
+    post :resend, on: :member
+  end
 end

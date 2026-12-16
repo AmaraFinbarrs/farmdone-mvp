@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  chat: one
+  type: text
+  body: MyText
+  file_url: MyString
+  duration: 1
+  chat_id: 1
+
+two:
+  chat: two
+  type: video
+  body: MyText
+  file_url: MyString
+  duration: 1
+  chat_id: 1
