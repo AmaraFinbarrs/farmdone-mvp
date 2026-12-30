@@ -28,6 +28,7 @@ module ApplicationHelper
   def hide_app_wide_flash_message?
     return true if controller_name.in?(%w[sessions confirmations passwords unlocks])
     return true if controller_name == "registrations" && action_name == "new"
+    return true if controller_name == "pages" && action_name == "app"
 
     false
   end

@@ -29,10 +29,8 @@
   <body>
     <%= render "layouts/navbar" %> 
     <main>
-
-      <% unless hide_app_wide_flash_message? %>
-        <%= render "layouts/flash_messages", hide_flash_on_larger_screens: true %>
-      <% end %>
+    
+      <%= render "layouts/flash_messages", hide_flash_on_larger_screens: hide_app_wide_flash_message? %>
 
       <%= yield %>
 
