@@ -8,6 +8,9 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   browser_type = ENV["CI"] ? :headless_chrome : :chrome
 
   driven_by :selenium, using: browser_type, screen_size: [ 1400, 1400 ] do |driver_options|
+    # Set the browser version to a known stable version for consistency across environments
+    driver_options.browser_version = "157"
+
     # Force Chrome UI and rendered page scale down to 80% (0.8)
     driver_options.add_argument("--force-device-scale-factor=0.8")
     driver_options.add_argument("--high-dpi-support=0.8")
