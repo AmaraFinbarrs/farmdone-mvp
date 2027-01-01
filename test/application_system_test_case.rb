@@ -1,26 +1,33 @@
 require "test_helper"
 
-# test/application_system_test_case.rb
+module ClearStorageWithoutWildcardOrigin
+  private
+
+  def execute_cdp(cmd, params = {})
+    return super unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    types = params[:storageTypes].to_s.split(",")
+    super("Network.clearBrowserCookies") if types.delete("cookies")
+
+    origin = Capybara.current_session.server&.base_url
+    super(cmd, params.merge(origin: origin, storageTypes: types.join(","))) if origin && types.any?
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(ClearStorageWithoutWildcardOrigin)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
-  # 1. Determine the browser type dynamically
-  # If running in GitHub Actions (CI), force headless_chrome to prevent crashes.
-  # If running locally, default to normal visible :chrome (or fall back to headless if you prefer).
   browser_type = ENV["CI"] ? :headless_chrome : :chrome
 
   driven_by :selenium, using: browser_type, screen_size: [ 1400, 1400 ] do |driver_options|
-    # Set the browser version to a known stable version for consistency across environments
-    driver_options.browser_version = "157"
-
-    # Force Chrome UI and rendered page scale down to 80% (0.8)
+    # You can remove `driver_options.browser_version = "157"` now
     driver_options.add_argument("--force-device-scale-factor=0.8")
     driver_options.add_argument("--high-dpi-support=0.8")
 
-    # Keep your debugging hooks intact for local work
     if ENV["SLOW_TEST"]
-      driver_options.add_argument("--auto-open-devtools-for-tabs") # Opens DevTools automatically
+      driver_options.add_argument("--auto-open-devtools-for-tabs")
     end
 
-    # Recommended for headless CI stability: prevents shared memory crashes in Docker/VM environments
     if ENV["CI"]
       driver_options.add_argument("--no-sandbox")
       driver_options.add_argument("--disable-dev-shm-usage")
